@@ -1,270 +1,423 @@
 <!doctype html>
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
-  <title>Tux & Terminal</title>
-  <meta
-    name="description"
-    description="A personal corner to dump my thoughts and opinions on tech, privacy,
-          Linux, and whatever else I’m into."
-  />
-  <meta name="author" content="NullPointer8118" />
-  <link rel="stylesheet" href="/styles/style.css" />
-  <link rel="icon" type="image/png" href="/images/favicon.png" />
-  <link
-    rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css"
-    integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg=="
-    crossorigin="anonymous"
-    referrerpolicy="no-referrer"
-  />
-</head>
-<body>
-  <div id="sidebar"></div>
-  <div id="box1">
-    <h1>Void Linux Setup Guide</h1>
-  </div>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Tux &amp; Terminal</title>
+    <meta
+      name="description"
+      description="A personal corner to dump my thoughts and opinions on tech, privacy,
+          Linux, and whatever else I&rsquo;m into."
+    />
+    <meta name="author" content="NullPointer8118" />
+    <link rel="stylesheet" href="/styles/style.css" />
+    <link rel="icon" type="image/png" href="/images/favicon.png" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css"
+      integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
 
-  <main id="article">
-    <h1>Void Linux Installation and Setup Guide</h1>
+  <body>
+    <div id="sidebar"></div>
+    <div id="box1">
+      <h1>Void Linux Setup Guide</h1>
+    </div>
 
-    <p>
-      This guide assumes the <strong>glibc</strong> ISO and a USB drive of at
-      least 4 GB. Back up important data before changing partitions or
-      installing an operating system. Package availability can vary; check XBPS
-      if a package cannot be found.
-    </p>
+    <main id="article">
+      <h1>Void Linux Installation and Setup Guide</h1>
 
-    <h2>Install Void Linux</h2>
+      <p>
+        This guide assumes the <strong>glibc</strong> ISO and a USB drive of at
+        least 4 GB. Back up important data before changing partitions or
+        installing an operating system. Package availability can vary; check
+        XBPS if a package cannot be found.
+      </p>
 
-    <ol>
-      <li>
-        Boot from the installation USB and log in to the live environment.
-      </li>
-      <li>
-        Start the installer:
-        <pre><code>void-installer</code></pre>
-      </li>
-      <li>
-        Set the keyboard layout, network, mirror, hostname, locale, timezone,
-        root password, and user account in the installer.
-      </li>
-      <li>
-        For a UEFI installation, create or select an EFI System Partition and a
-        Linux root partition. Format the EFI partition as FAT32 and mount it at
-        <code>/boot/efi</code>. Format the root partition as ext4 and mount it
-        at <code>/</code>. Select the correct disk for the bootloader.
-      </li>
-      <li>
-        Review the partition choices carefully, then run the installation.
-      </li>
-      <li>
-        Leave the required default services enabled, reboot, and remove the USB
-        drive.
-      </li>
-    </ol>
+      <h2>Install Void Linux</h2>
 
-    <h2>First login and system update</h2>
+      <ol>
+        <li>
+          Boot from the installation USB and log in to the live environment.
+        </li>
+        <li>
+          Start the installer:
+          <pre><code>void-installer</code></pre>
+        </li>
+        <li>
+          Set the keyboard layout, network, mirror, hostname, locale, timezone,
+          root password, and user account in the installer.
+        </li>
+        <li>
+          For a UEFI installation, create or select an EFI System Partition and
+          a Linux root partition. Format the EFI partition as FAT32 and mount it
+          at
+          <code>/boot/efi</code>. Format the root partition as ext4 (or btrfs)
+          and mount it at <code>/</code>. Select the correct disk for the
+          bootloader.
+        </li>
+        <li>
+          Review the partition choices carefully, then run the installation.
+        </li>
+        <li>
+          Leave the required default services enabled, reboot, and remove the
+          USB drive.
+        </li>
+      </ol>
 
-    <p>Log in with the user account you created. Update the system:</p>
-    <pre><code>sudo xbps-install -Syu</code></pre>
+      <h2>LUKS Disk Encryption</h2>
 
-    <h2>Network connection</h2>
+      <p>
+        To encrypt the root partition with LUKS, set it up before running the
+        installer. This replaces the plain root partition step above.
+      </p>
 
-    <p>
-      If the installer did not configure networking, use the method appropriate
-      for your setup. For a Wi-Fi connection, NetworkManager is installed below;
-      connect through Plasma’s network settings or use
-      <code>nmtui</code>.
-    </p>
+      <p><strong>1. Format the partition as LUKS:</strong></p>
+      <pre><code>sudo cryptsetup luksFormat /dev/sdX
+sudo cryptsetup open /dev/sdX cryptroot</code></pre>
 
-    <p>
-      Alternatively, for a temporary connection with
-      <code>wpa_supplicant</code>, replace the interface name and network
-      details with your own. Avoid putting a real Wi-Fi passphrase in shell
-      history.
-    </p>
+      <p>
+        You will be prompted for a passphrase. Keep it safe &mdash; without it,
+        the data is unrecoverable.
+      </p>
 
-    <pre><code>ip link
-sudo wpa_passphrase "YOUR_HOTSPOT_SSID" "YOUR_WIFI_PASSPHRASE" \
-  | sudo tee /etc/wpa_supplicant/wpa_supplicant-INTERFACE.conf
-sudo wpa_supplicant -B -i INTERFACE \
-  -c /etc/wpa_supplicant/wpa_supplicant-INTERFACE.conf
-sudo dhcpcd INTERFACE
+      <p>
+        <strong>2. Create a filesystem inside the encrypted container:</strong>
+      </p>
+      <pre><code>sudo mkfs.ext4 /dev/mapper/cryptroot
+sudo mount /dev/mapper/cryptroot /mnt</code></pre>
+
+      <p>
+        (For btrfs, use <code>mkfs.btrfs</code> instead.) Mount the EFI
+        partition at <code>/mnt/boot/efi</code> as usual, then run
+        <code>void-installer</code> pointing at <code>/mnt</code>.
+      </p>
+
+      <p>
+        <strong
+          >3. Post-install &mdash; configure automatic unlock at boot:</strong
+        >
+      </p>
+
+      <p>Get the LUKS UUID:</p>
+      <pre><code>sudo blkid /dev/sdX</code></pre>
+
+      <p>Add an entry to <code>/etc/crypttab</code>:</p>
+      <pre><code>cryptroot UUID=<luks-uuid> none luks</luks-uuid></code></pre>
+
+      <p>Create <code>/etc/dracut.conf.d/10-crypt.conf</code>:</p>
+      <pre><code>add_dracutmodules+=" crypt "</code></pre>
+
+      <p>Regenerate the initramfs:</p>
+      <pre><code>sudo dracut --force</code></pre>
+
+      <p>
+        Add the kernel parameter to <code>/etc/default/grub</code> in the
+        <code>GRUB_CMDLINE_LINUX_DEFAULT</code> line:
+      </p>
+      <pre><code>cryptdevice=UUID=<luks-uuid>:cryptroot</luks-uuid></code></pre>
+
+      <p>Regenerate GRUB:</p>
+      <pre><code>sudo grub-mkconfig -o /boot/grub/grub.cfg</code></pre>
+
+      <p>
+        Reboot. You will be prompted for the LUKS passphrase before the system
+        continues booting. Verify with:
+      </p>
+      <pre><code>sudo cryptsetup status cryptroot</code></pre>
+
+      <h2>First login and system update</h2>
+
+      <p>Log in with the user account you created. Update the system:</p>
+      <pre><code>sudo xbps-install -Syu</code></pre>
+
+      <h2>Network connection</h2>
+
+      <p>
+        If the installer did not configure networking, use the method
+        appropriate for your setup. For a Wi-Fi connection, NetworkManager is
+        installed in the Plasma section below; connect through Plasma's network
+        settings or use
+        <code>nmtui</code>.
+      </p>
+
+      <p>
+        For a temporary connection with <code>wpa_supplicant</code> (before
+        NetworkManager is available), replace the interface name and network
+        details with your own:
+      </p>
+      <pre><code>ip link
+sudo wpa_passphrase "YOUR_SSID" "YOUR_PASSPHRASE" \
+  | sudo tee /etc/wpa_supplicant/wpa_supplicant-wlan0.conf
+sudo wpa_supplicant -B -i wlan0 \
+  -c /etc/wpa_supplicant/wpa_supplicant-wlan0.conf
+sudo dhcpcd wlan0
 ping -c 4 example.com</code></pre>
 
-    <h2>Install KDE Plasma non-meta packages and enable services</h2>
+      <h2>Install KDE Plasma and enable services</h2>
 
-    <pre><code>sudo xbps-install -S xorg dbus NetworkManager plasma-desktop kf6-kded plasma-workspace-wallpapers xdg-desktop-portal-kde kinfocenter kscreen powerdevil plasma-thunderbolt bluedevil plasma-nm plasma-pa kgamma kdeplasma-addons breeze-gtk kde-gtk-config kwallet-pam oxygen-qt6 ksshaskpass kwrited sddm-kcm elogind upower udisks2 dolphin kate konsole</code></pre>
+      <pre><code>sudo xbps-install -S xorg dbus NetworkManager plasma-desktop kf6-kded plasma-workspace-wallpapers xdg-desktop-portal-kde kinfocenter kscreen powerdevil plasma-thunderbolt bluedevil plasma-nm plasma-pa kgamma kdeplasma-addons breeze-gtk kde-gtk-config kwallet-pam oxygen-qt6 ksshaskpass kwrited sddm-kcm elogind upower udisks2 dolphin kate konsole</code></pre>
 
-    <p>Enable D-Bus, SDDM, and NetworkManager with runit:</p>
-    <pre><code>sudo ln -s /etc/sv/dbus /var/service/
+      <p>Enable D-Bus, SDDM, and NetworkManager:</p>
+      <pre><code>sudo ln -s /etc/sv/dbus /var/service/
 sudo ln -s /etc/sv/sddm /var/service/
 sudo ln -s /etc/sv/NetworkManager /var/service/</code></pre>
-    <p>
-      Reboot to start Plasma. If you used <code>dhcpcd</code> as a separate
-      service and are switching to NetworkManager, check its status first:
-    </p>
-    <pre><code>sudo sv status dhcpcd</code></pre>
 
-    <p>
-      If the <code>dhcpcd</code> service is enabled and conflicts with your
-      NetworkManager setup, disable it by removing its service link:
-    </p>
-    <pre><code>sudo rm /var/service/dhcpcd</code></pre>
+      <p>
+        Reboot to start Plasma. If you were using <code>dhcpcd</code> as a
+        separate service, remove it to avoid conflicts:
+      </p>
+      <pre><code>sudo rm /var/service/dhcpcd 2&gt;/dev/null</code></pre>
 
-    <h2>Applications</h2>
+      <h2>Applications</h2>
 
-    <p>
-      Install applications individually or in smaller groups. If XBPS reports
-      that a package is unavailable, check its exact package name and whether it
-      is available for your repository and architecture.
-    </p>
+      <p>
+        Install applications individually or in smaller groups with
+        <code>sudo xbps-install -S &lt;package&gt;</code>. If a package is not
+        found, verify its exact name with
+        <code>xbps-query -s &lt;term&gt;</code>.
+      </p>
 
-    <pre><code>sudo xbps-install -S nano ark spectacle plasma-browser-integration okular gwenview vivaldi libreoffice vscode haruna android-tools baobab octoxbps hugo nodejs ghostwriter hunspell telegram-desktop git</code></pre>
+      <h2>Flatpak and Flathub</h2>
 
-    <p>
-      Some listed applications may require a separate download or may not be
-      available under that exact package name. Examples to check separately
-      include FreeTube, Android Studio, Tor Browser, and Vivaldi.
-    </p>
+      <p>
+        Flatpak provides sandboxed applications not available in XBPS. Install
+        it and add the Flathub repository:
+      </p>
+      <pre><code>sudo xbps-install -S flatpak
+flatpak remote-add --if-not-exists flathub \
+  https://dl.flathub.org/repo/flathub.flatpakrepo</code></pre>
 
-    <h2>Drivers and multimedia</h2>
+      <p>Log out and back in. Install apps with:</p>
+      <pre><code>flatpak install flathub org.mozilla.firefox</code></pre>
 
-    <p>
-      These packages are intended for Intel graphics and firmware. Confirm that
-      they suit your hardware before installing.
-    </p>
-    <pre><code>sudo xbps-install -S intel-ucode linux-firmware-intel mesa-dri intel-video-accel vulkan-loader mesa-vulkan-intel lm_sensors ffmpeg gst-libav gst-plugins-bad1 gst-plugins-good1 gst-plugins-ugly1</code></pre>
+      <h2>Drivers and multimedia</h2>
 
-    <p>
-      If you use GRUB and installed Intel microcode, regenerate its
-      configuration:
-    </p>
-    <pre><code>sudo grub-mkconfig -o /boot/grub/grub.cfg</code></pre>
+      <p>
+        Install the packages that match your hardware. The multimedia packages
+        at the bottom are common to all vendors.
+      </p>
 
-    <h2>Optional: reduce ext4 reserved space</h2>
+      <h3>Intel</h3>
+      <pre><code>sudo xbps-install -S intel-ucode linux-firmware-intel mesa-dri intel-video-accel vulkan-loader mesa-vulkan-intel</code></pre>
 
-    <p>
-      Ext4 reserves space for system use. Only change this if you understand the
-      trade-off, and first identify the correct root partition. The following
-      example sets the reserved percentage to zero; replace the device with your
-      actual root partition.
-    </p>
-    <pre><code>lsblk -f
-sudo tune2fs -m 0 /dev/ROOT_PARTITION</code></pre>
+      <h3>AMD</h3>
+      <pre><code>sudo xbps-install -S linux-firmware-amd mesa-dri amd-video-accel vulkan-loader mesa-vulkan-radeon</code></pre>
 
-    <h2>Optional: power management with TLP</h2>
+      <p>
+        If you experience power issues on a laptop, add the kernel parameter
+        <code>amdgpu.runpm=1</code> to
+        <code>GRUB_CMDLINE_LINUX_DEFAULT</code> and regenerate GRUB.
+      </p>
 
-    <pre><code>sudo xbps-install -S tlp tlp-rdw tlp-pd smartmontools
+      <h3>NVIDIA</h3>
+      <pre><code>sudo xbps-install -S nvidia-driver nvidia-utils libvulkan_nvidia mesa-dri</code></pre>
+
+      <p>After installing, regenerate the initramfs and GRUB:</p>
+      <pre><code>sudo dracut --force
+sudo grub-mkconfig -o /boot/grub/grub.cfg</code></pre>
+
+      <h3>Multimedia (all vendors)</h3>
+      <pre><code>sudo xbps-install -S lm_sensors ffmpeg gst-libav gst-plugins-bad1 gst-plugins-good1 gst-plugins-ugly1</code></pre>
+
+      <h2>Optional: reduce ext4 reserved space</h2>
+
+      <p>
+        Ext4 reserves 5% of the filesystem for root by default. Reducing this
+        gives more usable space but means root cannot always write when the disk
+        is full. Identify your root partition first:
+      </p>
+      <pre><code>lsblk -f
+sudo tune2fs -m 1 /dev/sdXn</code></pre>
+
+      <h2>Optional: Btrfs zstd compression</h2>
+
+      <p>
+        If your root filesystem is Btrfs, enable transparent compression. Edit
+        <code>/etc/fstab</code> and replace <code>defaults</code> with
+        <code>compress=zstd</code> on the root line:
+      </p>
+      <pre><code>UUID=<root-uuid>  /  btrfs  compress=zstd,noatime  0  0</root-uuid></code></pre>
+
+      <p>Apply without rebooting:</p>
+      <pre><code>sudo mount -o remount,compress=zstd /
+grep ' / ' /proc/mounts</code></pre>
+
+      <p>
+        You should see <code>compress=zstd</code> in the options for the
+        <code>/</code> mount.
+      </p>
+
+      <h2>Swap</h2>
+
+      <p>
+        A swap file is the simplest approach. The size should roughly match your
+        RAM (or be at least 2 GB). Create a 4 GB swap file:
+      </p>
+      <pre><code>sudo fallocate -l 4G /swapfile
+sudo chmod 600 /swapfile
+sudo mkswap /swapfile
+sudo swapon /swapfile</code></pre>
+
+      <p>
+        <strong>Btrfs note:</strong> swap files on Btrfs require a no-COW,
+        non-compressed location. Create a dedicated subvolume first:
+      </p>
+      <pre><code>sudo btrfs subvolume create /swap
+sudo chattr +C /swap/swapfile
+sudo btrfs property set /swap/swapfile compression none</code></pre>
+      <p>Then create the file at <code>/swap/swapfile</code> instead.</p>
+
+      <p>Make it persistent in <code>/etc/fstab</code>:</p>
+      <pre><code>/swapfile  none  swap  defaults  0  0</code></pre>
+
+      <p>Verify:</p>
+      <pre><code>swapon --show
+free -h</code></pre>
+
+      <h2>Optional: power management with TLP</h2>
+
+      <p>
+        TLP provides three power profiles &mdash; <strong>performance</strong>,
+        <strong>balanced</strong>, and <strong>power-saver</strong>. By default
+        it auto-switches: performance on AC, balanced on battery. The
+        <code>tlp-pd</code> service exposes these profiles over D-Bus, which is
+        what KDE Plasma's system tray uses to show the profile switcher (it
+        replaces <code>power-profiles-daemon</code>).
+      </p>
+
+      <pre><code>sudo xbps-install -S tlp tlp-rdw tlp-pd smartmontools
 sudo ln -s /etc/sv/tlp /var/service/
+sudo ln -s /etc/sv/tlp-rdw /var/service/
 sudo ln -s /etc/sv/tlp-pd /var/service/</code></pre>
 
-    <p>Check TLP status:</p>
-    <pre><code>sudo tlp-stat</code></pre>
+      <p>Check status and current profile:</p>
+      <pre><code>sudo tlp-stat -s</code></pre>
 
-    <h2>Optional: scheduled filesystem trim</h2>
+      <p>
+        Switch profiles manually from the terminal (enters manual mode until
+        reboot or <code>sudo tlp start</code>):
+      </p>
+      <pre><code>sudo tlp performance
+sudo tlp balanced
+sudo tlp power-saver</code></pre>
 
-    <p>
-      Enable cron, then create a weekly trim job. Confirm that your storage and
-      filesystem support discard before using trim.
-    </p>
-    <pre><code>sudo xbps-install -S cronie
+      <p>
+        <strong>Note:</strong> Do not install
+        <code>power-profiles-daemon</code> alongside TLP &mdash; they conflict.
+        <code>tlp-pd</code> provides the same D-Bus interface, so KDE's power
+        profile UI works as expected.
+      </p>
+      <h2>Optional: scheduled filesystem trim</h2>
+
+      <p>
+        Enable cron, then create a weekly trim job. Confirm that your storage
+        and filesystem support TRIM before using this.
+      </p>
+      <pre><code>sudo xbps-install -S cronie
 sudo ln -s /etc/sv/cronie /var/service/</code></pre>
 
-    <p>Create <code>/etc/cron.weekly/fstrim</code> with these contents:</p>
-    <pre><code>#!/bin/sh
+      <p>Create <code>/etc/cron.weekly/fstrim</code>:</p>
+      <pre><code>#!/bin/sh
 /sbin/fstrim /</code></pre>
+      <pre><code>sudo chmod +x /etc/cron.weekly/fstrim</code></pre>
 
-    <p>Make the script executable:</p>
-    <pre><code>sudo chmod +x /etc/cron.weekly/fstrim</code></pre>
+      <h2>Optional: zram</h2>
 
-    <h2>Optional: Fastfetch</h2>
-
-    <pre><code>sudo xbps-install -S fastfetch
-printf '%s\n' 'fastfetch' &gt;&gt; ~/.bashrc</code></pre>
-
-    <h2>Optional: zram</h2>
-
-    <p>
-      Check the current package instructions before enabling zram; package names
-      and setup steps may change.
-    </p>
-    <pre><code>sudo xbps-install -S zramen
+      <p>
+        zram provides a compressed RAM-based swap device. Useful on systems with
+        limited RAM or alongside a small swap file.
+      </p>
+      <pre><code>sudo xbps-install -S zramen
 sudo zramen make</code></pre>
 
-    <h2>Optional: virtualization with virt-manager</h2>
+      <p>
+        Check the current package documentation for setup steps, as package
+        names and configuration may change.
+      </p>
 
-    <pre><code>sudo xbps-install -S libvirt virt-manager qemu
+      <h2>Optional: virtualization with virt-manager</h2>
+
+      <pre><code>sudo xbps-install -S libvirt virt-manager qemu
 sudo ln -s /etc/sv/libvirtd /var/service/
 sudo ln -s /etc/sv/virtlockd /var/service/
 sudo ln -s /etc/sv/virtlogd /var/service/</code></pre>
 
-    <p>
-      Log out and back in after adding your user to any groups required by your
-      virtualization setup. Consult the installed package documentation for the
-      exact group and service requirements.
-    </p>
+      <p>
+        Add your user to the <code>kvm</code> and <code>libvirt</code> groups,
+        then log out and back in:
+      </p>
+      <pre><code>sudo usermod -aG kvm,libvirt $USER</code></pre>
 
-    <h2>PipeWire audio</h2>
+      <h2>PipeWire audio</h2>
 
-    <p>
-      Install PipeWire and its session manager. The PulseAudio compatibility
-      layer is useful for applications that expect PulseAudio.
-    </p>
-    <pre><code>sudo xbps-install -S pipewire wireplumber</code></pre>
+      <p>
+        Install PipeWire and WirePlumber (the session manager). The
+        PulseAudio-compatible layer is included for legacy applications.
+      </p>
+      <pre><code>sudo xbps-install -S pipewire wireplumber</code></pre>
 
-    <p>
-      Enable WirePlumber and the PulseAudio compatibility layer in PipeWire’s
-      configuration:
-    </p>
-    <pre><code>sudo mkdir -p /etc/pipewire/pipewire.conf.d
-sudo ln -sf /usr/share/examples/wireplumber/10-wireplumber.conf \
-  /etc/pipewire/pipewire.conf.d/
-sudo ln -sf /usr/share/examples/pipewire/20-pipewire-pulse.conf \
-  /etc/pipewire/pipewire.conf.d/</code></pre>
+      <p>
+        PipeWire starts automatically in your user session. Log out and back in,
+        then verify:
+      </p>
+      <pre><code>wpctl status</code></pre>
 
-    <pre><code>mkdir -p ~/.config/autostart
-    sudo ln -sf /usr/share/applications/pipewire.desktop ~/.config/autostart
-  </code></pre>
+      <p><strong>Switch output device:</strong></p>
+      <pre><code>wpctl status                          # list available sinks
+wpctl set-default <sink-id>            # set active output</sink-id></code></pre>
 
-    <p>
-      PipeWire should be started by your user session, not enabled as a root
-      runit service. Log out and back in, then check the session:
-    </p>
-    <pre><code>wpctl status</code></pre>
+      <p><strong>Adjust volume:</strong></p>
+      <pre><code>wpctl set-volume <sink-id> 80%
+wpctl set-volume -l 50% <sink-id>      # set to 50%</sink-id></sink-id></code></pre>
 
-    <h2>Bluetooth</h2>
+      <p><strong>Switch input device:</strong></p>
+      <pre><code>wpctl status                          # list available sources
+wpctl set-default <source-id></source-id></code></pre>
 
-    <pre><code>sudo xbps-install -S bluez libspa-bluetooth
+      <h2>Bluetooth</h2>
+
+      <p>Install BlueZ and the PipeWire Bluetooth audio module:</p>
+      <pre><code>sudo xbps-install -S bluez libspa-bluetooth
 sudo ln -s /etc/sv/bluetoothd /var/service/</code></pre>
 
-    <h2>Enable zstd compression in btrfs</h2>
-    <pre><code>sudo nano /etc/fstab</code></pre>
-    <p>Replace that defaults with <strong>compress=zstd</strong></p>
-    <h3>Apply it without reboot:</h3>
-    <pre><code>sudo mount -o remount,compress=zstd /</code></pre>
-    <p>Verify it by checking:</p>
-    <pre><code>nano /proc/mounts</code></pre>
-    <p>
-      You must see something like <strong>compress zstd:3</strong> on
-      <strong>/</strong> mount point.
-    </p>
+      <p><strong>Toggle Bluetooth radio:</strong></p>
+      <pre><code>rfkill list
+sudo rfkill unblock bluetooth</code></pre>
 
-    <h2>Change default editor to nano</h2>
-    <pre><code>sudo nano ~/.bashrc</code></pre>
-    <p>Add these lines:</p>
-    <pre><code>export EDITOR=nano
+      <p><strong>Pair a device:</strong></p>
+      <pre><code>bluetoothctl
+[bluetooth]# power on
+[bluetooth]# agent on
+[bluetooth]# scan on
+[bluetooth]# pair <device-mac>
+[bluetooth]# trust <device-mac>
+[bluetooth]# connect <device-mac>
+[bluetooth]# quit</device-mac></device-mac></device-mac></code></pre>
+
+      <p>For audio, select the Bluetooth device as a PipeWire sink:</p>
+      <pre><code>wpctl status
+wpctl set-default <bt-sink-id></bt-sink-id></code></pre>
+
+      <h2>Change default editor to nano</h2>
+
+      <p>Add these lines to <code>~/.bashrc</code>:</p>
+      <pre><code>export EDITOR=nano
 export VISUAL=nano</code></pre>
-    <p>Reload shell:</p>
-    <pre><code>source ~/.bashrc</code></pre>
-  </main>
 
-  <div id="footerPlace"></div>
-  <!-- Script section -->
-  <script src="/js/sidebar.js" defer></script>
-  <script src="/js/dark-mode.js" defer></script>
-  <script src="/js/table-of-contents.js"></script>
-  <script src="/js/footer.js" defer></script>
-  <script src="/js/code-copy.js" defer></script>
-</body>
+      <p>Reload your shell:</p>
+      <pre><code>source ~/.bashrc</code></pre>
+    </main>
+
+    <div id="footerPlace"></div>
+    <!-- Script section -->
+    <script src="/js/sidebar.js" defer></script>
+    <script src="/js/dark-mode.js" defer></script>
+    <script src="/js/table-of-contents.js"></script>
+    <script src="/js/footer.js" defer></script>
+    <script src="/js/code-copy.js" defer></script>
+  </body>
+</html>

@@ -22,7 +22,7 @@
 <body>
   <div id="sidebar"></div>
   <div id="box1">
-    <h1>Debian Post Install Guide for Modern Hardwares</h1>
+    <h1>Debian Post Install Guide for Modern Hardware</h1>
   </div>
 
   <main id="article">
@@ -31,12 +31,12 @@
         Debian is a well-known rock-solid Linux distribution. Because of its
         stability over many rolling and semi-rolling linux distributions, many
         LTS-based Linux distributions like Ubuntu, Tails, Kali Linux, etc. chose
-        debian as a base.
+        Debian as a base.
       </p>
 
       <p>
         Even though Debian is much more mature and stable, by default it is
-        designed for older hardware-based systems and don't give a good
+        designed for older hardware-based systems and doesn't give a good
         performance on modern hardware out of the box.
       </p>
 
@@ -46,10 +46,10 @@
         systems. Let's dive in.
       </p>
 
-      <h2>Enable Sudo Access.</h2>
+      <h2>Enable Sudo Access</h2>
 
       <p>
-        The first thing to do is enable sudo access for the user currently.
+        The first thing to do is enable sudo access for the user currently
         logged in if you didn't do it while in the installation process.
       </p>
 
@@ -59,145 +59,270 @@
 
       <p>Add the username to the sudo group:</p>
 
-      <pre><code>usermod -aG sudo <-username-></code></pre>
+      <pre><code>usermod -aG sudo &lt;-username-&gt;</code></pre>
 
       <p>Log out, then log back in or just perform a reboot.</p>
 
-      <h2>Enable more repositories.</h2>
-
-      <p>Access the Debian official repositories file.</p>
-
-      <pre><code>sudo nano /etc/apt/sources.list</code></pre>
+      <h2>Modernize APT Sources</h2>
 
       <p>
-        Add the contrib, non-free, and non-free-firmware keywords exactly as
-        given below:
+        If you installed from the netinst ISO, your sources are likely in the
+        legacy one-line format in <code>/etc/apt/sources.list</code>. Debian 13
+        uses the deb822 format (multi-line <code>.sources</code> files under
+        <code>/etc/apt/sources.list.d/</code>). You can convert everything in
+        one shot:
       </p>
 
-      <pre><code>deb https://deb.debian.org/debian trixie main contrib non-free non-free-firmware</code></pre>
+      <pre><code>sudo apt modernize-sources</code></pre>
 
-      <pre><code>deb https://deb.debian.org/debian trixie-updates main contrib non-free non-free-firmware</code></pre>
+      <p>
+        This rewrites your legacy entries into
+        <code>/etc/apt/sources.list.d/debian.sources</code> in the modern
+        format. After this step, you'll edit that file going forward.
+      </p>
 
-      <pre><code>deb https://security.debian.org/debian-security trixie-security main contrib non-free non-free-firmware</code></pre>
+      <h2>Configure Repositories</h2>
 
-      <p>Update repositories:</p>
+      <p>Open the sources file that was just created:</p>
+
+      <pre><code>sudo nano /etc/apt/sources.list.d/debian.sources</code></pre>
+
+      <p>
+        Make sure the <code>Components</code> line includes
+        <code>non-free</code> and <code>non-free-firmware</code> alongside
+        <code>main</code> and <code>contrib</code>. The final file should look
+        like this:
+      </p>
+
+      <pre><code>Types: deb
+URIs: https://deb.debian.org/debian
+Suites: trixie trixie-updates
+Components: main contrib non-free non-free-firmware
+Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
+
+Types: deb
+URIs: https://security.debian.org/debian-security
+Suites: trixie-security
+Components: main contrib non-free non-free-firmware
+Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg</code></pre>
+
+      <p>
+        <code>non-free</code> is where GPU drivers, proprietary codecs, and
+        other binary-only packages live. <code>non-free-firmware</code> is where
+        hardware firmware blobs (Wi-Fi cards, Bluetooth, etc.) are stored. You
+        want both enabled for a modern system.
+      </p>
+
+      <h3>Add backports</h3>
+
+      <p>
+        Backports gives you newer kernels, Mesa, and other packages backported
+        from testing without leaving stable. Create a separate file:
+      </p>
+
+      <pre><code>sudo nano /etc/apt/sources.list.d/debian-backports.sources</code></pre>
+
+      <p>Paste in:</p>
+
+      <pre><code>Types: deb
+URIs: https://deb.debian.org/debian
+Suites: trixie-backports
+Components: main contrib non-free non-free-firmware
+Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg</code></pre>
+
+      <p>
+        You don't install from backports by default. It's there so you can pull
+        a specific newer package when you need it, like a newer kernel:
+      </p>
+
+      <pre><code>sudo apt -t trixie-backports install linux-image-amd64</code></pre>
+
+      <p>Update and upgrade:</p>
 
       <pre><code>sudo apt update && sudo apt upgrade</code></pre>
 
-      <h2>Install Essential Tools</h2>
+      <h2>Install Microcode and Firmware</h2>
 
       <p>
-        Especially for modern hardware, we have to ensure that microcode,
-        graphic drivers and power management tools are installed to prevent
-        throttling and high power usage.
+        Microcode patches fix CPU bugs and improve performance. Firmware blobs
+        are required for Wi-Fi, Bluetooth, and other hardware to function
+        properly.
       </p>
 
-      <blockquote>
-        Note: This varies for the processor you are using. I am using an Intel
-        i5 processor, so installing tools required for Intel-based systems.
-      </blockquote>
+      <h3>Microcode</h3>
 
-      <h3>Install free and non-free drivers</h3>
+      <pre><code># Intel
+sudo apt install intel-microcode
+
+# AMD
+sudo apt install amd64-microcode</code></pre>
+
+      <h3>Firmware</h3>
 
       <pre><code>sudo apt install firmware-linux firmware-linux-nonfree firmware-misc-nonfree</code></pre>
 
-      <h3>Tweak Power management behaviour</h3>
+      <p>After installing firmware, reboot so the new blobs are loaded:</p>
+
+      <pre><code>sudo reboot</code></pre>
+
+      <h2>Install GPU Drivers</h2>
 
       <p>
-        Goto system settings -> power management and change the switch to power
-        profile values like this:
+        Which packages you need depends on your GPU vendor. Check what you have:
       </p>
+
+      <pre><code>lspci | grep -i vga</code></pre>
+
+      <h3>Intel</h3>
+
+      <p>
+        Intel integrated and discrete (Arc) GPUs work out of the box with the
+        open-source Mesa driver. No extra packages needed. If you want a newer
+        Mesa version for newer hardware:
+      </p>
+
+      <pre><code>sudo apt -t trixie-backports install mesa-utils libgl1-mesa-dri</code></pre>
+
+      <h3>AMD</h3>
+
+      <p>
+        AMD GPUs (Radeon and integrated) also work out of the box with Mesa's
+        RADV driver. No extra packages needed. For newer GPUs (RDNA3+):
+      </p>
+
+      <pre><code>sudo apt -t trixie-backports install mesa-utils libgl1-mesa-dri</code></pre>
+
+      <h3>NVIDIA</h3>
+
+      <p>
+        NVIDIA requires the proprietary driver from the non-free repository.
+        Install kernel headers first (required for DKMS to build the module):
+      </p>
+
+      <pre><code>sudo apt install linux-headers-amd64</code></pre>
+
+      <p>
+        Then install the driver. For most GPUs (Turing / RTX 20xx and newer),
+        use the open kernel module flavor:
+      </p>
+
+      <pre><code>sudo apt install nvidia-open-kernel-dkms nvidia-driver</code></pre>
+
+      <p>
+        For older GPUs (Maxwell, Pascal, Volta), use the proprietary flavor
+        instead:
+      </p>
+
+      <pre><code>sudo apt install nvidia-kernel-dkms nvidia-driver</code></pre>
+
+      <p>
+        If you're unsure which one to pick, run
+        <code>nvidia-detect</code> first and follow its recommendation.
+      </p>
+
+      <p>Reboot after installing the NVIDIA driver.</p>
+
+      <h2>Power Management</h2>
+
+      <p>
+        The right tool depends on your desktop environment. They are mutually
+        exclusive, so pick one.
+      </p>
+
+      <h3>GNOME or KDE (power-profiles-daemon)</h3>
+
+      <p>
+        Both GNOME and KDE integrate with
+        <code>power-profiles-daemon</code> by default. You'll see a Performance
+        / Balanced / Battery Saver switch in your power settings. It's usually
+        already installed. If not:
+      </p>
+
+      <pre><code>sudo apt install power-profiles-daemon</code></pre>
+
+      <p>You can also control it from the terminal:</p>
+
+      <pre><code># List available profiles
+powerprofilesctl list
+
+# Set a profile
+sudo powerprofilesctl set performance</code></pre>
+
+      <p>A sensible laptop setup:</p>
 
       <table>
         <tbody>
           <tr>
             <th>State</th>
-            <th>Value</th>
+            <th>Profile</th>
           </tr>
           <tr>
             <td>On AC Power</td>
-            <td>Performance</td>
+            <td>performance</td>
           </tr>
           <tr>
             <td>On Battery</td>
-            <td>Balanced</td>
+            <td>balanced</td>
           </tr>
           <tr>
             <td>On Low Battery</td>
-            <td>Battery Saver</td>
+            <td>power-saver</td>
           </tr>
         </tbody>
       </table>
 
-      <h2>Add multimedia repos</h2>
+      <h3>Lighter DEs (TLP)</h3>
 
       <p>
-        Goto <a href="https://www.deb-multimedia.org/">deb-multimedia.org</a>.
+        If you're on XFCE, MATE, Cinnamon, or a bare window manager, install TLP
+        instead. It gives you more granular control (Wi-Fi power save, USB
+        autosuspend, disk spin-down, NVMe APST) and works without DE
+        integration:
       </p>
 
-      <p>Scoll down and copy the repository url.</p>
+      <pre><code>sudo apt install tlp tlp-rdw
+sudo systemctl enable --now tlp</code></pre>
 
-      <div class="picture-container">
-        <img
-          src="/images/articles/debian-multimedia-repo.png"
-          alt="debian-multimedia-repo"
-        />
-      </div>
-
-      <p>Now install the downloaded .deb package using:</p>
-
-      <pre><code>sudo dpkg -i deb-multimedia-keyring_2024.9.1_all.deb</code></pre>
+      <p>
+        TLP works well out of the box for most people. If you want to tweak
+        things, the config is at <code>/etc/tlp.conf</code>.
+      </p>
 
       <blockquote>
-        The package name maybe change according to the file you downloaded.
-        Verify it is the correct file name using <strong>ls</strong> command
-        before installing.
+        Note: TLP and power-profiles-daemon conflict. If you install TLP on a
+        system that already has PPD, remove it first:
+        <code>sudo apt purge power-profiles-daemon</code>
       </blockquote>
 
-      <p>
-        Now you have to add the sources list. For that find your debian stanble
-        version. Currently in 2026, the stable release is
-        <strong>debian 13 trixie.</strong>
-      </p>
-
-      <div class="picture-container">
-        <img
-          src="/images/articles/debian-sources-file.png"
-          alt="debian-sources-file"
-        />
-      </div>
+      <h2>Install Multimedia Codecs</h2>
 
       <p>
-        As given above, add the file to
-        <strong>/etc/apt/sources.list.d/dmo.sources</strong> with the editor you
-        use (nano/vim).
+        With <code>non-free</code> enabled, you can install the full codec stack
+        directly from the official repos. No third-party repository needed:
       </p>
+
+      <pre><code>sudo apt install \
+  libavcodec-extra \
+  gstreamer1.0-plugins-good \
+  gstreamer1.0-plugins-bad \
+  gstreamer1.0-plugins-ugly \
+  gstreamer1.0-libav \
+  gstreamer1.0-pulseaudio</code></pre>
 
       <p>
-        Now just update the system and update the packages which are upgradable.
+        This covers H.264, H.265, AAC, MP4, and most other common formats in
+        browsers and media players.
       </p>
 
-      <pre><code>sudo apt update</code></pre>
-
-      <h2>Modernize apt repos</h2>
-
-      <p>
-        We can simply modernize apt custom added repositories using a single
-        command.
-      </p>
-
-      <pre><code>sudo apt modernize-sources</code></pre>
-
-      <h2>Firmware updates using the fwupd package</h2>
+      <h2>Firmware Updates Using fwupd</h2>
 
       <blockquote>
-        You can easily do all updates, including apt, flatpak, and firmware, via
-        plasma-discover if you are on kde. Otherwise gnome software. If you
-        prefer manual checking of firmware updates via terminal, then you can
-        use this method.
+        If you're on KDE you can do all updates, including apt, flatpak, and
+        firmware, via Plasma Discover. On GNOME, use GNOME Software. If you
+        prefer checking firmware updates manually from the terminal, use this:
       </blockquote>
 
-      <p>Download the fwupd package:</p>
+      <p>Install fwupd:</p>
 
       <pre><code>sudo apt install fwupd</code></pre>
 
@@ -213,26 +338,26 @@
 
       <pre><code>fwupdmgr update</code></pre>
 
-      <h2>Install and set up Flatpak.</h2>
+      <h2>Install and Set Up Flatpak</h2>
 
       <p>Install flatpak:</p>
 
       <pre><code>sudo apt install flatpak</code></pre>
 
-      <p>Add the Flathub integration plugin for gnome-software in gnome:</p>
+      <p>Add the Flathub integration for your desktop environment:</p>
 
-      <pre><code>sudo apt install gnome-software-plugin-flatpak</code></pre>
+      <pre><code># GNOME
+sudo apt install gnome-software-plugin-flatpak
 
-      <p>Add the Flathub integration plugin for Plasma Discover in KDE:</p>
-
-      <pre><code>sudo apt install plasma-discover-backend-flatpak</code></pre>
+# KDE
+sudo apt install plasma-discover-backend-flatpak</code></pre>
 
       <p>Add the Flathub repository:</p>
 
       <pre><code>sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo</code></pre>
 
       <p>
-        Now reboot the system. That's it; everything will work perfectly as
+        Now reboot the system. That's it; everything should work perfectly as
         expected.
       </p>
     </div>
