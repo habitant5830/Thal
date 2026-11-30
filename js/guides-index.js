@@ -4,20 +4,14 @@ const gridPosts = [
     title: "Debian Post-Install Guide for Modern Hardwares",
     summary:
       "A basic setup guide for users who prefer debian even if they have a modern hardware. This guide is mainly targeted at Intel based devices. ",
-    link: "/notebook/debian-post-install.html",
-  },
-  {
-    tag: "PROGRAMMING",
-    title: "Python: OS Module Basics",
-    summary: "Basic python os module commands explained.",
-    link: "/notebook/os-modules-basics.html",
+    link: "/guides/debian-installation.html",
   },
   {
     tag: "VOID",
     title: "Void Linux Setup Guide",
     summary:
       "A brief guide on the installation and setup of void linux as a daily driver.",
-    link: "/notebook/void-linux.html",
+    link: "/guides/void-installation.html",
   },
 ];
 

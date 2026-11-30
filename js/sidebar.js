@@ -9,7 +9,7 @@ const aside = `
       <img src="/images/home.png" alt="home" class="home" />
     </a>
 
-    <a href="/notebook.html"
+    <a href="/guides.html"
       ><img src="/images/notes.png" alt="notes" class="notes"
     /></a>
 
