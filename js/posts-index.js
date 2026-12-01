@@ -1,5 +1,6 @@
 const gridPosts = [
   {
+    category: "Privacy & Security",
     tag: "PRIVACY",
     title: "VPNs: Network Privacy and Anonymity",
     summary:
@@ -7,6 +8,7 @@ const gridPosts = [
     link: "/posts/vpn.html",
   },
   {
+    category: "Linux & Systems",
     tag: "REVIEW",
     title: "openSUSE: Leap and Tumbleweed",
     summary:
@@ -14,6 +16,7 @@ const gridPosts = [
     link: "/posts/opensuse.html",
   },
   {
+    category: "Web & Networks",
     tag: "ENSHITTIFICATION",
     title: "The Bloated Web",
     summary:
@@ -21,6 +24,7 @@ const gridPosts = [
     link: "/posts/bloated-web.html",
   },
   {
+    category: "Web & Networks",
     tag: "NETWORK",
     title: "DNS Explained",
     summary:
@@ -28,6 +32,7 @@ const gridPosts = [
     link: "/posts/dns.html",
   },
   {
+    category: "Privacy & Security",
     tag: "SECURITY",
     title: "Encryption on the Modern Web",
     summary:
@@ -35,6 +40,7 @@ const gridPosts = [
     link: "/posts/encryption.html",
   },
   {
+    category: "Privacy & Security",
     tag: "PRIVACY",
     title: "Browser Fingerprinting",
     summary:
@@ -42,6 +48,7 @@ const gridPosts = [
     link: "/posts/browser-fingerprinting.html",
   },
   {
+    category: "Privacy & Security",
     tag: "RECOMMENDATION",
     title: "Firefox Add-ons for Privacy",
     summary:
@@ -49,6 +56,7 @@ const gridPosts = [
     link: "/posts/firefox-addons.html",
   },
   {
+    category: "Browsers & Software",
     tag: "REVIEW",
     title: "Firefox: Features and Trade-offs",
     summary:
@@ -56,6 +64,7 @@ const gridPosts = [
     link: "/posts/mozilla-firefox.html",
   },
   {
+    category: "Browsers & Software",
     tag: "ANALYSIS",
     title: "Google Chrome and Browser Market Power",
     summary:
@@ -63,6 +72,7 @@ const gridPosts = [
     link: "/posts/google-chrome.html",
   },
   {
+    category: "Privacy & Security",
     tag: "PRIVACY",
     title: "How Mobile Phones Reveal Your Location",
     summary:
@@ -70,6 +80,7 @@ const gridPosts = [
     link: "/posts/location-tracking.html",
   },
   {
+    category: "Privacy & Security",
     tag: "PRIVACY",
     title: "Location Data: Surveillance, Profiling, and Privacy",
     summary:
@@ -77,6 +88,7 @@ const gridPosts = [
     link: "/posts/location-data.html",
   },
   {
+    category: "Privacy & Security",
     tag: "PRIVACY",
     title: "Meta Products and Privacy",
     summary:
@@ -84,6 +96,7 @@ const gridPosts = [
     link: "/posts/meta.html",
   },
   {
+    category: "Privacy & Security",
     tag: "PRIVACY",
     title: "Online Tracking Explained",
     summary:
@@ -91,6 +104,7 @@ const gridPosts = [
     link: "/posts/online-tracking.html",
   },
   {
+    category: "Digital Wellbeing",
     tag: "DIGITAL WELLBEING",
     title: "Short-Form Content and Attention",
     summary:
@@ -98,6 +112,7 @@ const gridPosts = [
     link: "/posts/short-form-contents.html",
   },
   {
+    category: "Digital Wellbeing",
     tag: "DIGITAL WELLBEING",
     title: "Social Media Use and Wellbeing",
     summary:
@@ -105,6 +120,7 @@ const gridPosts = [
     link: "/posts/social-media.html",
   },
   {
+    category: "Philosophy & Psychology",
     tag: "PSYCHOLOGY",
     title: "Trauma, Stress, and Recovery",
     summary:
@@ -112,6 +128,7 @@ const gridPosts = [
     link: "/posts/trauma.html",
   },
   {
+    category: "Browsers & Software",
     tag: "REVIEW",
     title: "Vivaldi on Linux: Features and Limitations",
     summary:
@@ -119,6 +136,7 @@ const gridPosts = [
     link: "/posts/vivaldi-browser.html",
   },
   {
+    category: "Philosophy & Psychology",
     tag: "PHILOSOPHY",
     title: "Nihilism and Modern Society",
     summary:
@@ -126,6 +144,7 @@ const gridPosts = [
     link: "/posts/nihilism.html",
   },
   {
+    category: "Linux & Systems",
     tag: "DEBIAN",
     title: "Debian Setup on Modern Hardware",
     summary:
@@ -133,12 +152,23 @@ const gridPosts = [
     link: "/posts/debian-installation.html",
   },
   {
+    category: "Linux & Systems",
     tag: "VOID",
     title: "Void Linux Setup Guide",
     summary:
       "A guide to installing and configuring Void Linux for everyday use.",
     link: "/posts/void-installation.html",
   },
+];
+
+/* Category display order */
+const categoryOrder = [
+  "Privacy & Security",
+  "Web & Networks",
+  "Browsers & Software",
+  "Linux & Systems",
+  "Digital Wellbeing",
+  "Philosophy & Psychology",
 ];
 
 /* Shared post card */
@@ -166,7 +196,7 @@ function card(post) {
   return article;
 }
 
-/* Render posts */
+/* Render an ordinary post grid */
 function renderPosts(container, posts) {
   if (!container) return;
 
@@ -179,11 +209,43 @@ function renderPosts(container, posts) {
   container.replaceChildren(fragment);
 }
 
-/* Posts page: all posts */
+/* Render posts grouped by category */
+function renderCategorizedPosts(container, posts) {
+  if (!container) return;
+
+  const fragment = document.createDocumentFragment();
+
+  categoryOrder.forEach((category) => {
+    const categoryPosts = posts.filter((post) => post.category === category);
+
+    if (categoryPosts.length === 0) return;
+
+    const section = document.createElement("section");
+    section.className = "post-category";
+
+    const heading = document.createElement("h2");
+    heading.className = "post-category-title";
+    heading.textContent = category;
+
+    const grid = document.createElement("div");
+    grid.className = "post-category-grid";
+
+    categoryPosts.forEach((post) => {
+      grid.appendChild(card(post));
+    });
+
+    section.append(heading, grid);
+    fragment.appendChild(section);
+  });
+
+  container.replaceChildren(fragment);
+}
+
+/* Posts page: categorized posts */
 const gridItems = document.getElementById("postsGrid");
 
 if (gridItems) {
-  renderPosts(gridItems, gridPosts);
+  renderCategorizedPosts(gridItems, gridPosts);
 }
 
 /* Homepage: first four posts */

@@ -368,8 +368,30 @@ tr:nth-child(even) {
   color: var(--status-passed-text);
 }
 
+.post-category {
+  margin: 2.5rem 0 3rem;
+}
+
+.post-category:first-child {
+  margin-top: 1rem;
+}
+
+.post-category-title {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: var(--color);
+  margin: 0 0 1rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.post-category-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
 /* Grid */
-#postsGrid,
 #indexPostsGrid {
   display: grid;
   gap: 2rem;
