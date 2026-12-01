@@ -1,0 +1,495 @@
+<!doctype html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>thal</title>
+  <link rel="stylesheet" href="/styles/style.css" />
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg" />
+</head>
+<body>
+  <div id="header"></div>
+  <div id="box1">
+    <h2>Browser Fingerprinting: How Websites Recognise Your Browser</h2>
+  </div>
+
+  <main id="article">
+    <div>
+      <p>
+        Websites do not need cookies or account logins to distinguish one
+        browser from another. A combination of browser settings, device
+        characteristics, and rendering behaviour can create a recognisable
+        pattern known as a
+        <strong>browser fingerprint</strong>.
+      </p>
+
+      <p>
+        Fingerprinting is used for purposes such as fraud prevention, security,
+        analytics, and advertising. However, it can also enable persistent
+        tracking without relying on conventional identifiers such as cookies.
+        Understanding what information browsers expose—and how that information
+        can be combined—is essential to understanding this privacy risk.
+      </p>
+
+      <h2>What Is Browser Fingerprinting?</h2>
+
+      <p>
+        Browser fingerprinting is a technique that identifies or distinguishes
+        browsers by collecting multiple characteristics and combining them into
+        a profile.
+      </p>
+
+      <p>These characteristics can include:</p>
+
+      <ul>
+        <li>Browser and operating system information.</li>
+        <li>Screen dimensions and display characteristics.</li>
+        <li>Language and timezone settings.</li>
+        <li>Available fonts and browser features.</li>
+        <li>Graphics and audio rendering behaviour.</li>
+        <li>Hardware capabilities exposed through browser APIs.</li>
+      </ul>
+
+      <p>
+        Individual attributes are rarely sufficient to identify a browser. Their
+        combined configuration can be more distinctive, especially when uncommon
+        settings or hardware characteristics are involved.
+      </p>
+
+      <p>
+        Unlike cookies, fingerprinting does not depend on storing a conventional
+        identifier in the browser. Instead, a website can reconstruct a similar
+        collection of signals during subsequent visits and attempt to recognise
+        the same browser.
+      </p>
+
+      <h2>How Is Fingerprinting Collected?</h2>
+
+      <p>
+        Websites can obtain browser and device information through several
+        interfaces. JavaScript makes many of these measurements possible, but
+        fingerprinting is not limited to JavaScript. Some characteristics are
+        visible through network protocols and other parts of the connection.
+      </p>
+
+      <h3>Canvas fingerprinting</h3>
+
+      <p>
+        HTML Canvas allows websites to draw text and graphics directly in the
+        browser. The resulting image can vary slightly depending on the browser,
+        operating system, graphics stack, fonts, and rendering configuration.
+      </p>
+
+      <p>
+        A fingerprinting script can draw a predefined image, read its pixel
+        data, and derive a value from the result. Differences in text rendering,
+        anti-aliasing, and graphics processing can contribute to a
+        distinguishable output.
+      </p>
+
+      <p>
+        Canvas fingerprinting does not reveal a complete hardware specification.
+        It uses rendering differences as one signal among many.
+      </p>
+
+      <h3>WebGL and graphics fingerprinting</h3>
+
+      <p>
+        WebGL is a browser API for rendering interactive 2D and 3D graphics
+        through a graphics processing unit (GPU).
+      </p>
+
+      <p>
+        Websites can inspect certain graphics capabilities and, where permitted,
+        obtain information about the graphics implementation. They can also
+        render predefined scenes and measure differences in the resulting
+        output.
+      </p>
+
+      <p>
+        These differences can reflect the GPU, graphics driver, operating
+        system, browser implementation, and rendering configuration. Browser
+        privacy protections may restrict or modify some of the information
+        exposed through these interfaces.
+      </p>
+
+      <h3>WebGPU fingerprinting</h3>
+
+      <p>
+        WebGPU is a modern browser API that provides access to GPU-accelerated
+        graphics and computation. It exposes device capabilities and allows
+        applications to perform more advanced operations than traditional WebGL
+        workloads.
+      </p>
+
+      <p>
+        Its capabilities introduce additional fingerprinting surfaces.
+        Researchers have demonstrated that GPU execution behaviour and
+        hardware-specific characteristics can help distinguish devices. The
+        degree of exposure depends on the browser implementation and its privacy
+        protections.
+      </p>
+
+      <p>
+        WebGPU is not inherently a tracking mechanism. It is a legitimate
+        technology for graphics, computation, and other demanding web
+        applications. Its privacy implications arise from the characteristics
+        that websites can measure.
+      </p>
+
+      <h3>Audio fingerprinting</h3>
+
+      <p>
+        The Web Audio API allows websites to generate and process audio within
+        the browser. Its processing behaviour can differ across combinations of
+        browsers, operating systems, and audio implementations.
+      </p>
+
+      <p>
+        A script can generate a predefined audio signal, process it through
+        audio nodes, and examine the resulting output. Small differences in
+        numerical processing can contribute to an audio fingerprint.
+      </p>
+
+      <p>
+        This does not require recording the user's microphone or listening to
+        their surroundings. Audio fingerprinting can use generated audio
+        processed entirely within the browser.
+      </p>
+
+      <h3>Font fingerprinting</h3>
+
+      <p>
+        Installed fonts can contribute to browser fingerprinting because
+        different systems have different font collections.
+      </p>
+
+      <p>
+        A website may test whether particular fonts are available by comparing
+        the dimensions of rendered text against expected measurements. If a font
+        is installed, the resulting text dimensions may differ from the fallback
+        font.
+      </p>
+
+      <p>
+        The collection of available fonts can provide another distinguishing
+        signal. Modern privacy-focused browsers may restrict font enumeration or
+        standardise which fonts are available to websites.
+      </p>
+
+      <h3>Other browser and device signals</h3>
+
+      <p>
+        Fingerprinting can combine many additional characteristics beyond
+        graphics, fonts, and audio:
+      </p>
+
+      <ul>
+        <li>
+          <strong>Browser configuration:</strong> User-agent information,
+          supported features, language preferences, and browser behaviour.
+        </li>
+        <li>
+          <strong>Hardware capabilities:</strong> Coarse information such as
+          available processor concurrency, device memory, and graphics
+          capabilities, where exposed by the browser.
+        </li>
+        <li>
+          <strong>Display characteristics:</strong> Screen dimensions, available
+          display area, colour depth, and pixel density.
+        </li>
+        <li>
+          <strong>Timezone and locale:</strong> Regional settings, preferred
+          languages, and timezone information.
+        </li>
+        <li>
+          <strong>Interaction and timing:</strong> Differences in how a device
+          performs certain operations can provide additional signals.
+        </li>
+      </ul>
+
+      <p>
+        Websites generally do not receive unrestricted access to every system
+        property. Browser APIs expose specific information, often with
+        restrictions or reduced precision. Installed extensions, for example,
+        are not normally presented as a complete readable list to every website,
+        although some extensions may be detectable through indirect signals.
+      </p>
+
+      <h2>Fingerprinting Beyond JavaScript</h2>
+
+      <p>
+        JavaScript is an important source of browser fingerprinting signals, but
+        it is not the only one. Network connections can also expose
+        characteristics of the software establishing them.
+      </p>
+
+      <p>
+        For example, TLS clients can differ in their supported cipher suites,
+        extensions, and the order in which connection parameters are presented.
+        These characteristics can contribute to a TLS fingerprint.
+      </p>
+
+      <p>
+        Unlike Canvas or WebGL measurements, TLS fingerprinting takes place at
+        the network layer. It does not require a website to execute JavaScript
+        in the browser.
+      </p>
+
+      <p>
+        This distinction matters because disabling JavaScript does not eliminate
+        every form of browser or device fingerprinting.
+      </p>
+
+      <h2>How Fingerprints Are Used for Tracking</h2>
+
+      <p>
+        A fingerprint is not necessarily a permanent or globally unique
+        identifier. It is better understood as a collection of signals that can
+        help a service distinguish one browser from others.
+      </p>
+
+      <p>
+        When a browser revisits a website, the service may collect similar
+        characteristics and compare them with previously observed profiles. If
+        enough signals match, it may infer that the same browser has returned.
+      </p>
+
+      <p>
+        Third-party tracking services can potentially use these signals across
+        different websites when their code is present on those sites and the
+        relevant data can be associated. Cross-browser or cross-device
+        identification is also possible in some circumstances, but it is not
+        guaranteed by fingerprinting alone.
+      </p>
+
+      <p>
+        Fingerprinting can be combined with cookies, account activity, IP
+        addresses, and other identifiers to strengthen recognition. A VPN
+        changes the public IP address visible to websites, but it does not
+        automatically change the browser characteristics used for
+        fingerprinting.
+      </p>
+
+      <h2>Why Reduce Browser Fingerprinting?</h2>
+
+      <p>
+        Fingerprinting can make it harder to limit tracking through conventional
+        browser controls. Clearing cookies or opening a private browsing window
+        does not necessarily change the characteristics exposed by the browser.
+      </p>
+
+      <p>
+        The objective of fingerprinting protection is not necessarily to hide
+        every device attribute. It is to reduce the amount of distinguishing
+        information available and make the browser less unique among other
+        users.
+      </p>
+
+      <p>
+        This is an important distinction. Returning random values for every
+        request can make a browser appear more unusual. Effective protection
+        often relies on standardising information or reducing the precision of
+        exposed values rather than indiscriminately spoofing everything.
+      </p>
+
+      <h2>Reducing Fingerprinting Exposure</h2>
+
+      <h3>Browser-level protection</h3>
+
+      <p>
+        Browser-level protections are generally more effective than relying
+        entirely on extensions because the browser controls the APIs and
+        information exposed to websites.
+      </p>
+
+      <p>
+        Some browsers are designed with fingerprinting resistance as a central
+        privacy feature:
+      </p>
+
+      <ul>
+        <li>
+          <strong>Tor Browser:</strong> Designed to make users more
+          indistinguishable by standardising browser characteristics,
+          restricting information exposure, and using measures such as
+          letterboxing and first-party isolation.
+        </li>
+        <li>
+          <strong>Mullvad Browser:</strong> Uses privacy protections developed
+          through the Tor Browser project, but does not route traffic through
+          the Tor network by default. It is designed to reduce fingerprinting
+          and tracking.
+        </li>
+        <li>
+          <strong>Firefox:</strong> Provides Enhanced Tracking Protection,
+          including protection against known fingerprinters and measures that
+          limit information exposed to suspected fingerprinters.
+        </li>
+        <li>
+          <strong>Brave:</strong> Includes built-in fingerprinting protection.
+          Its approach includes introducing controlled randomness to certain
+          browser signals, with additional protections for graphics-related
+          fingerprinting.
+        </li>
+        <li>
+          <strong>LibreWolf:</strong> A Firefox-based browser with privacy and
+          security-oriented defaults. Its configuration can reduce
+          fingerprinting exposure, although its protections should not be
+          assumed to be identical to Tor Browser's.
+        </li>
+      </ul>
+
+      <p>
+        No browser makes fingerprinting impossible. Their approaches differ in
+        how they restrict, standardise, or modify information, and stronger
+        protections can sometimes affect website compatibility.
+      </p>
+
+      <h3>Content blockers and script restrictions</h3>
+
+      <p>
+        Extensions can provide another layer of protection, particularly against
+        known tracking scripts and third-party requests.
+      </p>
+
+      <ul>
+        <li>
+          <strong>uBlock Origin:</strong> A broad-spectrum content blocker that
+          can block known tracking domains, scripts, and network requests. It is
+          useful for reducing exposure to known tracking infrastructure, but it
+          is not a complete fingerprinting defence.
+        </li>
+        <li>
+          <strong>NoScript:</strong> Allows users to restrict JavaScript and
+          other active content on a per-site basis. This can reduce some
+          fingerprinting opportunities, but it may also break website
+          functionality and cannot prevent passive network-level fingerprinting.
+        </li>
+      </ul>
+
+      <p>
+        These tools have different purposes. A content blocker can prevent known
+        tracking resources from loading, while script restrictions can limit
+        certain browser API measurements. Neither replaces browser-level
+        fingerprinting resistance.
+      </p>
+
+      <h3>Browser configuration</h3>
+
+      <p>
+        Firefox users who want additional control can examine projects that
+        provide privacy-oriented configuration:
+      </p>
+
+      <ul>
+        <li>
+          <a
+            href="https://github.com/yokoffing/Betterfox"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Betterfox</a
+          >
+        </li>
+        <li>
+          <a
+            href="https://github.com/celenityy/Phoenix"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Phoenix</a
+          >
+        </li>
+        <li>
+          <a
+            href="https://github.com/arkenfox/user.js/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Arkenfox</a
+          >
+        </li>
+      </ul>
+
+      <p>
+        These projects modify browser preferences and may introduce
+        compatibility or usability trade-offs. They should be reviewed before
+        installation rather than applied as unexplained collections of settings.
+      </p>
+
+      <h2>Testing Browser Fingerprinting</h2>
+
+      <p>
+        Several websites demonstrate what information a browser exposes and how
+        distinguishable its configuration may be. These tests are useful for
+        understanding fingerprinting, but their results should not be
+        interpreted as definitive measurements of anonymity or security.
+      </p>
+
+      <ul>
+        <li>
+          <a
+            href="https://coveryourtracks.eff.org/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Cover Your Tracks</a
+          >
+          — examines browser tracking protection and fingerprint
+          distinguishability.
+        </li>
+        <li>
+          <a
+            href="https://amiunique.org/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Am I Unique?</a
+          >
+          — demonstrates how browser attributes can be combined into
+          fingerprints and compared with other visitors.
+        </li>
+        <li>
+          <a
+            href="https://abrahamjuliot.github.io/creepjs/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >CreepJS</a
+          >
+          — provides a more technical examination of browser properties,
+          inconsistencies, and fingerprinting signals.
+        </li>
+      </ul>
+
+      <p>
+        A test result is only a snapshot of the browser and environment being
+        tested. It does not establish that a browser is anonymous, that a
+        particular service is tracking you, or that your fingerprint will remain
+        unchanged.
+      </p>
+
+      <h2>Conclusion</h2>
+
+      <p>
+        Browser fingerprinting demonstrates that privacy risks extend beyond
+        cookies and IP addresses. A combination of browser, software, hardware,
+        and network characteristics can help services recognise a browser across
+        visits.
+      </p>
+
+      <p>
+        Reducing fingerprinting exposure requires more than changing an IP
+        address or installing an extension. Browser-level protections,
+        standardised configurations, and limiting unnecessary tracking resources
+        provide a more practical approach.
+      </p>
+
+      <p>
+        The objective is not to become invisible to every website. It is to
+        reduce unnecessary information exposure and make persistent
+        identification more difficult.
+      </p>
+    </div>
+  </main>
+
+  <div id="footerPlace"></div>
+  <!-- Script section -->
+  <script src="/js/header.js" defer></script>
+  <script src="/js/table-of-contents.js"></script>
+  <script src="/js/footer.js" defer></script>
+</body>

@@ -4,7 +4,7 @@ const gridPosts = [
     title: "VPNs: Network Privacy and Anonymity",
     summary:
       "How VPNs route and encrypt network traffic, with an overview of providers, logging policies, and privacy limitations.",
-    link: "/posts/why_use_a_vpn.html",
+    link: "/posts/vpn.html",
   },
   {
     tag: "REVIEW",
@@ -25,7 +25,7 @@ const gridPosts = [
     title: "DNS Explained",
     summary:
       "How DNS resolution works and how DNS provider choice affects privacy and security.",
-    link: "/posts/domain-name-system.html",
+    link: "/posts/dns.html",
   },
   {
     tag: "SECURITY",
@@ -39,7 +39,7 @@ const gridPosts = [
     title: "Browser Fingerprinting",
     summary:
       "Common fingerprinting signals, including Canvas, WebGL, audio, and timing, and ways to reduce exposure.",
-    link: "/posts/fingerprinting.html",
+    link: "/posts/browser-fingerprinting.html",
   },
   {
     tag: "RECOMMENDATION",
@@ -53,7 +53,7 @@ const gridPosts = [
     title: "Firefox: Features and Trade-offs",
     summary:
       "An assessment of Firefox's features, resource use, privacy controls, and areas for improvement.",
-    link: "/posts/firefox-browser-review.html",
+    link: "/posts/mozilla-firefox.html",
   },
   {
     tag: "ANALYSIS",
@@ -95,7 +95,7 @@ const gridPosts = [
     title: "Social Media Use and Wellbeing",
     summary:
       "Research on social media use, potential effects on wellbeing, and reasons people choose to take breaks.",
-    link: "/posts/social-media-detox.html",
+    link: "/posts/social-media.html",
   },
   {
     tag: "PSYCHOLOGY",
@@ -109,7 +109,7 @@ const gridPosts = [
     title: "Vivaldi on Linux: Features and Limitations",
     summary:
       "An assessment of Vivaldi's features, Linux support, resource use, and limitations.",
-    link: "/posts/vivaldi-browser-review.html",
+    link: "/posts/vivaldi-browser.html",
   },
   {
     tag: "PHILOSOPHY",

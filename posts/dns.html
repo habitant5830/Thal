@@ -1,0 +1,418 @@
+<!doctype html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>Thal</title>
+  <link rel="stylesheet" href="/styles/style.css" />
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg" />
+</head>
+<body>
+  <div id="header"></div>
+
+  <div id="box1">
+    <h2>DNS</h2>
+  </div>
+
+  <main id="article">
+    <div>
+      <p>
+        Domain Name System (DNS) is one of the fundamental services behind
+        internet communication. It allows applications to locate network
+        services using human-readable domain names rather than requiring users
+        to remember IP addresses.
+      </p>
+
+      <p>
+        DNS is often treated as a background component of browsing, but its role
+        extends beyond convenience. The resolver handling a query can observe
+        which domain names a device requests, making DNS an important part of
+        both network infrastructure and privacy.
+      </p>
+
+      <h2>How DNS Works</h2>
+
+      <p>
+        DNS is a distributed naming system. It maps domain names to resource
+        records that contain information about network services. For web
+        browsing, the most relevant records are <strong>A</strong> records for
+        IPv4 addresses and <strong>AAAA</strong> records for IPv6 addresses.
+      </p>
+
+      <p>
+        A domain name is not an IP address, nor does it necessarily identify a
+        single server. A domain can resolve to multiple addresses, use aliases,
+        or point to infrastructure distributed across different locations. DNS
+        can also return other record types, including mail server and
+        verification records.
+      </p>
+
+      <h3>Domain names and IP addresses</h3>
+
+      <p>
+        A domain name is a human-readable name within the DNS hierarchy. An IP
+        address identifies a network interface or endpoint used for
+        communication across an IP network.
+      </p>
+
+      <p>
+        IPv4 uses 32-bit addresses, commonly written as four decimal numbers,
+        such as <code>142.250.190.23</code>. The available IPv4 address space
+        became insufficient for the continued growth of the internet, which
+        contributed to the development and deployment of IPv6.
+      </p>
+
+      <p>
+        IPv6 uses 128-bit addresses, written in hexadecimal notation, such as
+        <code>2607:f8b0:4005:802::200e</code>. Its much larger address space
+        supports the continued expansion of internet-connected devices.
+      </p>
+
+      <p>
+        An IP address should not be treated as a permanent identity for a person
+        or device. Addresses can be dynamic, shared through network address
+        translation (NAT), or assigned to infrastructure serving many users.
+      </p>
+
+      <h3>Where DNS fits into a URL</h3>
+
+      <p>
+        A URL identifies a resource and includes several components. DNS is
+        concerned primarily with resolving the hostname, not translating the
+        entire URL.
+      </p>
+
+      <p>
+        For example, in
+        <code>https://www.example.com/articles?category=privacy</code>:
+      </p>
+
+      <ul>
+        <li>
+          <strong>Scheme:</strong> <code>https</code>, which specifies the
+          protocol.
+        </li>
+        <li>
+          <strong>Hostname:</strong> <code>www.example.com</code>, which DNS
+          resolves.
+        </li>
+        <li>
+          <strong>Path:</strong> <code>/articles</code>, identifying a resource
+          on the server.
+        </li>
+        <li>
+          <strong>Query:</strong> <code>category=privacy</code>, providing
+          additional parameters.
+        </li>
+      </ul>
+
+      <p>
+        The <strong>top-level domain (TLD)</strong> is the final label in a
+        domain name. Common examples include <code>.com</code>,
+        <code>.org</code>, and country-code extensions such as
+        <code>.de</code> and <code>.nl</code>. TLDs form part of the DNS
+        hierarchy and help organise its namespace.
+      </p>
+
+      <h2>DNS Resolution</h2>
+
+      <p>
+        When an application needs to connect to a hostname, it requests the
+        corresponding DNS record from a resolver. If the answer is not already
+        available in a cache, the recursive resolver can query the DNS hierarchy
+        to obtain it.
+      </p>
+
+      <p>A typical resolution process involves four components:</p>
+
+      <ul>
+        <li>
+          <strong>Stub resolver:</strong> The component on the user's device
+          that sends DNS requests to a configured recursive resolver.
+        </li>
+        <li>
+          <strong>Root name server:</strong> Directs the resolver towards the
+          appropriate TLD name servers.
+        </li>
+        <li>
+          <strong>TLD name server:</strong> Provides information about the
+          authoritative name servers responsible for a domain.
+        </li>
+        <li>
+          <strong>Authoritative name server:</strong> Holds the DNS records for
+          the domain and provides the requested information.
+        </li>
+      </ul>
+
+      <p>
+        The recursive resolver follows these referrals until it obtains an
+        answer or encounters an error. It then returns the result to the
+        requesting device and may retain the record in its cache.
+      </p>
+
+      <p>
+        This is a simplified representation. In practice, the resolver may
+        already have the answer cached, and applications or operating systems
+        may use different resolution mechanisms.
+      </p>
+
+      <h3>DNS caching and TTL</h3>
+
+      <p>
+        DNS caching reduces repeated queries and improves resolution efficiency.
+        Results can be cached at several points, including the browser,
+        operating system, local network resolver, and recursive DNS provider.
+        The exact caching arrangement depends on the system and its
+        configuration.
+      </p>
+
+      <p>
+        Each DNS record has a <strong>Time to Live (TTL)</strong> value. It
+        specifies how long a resolver may retain that record in its cache before
+        it should be considered expired. Once the cached result expires, the
+        resolver may need to obtain a fresh answer.
+      </p>
+
+      <p>
+        Caching does not eliminate DNS resolution. It reduces how often the same
+        information needs to be retrieved from upstream name servers.
+      </p>
+
+      <h2>DNS Privacy and Security</h2>
+
+      <p>
+        Traditional DNS queries are commonly transmitted without encryption.
+        When a device uses an unencrypted DNS resolver, the query can be
+        observed by parties able to inspect traffic along the network path.
+      </p>
+
+      <p>This creates several privacy and security concerns:</p>
+
+      <ul>
+        <li>
+          <strong>DNS observation:</strong> An ISP, network operator, or other
+          on-path observer may be able to read unencrypted DNS queries and build
+          a record of requested domain names.
+        </li>
+        <li>
+          <strong>DNS manipulation:</strong> An attacker or network operator
+          able to interfere with unencrypted DNS traffic may alter responses,
+          redirecting users to unintended addresses or preventing domains from
+          resolving.
+        </li>
+        <li>
+          <strong>Resolver logging:</strong> The recursive resolver receives DNS
+          requests and can potentially associate them with the client's IP
+          address. Choosing a different resolver therefore changes which
+          organisation handles this part of the browsing activity.
+        </li>
+      </ul>
+
+      <p>
+        HTTPS protects the contents of a connection between a browser and a
+        website, but it does not automatically encrypt the DNS query used to
+        locate that website. DNS privacy and web traffic encryption are separate
+        concerns.
+      </p>
+
+      <h2>Encrypted DNS</h2>
+
+      <p>
+        Encrypted DNS protects queries between a device and its configured
+        resolver. It prevents ordinary on-path observers from directly reading
+        or modifying those queries while they travel across the network.
+      </p>
+
+      <h3>DNS over HTTPS (DoH)</h3>
+
+      <p>
+        DoH transports DNS queries through HTTPS connections, commonly using
+        port <code>443</code>. Because it uses the same transport as ordinary
+        HTTPS traffic, DNS requests are harder for network intermediaries to
+        distinguish from other encrypted web traffic.
+      </p>
+
+      <h3>DNS over TLS (DoT)</h3>
+
+      <p>
+        DoT encrypts DNS communication using TLS, commonly over port
+        <code>853</code>. It provides transport encryption similar to DoH, but
+        uses a dedicated port that network administrators can identify and
+        manage more easily.
+      </p>
+
+      <p>
+        Neither protocol is inherently a complete privacy solution. Both protect
+        the connection to the selected resolver, but that resolver still
+        processes the queries. Its logging practices, data retention policies,
+        and operational security therefore remain relevant.
+      </p>
+
+      <h3>DNSSEC: A different security layer</h3>
+
+      <p>
+        DNSSEC (Domain Name System Security Extensions) is often confused with
+        encrypted DNS. The two solve different problems.
+      </p>
+
+      <p>
+        DNSSEC uses digital signatures to help validate the authenticity and
+        integrity of DNS records. It helps protect against forged or manipulated
+        DNS responses, but does not encrypt DNS queries or conceal them from
+        network observers.
+      </p>
+
+      <p>
+        Encrypted DNS protects the transport between the client and resolver.
+        DNSSEC helps establish whether DNS data can be trusted. They are
+        complementary rather than interchangeable technologies.
+      </p>
+
+      <h2>What Encrypted DNS Does Not Protect</h2>
+
+      <p>
+        Encrypting DNS queries reduces one source of network-level exposure, but
+        it does not make browsing anonymous or prevent every form of monitoring.
+      </p>
+
+      <ul>
+        <li>
+          <strong>Destination visibility:</strong> An ISP may still infer
+          destinations from IP addresses, traffic patterns, and other metadata.
+          TLS server name information may also reveal a hostname when Encrypted
+          Client Hello (ECH) is not in use.
+        </li>
+        <li>
+          <strong>IP-based blocking:</strong> Encrypted DNS does not bypass
+          restrictions implemented through IP address filtering or other
+          network-level controls.
+        </li>
+        <li>
+          <strong>Tracking:</strong> Cookies, browser fingerprinting, account
+          activity, and application telemetry operate independently of DNS
+          encryption.
+        </li>
+        <li>
+          <strong>Traffic analysis:</strong> Encryption does not conceal all
+          connection metadata, such as timing, volume, or the IP address of the
+          destination.
+        </li>
+        <li>
+          <strong>Network throttling:</strong> DoH and DoT do not prevent an ISP
+          from applying bandwidth limits or traffic-management policies.
+        </li>
+      </ul>
+
+      <p>
+        A VPN can provide an additional layer of network privacy by routing
+        traffic through an encrypted tunnel. However, the VPN provider becomes
+        part of the trust relationship, and DNS requests must be correctly
+        routed through the tunnel to avoid leaks.
+      </p>
+
+      <h2>Choosing a DNS Resolver</h2>
+
+      <p>
+        Encrypted DNS is only one factor when selecting a resolver. The
+        organisation operating the service may receive a substantial amount of
+        information about the domains requested by its users.
+      </p>
+
+      <p>
+        Consider the provider's logging and retention policies, jurisdiction,
+        transparency, security practices, filtering options, and ability to
+        support DNSSEC. A privacy policy alone is not proof that a service
+        collects no data.
+      </p>
+
+      <p>Some established public DNS services include:</p>
+
+      <ul>
+        <li>
+          <a
+            href="https://www.cloudflare.com/1.1.1.1/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Cloudflare DNS</a
+          >
+          — offers public DNS with DoH and DoT support.
+        </li>
+        <li>
+          <a href="https://quad9.net/" target="_blank" rel="noopener noreferrer"
+            >Quad9</a
+          >
+          — provides public DNS with security-oriented threat blocking.
+        </li>
+        <li>
+          <a
+            href="https://nextdns.io/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >NextDNS</a
+          >
+          — provides configurable filtering, analytics, and encrypted DNS.
+        </li>
+        <li>
+          <a
+            href="https://controld.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Control D</a
+          >
+          — offers configurable DNS filtering and resolver profiles.
+        </li>
+        <li>
+          <a
+            href="https://adguard-dns.io/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >AdGuard DNS</a
+          >
+          — provides DNS-level filtering for ads, trackers, and other
+          categories.
+        </li>
+      </ul>
+
+      <p>
+        These services differ in their policies, features, and filtering
+        behaviour. They should not be treated as interchangeable or assumed to
+        provide identical privacy guarantees. Review their current documentation
+        before choosing one.
+      </p>
+
+      <p>
+        Filtering projects such as
+        <a
+          href="https://github.com/hagezi/dns-blocklists"
+          target="_blank"
+          rel="noopener noreferrer"
+          >HaGeZi DNS Blocklists</a
+        >
+        are also available, but they are blocklists rather than independent DNS
+        resolver services. They can be used with compatible filtering resolvers.
+      </p>
+
+      <h2>Conclusion</h2>
+
+      <p>
+        DNS is essential to how internet services are located, but traditional
+        unencrypted queries expose information about the domains a device
+        requests. DoH and DoT reduce this exposure by encrypting communication
+        with the selected resolver, while DNSSEC provides a separate mechanism
+        for validating DNS data.
+      </p>
+
+      <p>
+        None of these technologies provides anonymity on its own. Encrypted DNS
+        changes who can observe DNS queries in transit; it does not eliminate
+        destination metadata, browser tracking, or the need to trust the
+        resolver handling those queries.
+      </p>
+    </div>
+  </main>
+
+  <div id="footerPlace"></div>
+  <!-- Script section -->
+  <script src="/js/header.js" defer></script>
+  <script src="/js/table-of-contents.js"></script>
+  <script src="/js/footer.js" defer></script>
+</body>

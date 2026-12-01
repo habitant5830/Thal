@@ -1,0 +1,239 @@
+<!doctype html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>thal</title>
+  <link rel="stylesheet" href="/styles/style.css" />
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg" />
+</head>
+<body>
+  <div id="header"></div>
+  <div id="box1">
+    <h2>Vivaldi on Linux: Customization, Privacy, and Extension Limitations</h2>
+  </div>
+
+  <main id="article">
+    <div>
+      <p>
+        Vivaldi is a Chromium-based browser known for its extensive
+        customization options, built-in productivity tools, and configurable
+        interface. Unlike browsers that prioritise a minimal experience, Vivaldi
+        offers a large number of controls directly within the browser.
+      </p>
+
+      <p>
+        I tested Vivaldi on Linux to evaluate its installation, customization,
+        synchronization, built-in content blocking, and compatibility with
+        browser extensions. The experience revealed several strengths, along
+        with limitations that matter to users who depend on a particular privacy
+        and extension setup.
+      </p>
+
+      <h2>Installation and First Impressions</h2>
+
+      <p>
+        I tested Vivaldi on Debian-based Linux. Since it is not included in
+        Debian's standard repositories, I downloaded the official DEB package
+        from Vivaldi's website. The package also adds Vivaldi's repository,
+        allowing the browser to receive updates through the system's package
+        manager.
+      </p>
+
+      <p>
+        The first launch presents a setup wizard with several configuration
+        steps. Users can choose interface preferences, themes, and other options
+        before reaching the start page. This reflects Vivaldi's
+        customization-focused approach, although users who prefer a minimal
+        initial setup may find the process unnecessarily involved.
+      </p>
+
+      <p>
+        The start page includes Speed Dial shortcuts and configurable search
+        options. Startpage was selected as the default search engine in my
+        installation. Search-engine availability and defaults can vary by region
+        and setup configuration.
+      </p>
+
+      <h2>Customization and Synchronization</h2>
+
+      <p>
+        Customization is one of Vivaldi's strongest features. Users can
+        configure the interface, toolbars, tabs, keyboard shortcuts, themes, and
+        other browser behaviours. It also includes synchronization for
+        transferring selected browser data between devices.
+      </p>
+
+      <p>
+        During my testing, synchronization worked for some extension data but
+        not others. SponsorBlock and Return YouTube Dislike retained their
+        configurations, while AI Block for YouTube and Reddit Enhancer did not
+        transfer their settings successfully.
+      </p>
+
+      <p>
+        These results should not be treated as evidence that synchronization is
+        universally unreliable. Extension developers determine how their
+        extensions store and expose configuration data, and compatibility can
+        vary. However, users should not assume that installing the same
+        extensions on another device will reproduce their complete setup.
+      </p>
+
+      <h2>Built-in Ad and Tracker Blocking</h2>
+
+      <p>
+        Vivaldi includes a native ad and tracker blocker that uses filter lists
+        to block known advertising and tracking requests. It supports multiple
+        blocking levels, custom lists, and per-site settings. Users can adjust
+        these options without installing a separate extension.
+      </p>
+
+      <p>
+        In my testing, the built-in blocker did not remove all advertising
+        elements from the websites I visited. Some promotional banners and
+        advertisements remained visible, particularly on news websites. The
+        results varied between sites.
+      </p>
+
+      <p>
+        This does not mean the blocker provides no protection. Filter-based
+        blocking depends on the lists being used, how frequently they are
+        updated, and how websites deliver their advertising. No filter-based
+        blocker can guarantee that every advertisement or tracking method will
+        be detected.
+      </p>
+
+      <p>
+        Vivaldi allows users to enable additional sources and create custom
+        blocking configurations. However, users who depend on advanced cosmetic
+        filtering and extensive filter-list controls may still prefer a
+        dedicated content-blocking extension.
+      </p>
+
+      <h2>Extensions and Manifest V3</h2>
+
+      <p>
+        Vivaldi supports Chromium extensions, including extensions available
+        through the Chrome Web Store. This provides access to a large extension
+        ecosystem, but compatibility is not guaranteed for every extension or
+        configuration.
+      </p>
+
+      <p>
+        During my testing, I encountered difficulties installing and managing
+        certain extensions. The Chrome Web Store sometimes displayed prompts
+        encouraging me to switch to Chrome, even after changing Vivaldi's
+        reported browser identity.
+      </p>
+
+      <p>
+        Vivaldi also supports manually loading unpacked extensions through its
+        extensions management page. This requires downloading the extension
+        files, extracting them, enabling Developer Mode, and selecting the
+        extracted directory. It is a workable alternative, but less convenient
+        than a normal store installation.
+      </p>
+
+      <p>
+        Another factor is the transition from Manifest V2 to Manifest V3.
+        Chromium's extension platform changes affect extensions that depend on
+        capabilities available under the older manifest. In particular, the
+        transition changes how extensions can inspect and modify network
+        requests. This has implications for some content blockers and other
+        extensions.
+      </p>
+
+      <p>
+        Vivaldi has developed its own built-in blocker partly to reduce
+        dependence on the Chromium extension ecosystem. However, that does not
+        make the browser independent of Chromium's underlying architecture. Its
+        extension compatibility and long-term options remain connected to
+        changes in the platform.
+      </p>
+
+      <p>
+        This is a broader limitation of Chromium-based browsers, rather than a
+        problem exclusive to Vivaldi. The extent of the impact depends on the
+        browser's implementation and the extensions being used.
+      </p>
+
+      <h2>Testing uBlock Origin Lite</h2>
+
+      <p>
+        I also tested uBlock Origin Lite as an alternative to the full uBlock
+        Origin extension. After adding three external filter lists, the
+        extension repeatedly failed in my Vivaldi installation. Its settings
+        page became blank, and resetting the extension was the only way I found
+        to restore its configuration.
+      </p>
+
+      <p>
+        This was a problem in my particular test environment, not proof that
+        uBlock Origin Lite is generally unstable or incompatible with Vivaldi.
+        Extension behaviour can depend on browser versions, extension releases,
+        and individual filter configurations.
+      </p>
+
+      <p>
+        It is also worth distinguishing uBlock Origin from uBlock Origin Lite.
+        They do not offer identical capabilities. Users who rely on advanced
+        filtering should compare their requirements with the limitations of the
+        Lite version before switching.
+      </p>
+
+      <h2>Linux Desktop Integration</h2>
+
+      <p>
+        Vivaldi ran smoothly in my KDE Wayland session. I also tested it under
+        GNOME and encountered difficulty rearranging extension buttons on the
+        toolbar.
+      </p>
+
+      <p>
+        One detail is worth checking before treating this as a desktop
+        environment issue: Vivaldi's documentation describes rearranging
+        extension buttons by holding Shift while dragging them. My original
+        attempt used Ctrl. The difference matters, and the behaviour should be
+        retested with the documented shortcut before attributing the issue to
+        GNOME or Vivaldi.
+      </p>
+
+      <h2>Final Assessment</h2>
+
+      <p>
+        Vivaldi is a feature-rich browser with extensive interface
+        customization, built-in productivity tools, synchronization, and native
+        content blocking. Its approach will appeal to users who want more
+        control over the browser's appearance and workflow.
+      </p>
+
+      <p>
+        Its limitations become more relevant when the browser is evaluated from
+        an extension-dependent privacy perspective. The native blocker is
+        configurable, but it may not replace the filtering capabilities of a
+        dedicated content-blocking extension. Chromium's extension platform
+        changes also introduce compatibility considerations.
+      </p>
+
+      <p>
+        Vivaldi is not simply a Chrome clone with a different interface, but
+        neither does its customization make it independent of the Chromium
+        ecosystem. It offers a different browser experience built on the same
+        underlying project.
+      </p>
+
+      <p>
+        For productivity and interface customization, Vivaldi is a capable
+        option. For users whose priorities are advanced content filtering,
+        extension flexibility, and privacy controls, its suitability depends on
+        whether its built-in tools and supported extensions meet their
+        requirements.
+      </p>
+    </div>
+  </main>
+
+  <div id="footerPlace"></div>
+  <!-- Script section -->
+  <script src="/js/header.js" defer></script>
+  <script src="/js/table-of-contents.js"></script>
+  <script src="/js/footer.js" defer></script>
+</body>
