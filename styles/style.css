@@ -102,20 +102,20 @@ main {
   color: var(--header-text);
 }
 
-aside {
+header {
   display: flex;
   flex: 1;
   align-items: center;
   padding: 0.5rem 0;
 }
 
-aside img {
+header img {
   width: 22px;
   height: auto;
   filter: invert(1);
 }
 
-aside svg {
+header svg {
   flex-shrink: 0;
 }
 
