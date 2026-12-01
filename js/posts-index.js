@@ -64,24 +64,31 @@ const gridPosts = [
   },
   {
     tag: "PRIVACY",
-    title: "How Mobile Networks Reveal Location",
+    title: "How Mobile Phones Reveal Your Location",
     summary:
-      "How mobile carriers, governments, and data brokers can obtain and use location information.",
+      "How cellular networks, GPS, Wi-Fi, Bluetooth, and applications determine or expose a phone's location.",
     link: "/posts/location-tracking.html",
+  },
+  {
+    tag: "PRIVACY",
+    title: "Location Data: Surveillance, Profiling, and Privacy",
+    summary:
+      "How location information is collected, shared, and used by businesses, data brokers, and government agencies.",
+    link: "/posts/location-data.html",
   },
   {
     tag: "PRIVACY",
     title: "Meta Products and Privacy",
     summary:
-      "An examination of privacy practices, data collection, and tracking across Meta's products.",
+      "An examination of Meta's data collection, tracking practices, and use of personal information across its platforms.",
     link: "/posts/meta.html",
   },
   {
     tag: "PRIVACY",
-    title: "Online Tracking Methods",
+    title: "Online Tracking Explained",
     summary:
       "An overview of online tracking techniques used across websites, browsers, and digital services.",
-    link: "/posts/online-tracking-methods.html",
+    link: "/posts/online-tracking.html",
   },
   {
     tag: "DIGITAL WELLBEING",

@@ -3,7 +3,7 @@ const aside = `
   <a href="/index.html">
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"
         fill="none" stroke="currentColor" stroke-width="2"
-        width="25" height="25">
+        width="30" height="30">
       <path d="M20 8 L14 28 L24 20"/>
       <path d="M44 8 L50 28 L40 20"/>
       <circle cx="32" cy="32" r="12"/>
