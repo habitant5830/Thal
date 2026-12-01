@@ -1,18 +1,4 @@
-// head
-const head = `
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
-  <title>Thal</title>
-  <link rel="stylesheet" href="/styles/style.css" />
-  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg" />
-</head>
-`;
-
-const headPlace = document.getElementById("head");
-headPlace.innerHTML = head;
-
-// aside
+// header
 const header = `
 <header>
     <a href="/index.html">
