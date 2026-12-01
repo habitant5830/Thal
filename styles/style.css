@@ -453,9 +453,11 @@ tr:nth-child(even) {
 /* Watched */
 .watchlist {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  grid-template-columns: repeat(2, minmax(220px, 1fr));
   gap: 1rem;
   margin: 2rem 0;
+  padding: 0;
+  list-style: none;
 }
 
 .watch-item {
@@ -466,6 +468,11 @@ tr:nth-child(even) {
   border: var(--border);
   border-radius: var(--border-radius);
   background-color: var(--card-bg);
+}
+
+.watch-date {
+  font-size: 0.7rem;
+  color: var(--pill-text);
 }
 
 .movie-title {
