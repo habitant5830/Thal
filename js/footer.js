@@ -8,7 +8,7 @@ const footer = `
           src="/images/copyright.png"
           alt="copyright"
         />
-        2026|Tux & Terminal
+        2026|Thal
       </p>
     </div>
     <a href="/privacy.html">Privacy Policy</a>

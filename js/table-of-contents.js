@@ -1,29 +1,32 @@
 function tableOfContents() {
   const articles = document.getElementById("article");
-  if (!articles) return; // Stop if this isn't an article page
-  const articlesHeadings = articles.querySelectorAll("h1, h2, h3, h4, h5, h6");
-  if (!articlesHeadings.length) return; // Stop if there are no headings to list
-  const tocContainer = document.createElement("div");
-  tocContainer.className = "toccontainer";
+  if (!articles) return;
 
-  articlesHeadings.forEach((heading, index) => {
-    if (!heading.id) {
-      heading.id = `heading-${index}`;
-    }
-    const tocList = document.createElement("ul");
-    tocList.className = "toclist";
-    const tocListItem = document.createElement("li");
-    tocListItem.className = "toclistitem";
-    const tocLink = document.createElement("a");
-    tocLink.className = "tocitemlink";
-    tocLink.textContent = heading.textContent;
-    tocLink.href = `#${heading.id}`;
-    tocList.appendChild(tocListItem);
-    tocListItem.appendChild(tocLink);
-    tocContainer.appendChild(tocList);
+  const headings = articles.querySelectorAll("h1, h2, h3, h4, h5, h6");
+  if (!headings.length) return;
+
+  const toc = document.createElement("div");
+  toc.className = "toccontainer";
+
+  const list = document.createElement("ul");
+  list.className = "toclist";
+
+  headings.forEach((heading, i) => {
+    if (!heading.id) heading.id = `heading-${i}`;
+
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = `#${heading.id}`;
+    a.textContent = heading.textContent;
+    // indent by level: h1=0, h2=1, h3=2...
+    a.style.paddingLeft = `${(heading.tagName[1] - 1) * 1}rem`;
+
+    li.appendChild(a);
+    list.appendChild(li);
   });
 
-  articles.prepend(tocContainer);
+  toc.appendChild(list);
+  articles.prepend(toc);
 }
 
 tableOfContents();

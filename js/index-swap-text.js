@@ -1,15 +1,36 @@
-function switchGreeting() {
-  if (homeGreeting.textContent === "Welcome to Tux & Terminal") {
-    homeGreeting.textContent = "Your Personal Corner to Read Tech Blogs";
+const el = document.getElementById("homeGreeting");
+const lines = [
+  "no one is coming",
+  "you will be forgotten",
+  "the algorithm knows you",
+  "you are not special",
+  "silence is the only truth",
+];
+let lineIdx = 0,
+  charIdx = 0,
+  deleting = false;
+
+function tick() {
+  const current = lines[lineIdx];
+
+  if (!deleting) {
+    el.textContent = current.slice(0, ++charIdx);
+    if (charIdx === current.length) {
+      deleting = true;
+      setTimeout(tick, 2200);
+      return;
+    }
+    setTimeout(tick, 80);
   } else {
-    homeGreeting.textContent = "Welcome to Tux & Terminal";
+    el.textContent = current.slice(0, --charIdx);
+    if (charIdx === 0) {
+      deleting = false;
+      lineIdx = (lineIdx + 1) % lines.length;
+      setTimeout(tick, 600);
+      return;
+    }
+    setTimeout(tick, 40);
   }
 }
 
-let homeGreeting = document.getElementById("homeGreeting");
-homeGreeting.textContent = "Welcome to Tux & Terminal";
-setTimeout(switchGreeting, 3200);
-
-homeGreeting.addEventListener("animationiteration", function () {
-  setTimeout(switchGreeting, 3200);
-});
+tick();

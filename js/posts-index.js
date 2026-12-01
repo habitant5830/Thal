@@ -114,56 +114,41 @@ const gridPosts = [
       "My perspective on the philosophical theory 'nihilism' on modern society.",
     link: "/posts/nihilism.html",
   },
+  {
+    tag: "DEBIAN",
+    title: "Debian Post-Install Guide for Modern Hardwares",
+    summary:
+      "A basic setup guide for users who prefer debian even if they have a modern hardware. This guide is mainly targeted at Intel based devices. ",
+    link: "/posts/debian-installation.html",
+  },
+  {
+    tag: "VOID",
+    title: "Void Linux Setup Guide",
+    summary:
+      "A brief guide on the installation and setup of void linux as a daily driver.",
+    link: "/posts/void-installation.html",
+  },
 ];
 
-let allGridCards = "";
-
-for (let i = 0; i < gridPosts.length; i++) {
-  allGridCards += `
+function card(post) {
+  return `
   <div class="grid-items">
-    <span class="pill-tags">${gridPosts[i].tag}</span><br />
-          <div class="grid-item-title">
-            <a href="${gridPosts[i].link}"
-              >${gridPosts[i].title}</a
-                >
-          </div>
-          <p>${gridPosts[i].summary}</p> 
-          </div>
-    `;
+    <span class="pill-tags">${post.tag}</span>
+    <div class="grid-item-title">
+      <a href="${post.link}">${post.title}</a>
+    </div>
+    <p>${post.summary}</p>
+  </div>`;
 }
 
-/* preview posts */
-
-const previewPosts = gridPosts.slice(0, 4);
-
-let indexPosts = "";
-
-for (let i = 0; i < previewPosts.length; i++) {
-  indexPosts += `
-  <div class="grid-items">
-    <span class="pill-tags">${previewPosts[i].tag}</span><br />
-          <div class="grid-item-title">
-            <a href="${previewPosts[i].link}"
-              >${previewPosts[i].title}</a
-                >
-          </div>
-          <p>${previewPosts[i].summary}</p> 
-          </div>
-    `;
-}
-
-/* posts shelf index */
-
+/* posts shelf (all posts) */
 const gridItems = document.getElementById("postsGrid");
-
 if (gridItems) {
-  gridItems.innerHTML = allGridCards;
+  gridItems.innerHTML = gridPosts.map(card).join("");
 }
 
-/* index page preview */
-
+/* index page (first 4) */
 const gridPreviewItems = document.getElementById("indexPostsGrid");
-
 if (gridPreviewItems) {
-  gridPreviewItems.innerHTML = indexPosts;
+  gridPreviewItems.innerHTML = gridPosts.slice(0, 4).map(card).join("");
 }
