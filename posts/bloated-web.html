@@ -12,175 +12,465 @@
 
   <main id="article">
     <p>
-      Not only me but everyone who surfs through modern websites, especially old
-      peoples must noticed that most websites they browse are heavy nowadays,
-      even though its actual purpose is very simple. This issues can be
-      easily/instantly noticed on machine running on older hardware and low ram.
-      In such scenarios, these sites are enough to freeze the browser or
-      computer of user.
-    </p>
-    <p>
-      So many people just end up in a conclusion that, the issue is their
-      browser, processor, ram, or just network issues. But no. No matter which
-      browser they use (chrome, safari, or Firefox), what happening is not an
-      issue occurred on the rendering process but how the websites itself is
-      made.
-    </p>
-    <h2>Heavy JavaScript Usage</h2>
-    <p>
-      On older days developers used pure HTML for building web pages and CSS for
-      designing. Only used JavaScript when essential like a feature or button
-      needs it. We can say it like 80% of HTML, 10% of CSS, then only a 10% of
-      JavaScript.
-    </p>
-    <p>
-      But nowadays, in most websites JavaScript is heavily used for ad/tracking
-      purposes, fingerprinting, AI/automated process configuration, server side
-      feature implementations, etc. So every time you load a website, even a
-      very simple
-      <strong>recipe website</strong> your browser is loading too much of
-      unnecessary scripts behind the reason. this is the primary reason of heavy
-      websites.
-    </p>
-    <h2>Large Images</h2>
-    <p>
-      Instead of using a optimized, compressed images, many are just using high
-      quality, animated flashy images to design websites. This is not free or
-      non-resource hungry.
-    </p>
-    <p>
-      For loading those flash animated figure, load large images browser have to
-      do too much process behind the back with will lead to a heavy RAM usage
-      and bandwidth consumption.
-    </p>
-    <h2>Advertisement/Tracking/Analytics</h2>
-    <p>
-      Nowadays, even though a website is worked or not, we can say most websites
-      absolutely contain trackers and ads. Every time you are loading websites
-      in chrome, edge, etc. without a content or ad-blocker, you are not loading
-      the only needed resources for website functioning but also may dynamic ad
-      configs and scripts.
-    </p>
-    <p>This also eat up a decent amount of resources from your RAM.</p>
-    <h2>Too Many Extensions</h2>
-    <p>
-      Do you have 10+ extensions installed on your browser for productivity,
-      functionality, and clean web experience. Then understand that, each of
-      those extensions needs your RAM to run along with you when you are surfing
-      though each website.
-    </p>
-    <p>
-      Some extensions are specifically designed to run on certain websites, like
-      Reddit related extensions only runs on Reddit. But some others like
-      ad/tracker blocker, threat blocking extensions, password managers, etc.
-      are running on every website and looking for threats.
-    </p>
-    <p>
-      The solution is to reduce the number of extensions installed, you don't
-      need every extensions you have installed.
-    </p>
-    <p>For example in my case,</p>
-    <ul>
-      <li>
-        DuckDuckGo Tracking Protection, Privacy Badger, Decentraleyes,
-        Adblocker, Adblocker for YouTube, etc. can be replaced with uBlock
-        Origin or Adguard.
-      </li>
-
-      <li>
-        Hide YouTube Shorts, Hide Membership Videos, Hide Homepage, Hide
-        Distractions for YouTube, etc. can be replaced with Unhook, UnTrap for
-        YouTube, or YouTube Tweaks.
-      </li>
-    </ul>
-    <h2>AI Slop</h2>
-    <p>
-      Nowadays AI is everywhere and also in the websites you actively using,
-      extensions, operating systems, also in browsers itself.
-    </p>
-    <p>
-      AI consumes a lot of electricity and water for processing, an now it is
-      here for you RAM and resources too.
-    </p>
-    <p>
-      The only solution is avoid AI as much as possible. Try alternatives that
-      made by true human hands and support developers.
-    </p>
-    <h2 id="some-solutions">Some Solutions</h2>
-    <p>
-      The bloated web was never your fault as a normal user. It completely
-      depends up on the developers mentality and end-goal. But as a user, there
-      are many tools you can use to bypass such issues. Some of them are,
-    </p>
-    <h2>Switch Browsers</h2>
-    <p>
-      Instead of using basic browsers like chrome, chromium, edge, etc. which
-      have exactly built to comply with the bloat web, switch to powerful
-      browsers.
+      Modern websites have become increasingly resource-heavy, even when their
+      actual purpose is relatively simple. This is particularly noticeable on
+      older computers and devices with limited RAM. A simple browsing session
+      can consume substantial memory, cause slow response times, and sometimes
+      freeze the entire browser.
     </p>
 
-    <h3>1. Librewolf</h3>
+    <p>
+      These problems are often blamed on the browser, processor, available
+      memory, or network connection. However, the way websites are built is
+      another major factor. Excessive JavaScript, third-party services,
+      oversized media, and unnecessary background processes can make even a
+      simple website demanding to load and operate.
+    </p>
+
+    <h2>Excessive JavaScript</h2>
+
+    <p>
+      HTML traditionally handled the structure of a webpage, CSS controlled its
+      appearance, and JavaScript provided additional functionality when
+      required. A simple informational website did not need large amounts of
+      executable code to display its content.
+    </p>
+
+    <p>
+      Modern websites frequently depend on large JavaScript frameworks,
+      third-party libraries, advertising systems, analytics, tracking scripts,
+      and interactive components. Some also load additional code for
+      recommendations, automated features, and AI integrations.
+    </p>
+
+    <p>
+      Consequently, loading a simple recipe website can involve downloading and
+      executing scripts that have little to do with displaying the recipe
+      itself. These scripts consume processing time and memory, introduce
+      additional network requests, and can delay the appearance of the actual
+      content.
+    </p>
+
+    <h2>Oversized Images and Media</h2>
+
+    <p>
+      Images are another source of unnecessary resource consumption. Some
+      websites deliver oversized, poorly compressed, or unnecessarily animated
+      media instead of appropriately optimized resources.
+    </p>
+
+    <p>
+      Large images consume bandwidth during download and memory during decoding.
+      Their dimensions matter as much as their compressed file size. An image
+      several thousand pixels wide can require substantial memory even when
+      displayed inside a small container.
+    </p>
+
+    <p>
+      Autoplay videos, animated graphics, and embedded media introduce
+      additional downloads and decoding work. Loading resources that are not
+      immediately visible increases consumption without providing an immediate
+      benefit.
+    </p>
+
+    <p>
+      Proper image compression, responsive image sources, and lazy loading can
+      reduce unnecessary transfers. Media should be delivered according to its
+      actual display requirements rather than its maximum available resolution.
+    </p>
+
+    <h2>Advertising, Tracking, and Analytics</h2>
+
+    <p>
+      Advertising and tracking systems add another layer of unnecessary activity
+      to modern websites. A single page can communicate with multiple
+      advertising networks, analytics providers, and external tracking services.
+    </p>
+
+    <p>
+      These services may load additional JavaScript, perform advertising
+      requests, measure user interactions, and communicate with external
+      servers. The resulting activity increases network usage, processing
+      requirements, and memory consumption.
+    </p>
+
+    <p>
+      Some advertising systems also dynamically load content according to user
+      profiles, location signals, and advertising auctions. Consequently, the
+      resources downloaded by the same website can differ between browsing
+      sessions.
+    </p>
+
+    <p>
+      Content blockers can prevent many unnecessary requests before they reach
+      the browser. This reduces network activity and prevents some third-party
+      scripts from executing.
+    </p>
+
+    <h2>Too Many Browser Extensions</h2>
+
+    <p>
+      Browser extensions provide additional functionality, but they also
+      introduce code, permissions, and background activity. Depending on their
+      implementation, extensions can consume memory and processing resources
+      while browsing.
+    </p>
+
+    <p>
+      Some extensions operate only on specific websites, while others inspect
+      requests or modify content across multiple websites. Content blockers,
+      password managers, security tools, and customization extensions can
+      therefore contribute to the browser's overall resource usage.
+    </p>
+
+    <p>
+      Installing multiple extensions that perform similar functions creates
+      unnecessary overlap. Several advertising and tracking blockers, for
+      example, may duplicate functionality already provided by a single
+      well-maintained content blocker.
+    </p>
+
+    <p>
+      Reduce the number of installed extensions and retain only those that
+      provide functionality actually required. An extension being available or
+      regularly updated does not automatically make it necessary.
+    </p>
+
+    <h2>Unnecessary AI Integrations</h2>
+
+    <p>
+      AI features are increasingly integrated into websites, browsers,
+      extensions, and operating systems. Not every integration provides
+      functionality necessary for the primary purpose of the software.
+    </p>
+
+    <p>
+      Embedded AI assistants and chat interfaces can introduce additional
+      scripts, network requests, and background processes. Locally executed AI
+      models can consume substantial RAM, CPU, and GPU resources. Remote AI
+      services perform most model computation on external infrastructure, but
+      still require network communication and client-side processing.
+    </p>
+
+    <p>
+      AI infrastructure also has environmental costs, including electricity and
+      water consumption associated with data centres. These costs extend beyond
+      the resources consumed by an individual browser session.
+    </p>
+
+    <p>
+      Avoid unnecessary AI integrations and disable optional features that are
+      not required. Conventional software alternatives remain sufficient for
+      many ordinary tasks.
+    </p>
+
+    <h2>Reducing Web Bloat</h2>
+
+    <p>
+      Website developers are responsible for resource-efficient implementation,
+      but users can reduce some unnecessary activity through browser
+      configuration, selective blocking, and careful software choices.
+    </p>
+
+    <h2>Browser Recommendations</h2>
+
+    <p>
+      Changing browsers will not automatically make every website lightweight.
+      The browser still has to process the resources delivered by the website.
+      However, browser defaults, built-in blocking, extension support, and
+      privacy configurations can influence how much unnecessary activity reaches
+      the device.
+    </p>
+
+    <h3>1. LibreWolf</h3>
     <ul>
       <li>
-        Out of the box configured for privacy and filter unneeded bloat from
-        web. A perfect daily driver for me.
+        Firefox-based browser with privacy-oriented defaults and reduced
+        integration with external services.
+      </li>
+      <li>
+        Includes uBlock Origin and strict tracking protection, reducing the need
+        for additional content-blocking extensions.
+      </li>
+      <li>
+        Suitable as a general-purpose browser for users who prefer stronger
+        privacy defaults.
+      </li>
+      <li>
+        Updates are distributed separately from Firefox, so the installed
+        package must be kept current.
       </li>
     </ul>
 
-    <h3>2. Hardened Firefox</h3>
+    <h3>2. Firefox with Betterfox or Arkenfox</h3>
     <ul>
-      <li>Still not private as Librewolf but good for casual use.</li>
       <li>
-        You can tweak everything yourself, or use trusted user scripts like
-        Betterfox, phoenix, or Arkenfox.
+        Provides a configurable Firefox installation with control over privacy,
+        tracking protection, and browser behaviour.
+      </li>
+      <li>
+        Betterfox provides a collection of performance, privacy, and
+        usability-oriented configuration changes.
+      </li>
+      <li>
+        Arkenfox provides a stricter and more extensive privacy configuration
+        intended for technically experienced users.
+      </li>
+      <li>
+        Use one configuration approach rather than combining conflicting
+        preference files.
       </li>
     </ul>
 
-    <h3>3. Mullvad Browser</h3>
+    <h3>3. Brave</h3>
     <ul>
       <li>
-        Users who need more than Librewolf does, extreme fingerprint and bloat
-        prevention.
+        Chromium-based browser with built-in Shields for blocking
+        advertisements, trackers, and selected fingerprinting techniques.
+      </li>
+      <li>
+        Provides content filtering without requiring a separate ad-blocking
+        extension.
+      </li>
+      <li>
+        Suitable for users who prefer Chromium compatibility and integrated
+        blocking.
+      </li>
+      <li>
+        Optional features should be reviewed and disabled when they are not
+        required.
       </li>
     </ul>
 
-    <h3>4. Ungoogled Chromium</h3>
+    <h3>4. Mullvad Browser</h3>
     <ul>
-      <li>Google stripped out version of chromium.</li>
-      <li>Much more powerful and customizable browser.</li>
       <li>
-        Can install chrome web store extensions via the help of a extension
-        called chromium-web-store.
+        Designed to reduce browser fingerprinting by making users' browser
+        configurations more alike.
+      </li>
+      <li>
+        Based on Firefox and developed in collaboration with the Tor Project.
+      </li>
+      <li>
+        Suitable for users prioritizing fingerprinting resistance over
+        convenience and broad customization.
+      </li>
+      <li>
+        It does not route traffic through the Tor network. It is also not
+        specifically designed as a lightweight browser for older hardware.
       </li>
     </ul>
 
-    <h3>5. Brave-Origin</h3>
+    <h3>5. Ungoogled Chromium</h3>
     <ul>
       <li>
-        A debloated version of brave with all protections and features brave
-        have without bloat.
+        Chromium-based browser with Google-specific web-service dependencies and
+        integrations removed or disabled.
+      </li>
+      <li>
+        Retains Chromium's rendering engine and general browsing experience.
+      </li>
+      <li>
+        Suitable for technically experienced users who want Chromium without its
+        usual Google integrations.
+      </li>
+      <li>
+        Package availability and security-update delivery depend on the
+        distribution and maintainer. Updates must be monitored carefully.
       </li>
     </ul>
-    <blockquote>Brave have AI and Crypto features bundled in.</blockquote>
-    <h2>Extensions</h2>
 
-    <h3>1. NoScript</h3>
+    <h2>Browser No-Go Zone</h2>
+
+    <p>
+      Not every browser advertised as privacy-focused or debloated provides a
+      meaningful improvement. Avoid treating the following as automatic
+      recommendations.
+    </p>
+
     <ul>
-      <li>Gives much more control over scripts you run on a website.</li>
       <li>
-        You can block all scripts and individually allow each scripts, which
-        will help you to block unnecessary functionalities on a website even
-        before its getting loaded.
+        <strong>Unmodified Chrome and Edge:</strong>
+        Both provide strong browser security and compatibility, but their
+        default ecosystems and integrations do not make them the primary choices
+        in a privacy-oriented minimal setup.
+      </li>
+      <li>
+        <strong>Opera:</strong>
+        Additional browser features and services do not inherently reduce
+        resource consumption. Evaluate its actual functionality and background
+        activity instead of assuming it is lightweight.
+      </li>
+      <li>
+        <strong>Unofficial browser forks:</strong>
+        Do not install a modified browser simply because its description claims
+        to remove AI, advertising, or bloat. Source availability, maintainers,
+        release history, and timely security updates matter more than marketing
+        claims.
       </li>
     </ul>
 
-    <h3>2. Auto Tab Discard</h3>
+    <p>
+      These are not claims that the browsers are inherently unsafe. They simply
+      are not preferred starting points for the configuration described in this
+      article.
+    </p>
+
+    <h2>Useful Browser Extensions</h2>
+
+    <p>
+      Extensions should solve specific problems. A small collection of tools
+      with distinct functions is more useful than installing several extensions
+      that attempt to perform the same task.
+    </p>
+
+    <h3>1. uBlock Origin</h3>
     <ul>
       <li>
-        Automatically detect that most RAM consuming tab in background and put
-        that to sleep for saving resources and memory.
+        A general-purpose content blocker that filters advertisements, tracking
+        requests, malicious domains, and selected unwanted page elements.
+      </li>
+      <li>
+        Supports custom filters, dynamic filtering, and extensive configuration.
+      </li>
+      <li>
+        Particularly useful on Firefox and compatible browsers. LibreWolf
+        already includes it.
+      </li>
+      <li>
+        Chrome users should understand that uBlock Origin Lite is a separate,
+        more restricted Manifest V3 implementation. It is a useful alternative
+        where the full extension is unavailable, but not an identical
+        replacement.
       </li>
     </ul>
+
+    <h3>2. SponsorBlock</h3>
+    <ul>
+      <li>
+        Automatically skips sponsor segments, self-promotions, introductions,
+        outros, and other selected sections within YouTube videos.
+      </li>
+      <li>
+        Uses community-submitted timestamps rather than attempting to analyse
+        and remove the video content itself.
+      </li>
+      <li>
+        Provides configurable categories, allowing users to decide which
+        segments should be skipped.
+      </li>
+      <li>
+        A useful addition because it addresses a specific functionality that
+        ordinary content blockers do not provide.
+      </li>
+    </ul>
+
+    <h3>3. Auto Tab Discard</h3>
+    <ul>
+      <li>
+        Automatically discards inactive tabs to reduce memory consumption.
+      </li>
+      <li>Discarded tabs can reload when opened again.</li>
+      <li>Useful when many inactive tabs contribute to memory pressure.</li>
+      <li>
+        Check the browser's built-in memory-saving features before installing an
+        additional extension.
+      </li>
+    </ul>
+
+    <h3>4. NoScript</h3>
+    <ul>
+      <li>
+        Provides granular control over JavaScript and other active website
+        content.
+      </li>
+      <li>
+        Scripts can be blocked by default and selectively permitted for
+        individual domains.
+      </li>
+      <li>
+        Useful for users who understand script dependencies and are prepared to
+        manage permissions.
+      </li>
+      <li>
+        Can break website functionality and requires ongoing manual
+        configuration. It is not necessary for ordinary browsing.
+      </li>
+    </ul>
+
+    <h3>5. Unhook or UnTrap</h3>
+    <ul>
+      <li>
+        Provides controls for hiding distracting elements on YouTube, including
+        recommendations, Shorts, comments, and other interface components.
+      </li>
+      <li>
+        Useful when the objective is to simplify the YouTube interface rather
+        than block network requests.
+      </li>
+      <li>
+        Choose one according to the required features instead of installing
+        multiple interface-modification extensions.
+      </li>
+    </ul>
+
+    <h2>Extensions to Skip</h2>
+
+    <p>
+      An extension being maintained does not automatically make it a necessary
+      addition. Some tools overlap with functionality already provided by a good
+      content blocker or the browser itself.
+    </p>
+
+    <ul>
+      <li>
+        <strong>Privacy Badger:</strong>
+        Uses behavioural tracker detection, which is a distinct approach, but
+        its blocking functionality overlaps with uBlock Origin and its filter
+        lists. It is not a necessary default addition to a minimal uBlock Origin
+        setup.
+      </li>
+      <li>
+        <strong>Decentraleyes and LocalCDN:</strong>
+        Attempt to replace supported external CDN resources with local copies.
+        Their coverage is limited to resources they recognize, and they are not
+        general-purpose tracking blockers or essential performance tools.
+      </li>
+      <li>
+        <strong>Privacy Possum:</strong>
+        Do not include it in a default extension stack without establishing that
+        the current version is maintained, compatible, and provides a distinct
+        benefit.
+      </li>
+      <li>
+        <strong>Multiple advertising blockers:</strong>
+        Installing several general-purpose blockers creates overlapping
+        functionality and can complicate troubleshooting. Choose one primary
+        blocker.
+      </li>
+    </ul>
+
+    <p>
+      These tools should not be treated as malicious simply because they are
+      unnecessary in a particular setup. The objective is to avoid redundant
+      software, not to maximize the number of extensions installed.
+    </p>
+
+    <h2>Conclusion</h2>
+
+    <p>
+      Modern websites increasingly carry resources unrelated to their primary
+      content. Excessive JavaScript, advertising infrastructure, tracking
+      systems, oversized media, and unnecessary integrations contribute to a web
+      that demands more resources than its actual functionality requires.
+    </p>
+
+    <p>
+      Older hardware makes these problems particularly noticeable, but resource
+      efficiency benefits every device. Reducing unnecessary dependencies and
+      background activity should be part of website development rather than an
+      additional burden placed on users.
+    </p>
   </main>
 
   <div id="footerPlace"></div>

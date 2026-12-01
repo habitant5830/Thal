@@ -1,0 +1,800 @@
+<!doctype html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>thal</title>
+  <link rel="stylesheet" href="../styles/style.css" />
+  <link rel="icon" type="image/png" href="../images/favicon.png" />
+</head>
+<body>
+  <div id="header"></div>
+  <div id="box1">
+    <h2>Google Chrome and Browser Market Power</h2>
+  </div>
+
+  <main id="article">
+    <div>
+      <p>
+        Google Chrome dominates the browser market. Its performance,
+        compatibility, simplicity, and integration with Google services have
+        made it the default browsing environment for a substantial portion of
+        internet users.
+      </p>
+
+      <p>
+        However, Chrome occupies an unusual position in the technology industry.
+        Its parent company operates one of the world's largest advertising
+        businesses, while the browser itself provides access to websites, search
+        services, and other products within that ecosystem.
+      </p>
+
+      <p>
+        This relationship raises questions about data collection, browser
+        independence, advertising infrastructure, and the extent of control
+        users have over their browsing environment. Chrome is not inherently
+        unsafe, but its relationship with Google's broader business deserves
+        examination.
+      </p>
+
+      <h2>Chrome and the Chromium Project</h2>
+
+      <p>
+        Google introduced Chrome in September 2008. The browser was built around
+        Chromium, an open-source browser project that Google also contributes to
+        and maintains alongside other contributors.
+      </p>
+
+      <p>
+        Chromium provides the foundation for Chrome, including its Blink
+        rendering engine and much of its browser architecture. However, Google
+        Chrome is not identical to Chromium. It includes proprietary components,
+        Google services, branding, distribution mechanisms, and additional
+        integrations.
+      </p>
+
+      <p>
+        This distinction matters because Chromium's open-source availability
+        does not mean every component of Google Chrome is independently
+        auditable or governed by the same development model.
+      </p>
+
+      <p>
+        Chrome's market position also gives Google considerable influence over
+        browser technologies and extension standards. Statcounter's October 2026
+        figures place Chrome at approximately 69% of worldwide browser usage
+        across platforms.
+        <a
+          href="https://gs.statcounter.com/browser-market-share/all-worldwide/"
+        >
+          Source: Statcounter browser market share </a
+        >.
+      </p>
+
+      <h2>Background Activity and Data Collection</h2>
+
+      <p>
+        A browser performs more work than simply rendering the page currently
+        displayed. Chrome communicates with external services for updates,
+        security checks, suggestions, account synchronisation, and other
+        features.
+      </p>
+
+      <p>
+        Some of these activities are necessary for maintaining a modern browser.
+        Others involve transmitting usage information or connecting browsing
+        activity with Google's services. The relevant distinction is what
+        information is collected, when it is transmitted, and which settings
+        control it.
+      </p>
+
+      <h3>Telemetry and Usage Statistics</h3>
+
+      <p>
+        Chrome can collect usage statistics, performance information, system
+        details, and crash reports. Google describes these signals as inputs for
+        improving browser features, stability, and performance.
+      </p>
+
+      <p>
+        The setting named
+        <strong>Help improve Chrome's features and performance</strong>
+        controls the optional transmission of usage statistics and crash
+        reports. Another setting, concerning improved searches and browsing, can
+        allow Chrome to share information about websites visited.
+      </p>
+
+      <p>
+        These settings should not be treated as interchangeable. Disabling
+        optional usage statistics does not disable every Google service or every
+        network request made by Chrome.
+      </p>
+
+      <p>
+        Google's documentation describes the information involved:
+        <a href="https://support.google.com/chrome/answer/14746339">
+          Chrome usage statistics and crash reports </a
+        >.
+      </p>
+
+      <h3>Address Bar Suggestions</h3>
+
+      <p>
+        Chrome's address bar combines URL navigation and search. Suggestions can
+        be generated using local browsing history and information provided by
+        the configured search engine.
+      </p>
+
+      <p>
+        When search suggestions are enabled, text entered into the address bar
+        may be sent to the default search provider as the user types. If Google
+        is the default search engine, Google may receive this information along
+        with associated request data.
+      </p>
+
+      <p>
+        The exact behaviour depends on the selected search provider and Chrome's
+        privacy settings. Google also documents protections intended to prevent
+        certain sensitive inputs, such as passwords and some private URLs, from
+        being sent as suggestions.
+      </p>
+
+      <p>
+        This is still a meaningful privacy consideration: typing into an address
+        bar can involve network communication before a search is deliberately
+        submitted.
+      </p>
+
+      <p>
+        Reference:
+        <a href="https://support.google.com/chrome/answer/13730681">
+          How Chrome handles URL and search suggestions </a
+        >.
+      </p>
+
+      <h3>Page Preloading and Prefetching</h3>
+
+      <p>
+        Chrome supports page preloading to reduce navigation delays. Depending
+        on the selected configuration and prediction mechanisms, the browser may
+        establish connections to websites or retrieve resources before a user
+        deliberately opens the destination.
+      </p>
+
+      <p>
+        This can improve perceived loading speed, but it introduces a privacy
+        trade-off. A destination website may receive network requests before the
+        user has consciously navigated to it.
+      </p>
+
+      <p>
+        Prefetching should not be confused with ordinary page navigation. A
+        request made in advance can expose information such as the requesting IP
+        address to the destination or intermediary services, depending on how
+        the request is performed.
+      </p>
+
+      <p>
+        It is not accurate to assume that every preloaded page automatically
+        accepts cookies, executes every tracking script, or records a complete
+        browsing session. Those behaviours depend on the implementation and the
+        website.
+      </p>
+
+      <h3>Browser Fingerprinting</h3>
+
+      <p>
+        Browser fingerprinting identifies or distinguishes devices using
+        characteristics exposed through the browser and operating system.
+      </p>
+
+      <p>Websites can examine signals such as:</p>
+
+      <ul>
+        <li>Browser version and user-agent information.</li>
+        <li>Operating system and platform characteristics.</li>
+        <li>Screen dimensions and display properties.</li>
+        <li>Graphics capabilities and WebGL information.</li>
+        <li>Available browser APIs and supported features.</li>
+        <li>Language, timezone, and other configuration details.</li>
+        <li>Audio and rendering behaviour.</li>
+      </ul>
+
+      <p>
+        These signals can be combined to distinguish one browser configuration
+        from another. Some characteristics are shared by many users, while
+        others may be sufficiently unusual to make a configuration more
+        identifiable.
+      </p>
+
+      <p>
+        Fingerprinting is not the same as telemetry. A website collecting
+        browser characteristics is different from Chrome sending usage
+        statistics to Google. However, browser configuration can influence how
+        easily a device is distinguished across websites.
+      </p>
+
+      <h2>On-Device AI and Resource Consumption</h2>
+
+      <p>
+        Browser development increasingly includes machine-learning capabilities.
+        These features can operate locally, allowing certain processing tasks to
+        run on the device rather than requiring every operation to be sent to a
+        remote server.
+      </p>
+
+      <p>
+        Local processing has potential privacy advantages, but it also
+        introduces additional software, storage requirements, and resource
+        consumption.
+      </p>
+
+      <h3>Gemini Nano and the On-Device Model Download</h3>
+
+      <p>
+        Chrome has included support for Gemini Nano, Google's lightweight
+        on-device AI model. The model is used by certain browser capabilities
+        and developer APIs, including security-related features.
+      </p>
+
+      <p>
+        In 2026, users reported finding a model file several gigabytes in size
+        inside Chrome's user data directory. The directory is named
+        <code>OptGuideOnDeviceModel</code>, and the model file is commonly
+        identified as <code>weights.bin</code>.
+      </p>
+
+      <p>
+        Google confirmed that Chrome has offered Gemini Nano since 2024. The
+        model can require approximately 3–4 GB of local storage, depending on
+        the installation. Google also stated that it may be automatically
+        removed when a device has insufficient resources.
+      </p>
+
+      <p>
+        Removing the model file manually may not prevent Chrome from downloading
+        it again when the associated feature requires it.
+      </p>
+
+      <p>
+        The concern is not that a local AI model is inherently malicious. It is
+        that a browser can acquire a substantial additional component without
+        users necessarily being aware of its size, purpose, or installation
+        process.
+      </p>
+
+      <p>
+        Reference:
+        <a
+          href="https://www.androidauthority.com/google-chrome-weights-bin-ai-model-download-explained-3664043/"
+        >
+          Gemini Nano and Chrome's on-device model download </a
+        >.
+      </p>
+
+      <h3>Local Processing Is Not Resource-Free</h3>
+
+      <p>
+        Running AI models locally requires storage, memory, processing capacity,
+        and sometimes specialised hardware. These requirements can be
+        particularly noticeable on older systems and devices with limited
+        storage.
+      </p>
+
+      <p>
+        On-device processing can reduce the need to transmit certain inputs to
+        cloud services, but that benefit should be evaluated separately from the
+        resources consumed by the model itself.
+      </p>
+
+      <h2>Account Integration and Synchronisation</h2>
+
+      <p>
+        Chrome can connect browsing data with a Google account. This makes it
+        possible to access bookmarks, passwords, settings, extensions, and other
+        information across multiple devices.
+      </p>
+
+      <p>
+        Synchronisation is convenient, but it also changes where browsing
+        information is stored and how it can be associated with an account.
+      </p>
+
+      <h3>Chrome Sync</h3>
+
+      <p>
+        When users sign in to Chrome and enable the relevant synchronisation
+        options, selected browsing data can be saved to their Google account.
+      </p>
+
+      <p>
+        This may include bookmarks, passwords, settings, open tabs, and browsing
+        history. The exact categories depend on the account and synchronisation
+        configuration.
+      </p>
+
+      <p>
+        This creates a distinction between information stored locally in a
+        browser profile and information associated with a cloud account. If
+        history synchronisation and Web & App Activity are enabled, Chrome
+        history saved to the account may also contribute to personalisation
+        across Google services.
+      </p>
+
+      <p>
+        Synchronisation is configurable; it should not be described as
+        automatically uploading every possible category of browsing information
+        whenever a user opens Chrome.
+      </p>
+
+      <p>
+        Reference:
+        <a href="https://support.google.com/chrome/answer/13948160">
+          How sign-in and synchronisation work in Chrome </a
+        >.
+      </p>
+
+      <h3>Google Account Sign-In</h3>
+
+      <p>
+        Chrome supports signing in through a Google account. Users can also sign
+        in to individual Google websites without necessarily enabling full
+        Chrome synchronisation.
+      </p>
+
+      <p>
+        This distinction is important because browser sign-in, website
+        authentication, and data synchronisation are related but separate
+        operations.
+      </p>
+
+      <p>
+        Account integration makes Google's services easier to use across
+        devices. It also creates a more direct relationship between browsing
+        activity and an identified account when users enable the relevant
+        features.
+      </p>
+
+      <h2>Browser Updates and Background Services</h2>
+
+      <p>
+        Chrome uses automatic update mechanisms to distribute browser releases
+        and security fixes. These mechanisms can operate independently of the
+        visible browser window.
+      </p>
+
+      <p>
+        On Windows and macOS, Google Update provides the infrastructure used for
+        automatic updates. On Linux, Chrome updates are generally managed
+        through the distribution's package-management system.
+      </p>
+
+      <p>
+        Automatic updates are not inherently suspicious. Browsers are exposed to
+        continuously changing security threats, and delaying security fixes can
+        leave users vulnerable.
+      </p>
+
+      <p>
+        The relevant concern is transparency and control over background
+        software activity, rather than the existence of an update mechanism
+        itself.
+      </p>
+
+      <h3>Background Mode</h3>
+
+      <p>
+        Chrome can continue running background applications and processes after
+        its browser windows have been closed, when background mode is enabled.
+      </p>
+
+      <p>
+        This behaviour is configurable. It should not be confused with the
+        separate background services used for software updates.
+      </p>
+
+      <p>
+        Google's documentation:
+        <a href="https://support.google.com/chrome/a/answer/2657289">
+          Chrome background mode and browser policies </a
+        >.
+      </p>
+
+      <h2>Control Over the Browser Ecosystem</h2>
+
+      <p>
+        Chrome's influence extends beyond its own user interface. Chromium is
+        the foundation for several other browsers, including Microsoft Edge,
+        Brave, Opera, and others.
+      </p>
+
+      <p>
+        Although these products can modify Chromium and introduce independent
+        features, they still depend on a shared upstream project for important
+        parts of their browser architecture.
+      </p>
+
+      <p>
+        This concentration creates a structural concern. Decisions made by
+        Google and the Chromium project can affect extension developers, browser
+        vendors, website compatibility, and the wider web ecosystem.
+      </p>
+
+      <h3>Manifest V3 and Extension Restrictions</h3>
+
+      <p>
+        Browser extensions use APIs provided by the browser to modify webpages,
+        inspect requests, and provide additional functionality. The permissions
+        and capabilities of these extensions depend on the extension platform.
+      </p>
+
+      <p>
+        Manifest V2 and Manifest V3 represent two generations of the Chromium
+        extension platform. Google's migration to Manifest V3 changed how
+        extensions interact with network requests and introduced restrictions
+        that affected content blockers.
+      </p>
+
+      <h4>Manifest V2</h4>
+
+      <p>
+        Manifest V2 extensions could use the
+        <strong>Web Request API</strong> to observe and, with the appropriate
+        permissions, modify or block network requests.
+      </p>
+
+      <p>
+        This provided powerful capabilities for extensions such as
+        <strong>uBlock Origin</strong>, which uses filtering rules to block
+        unwanted network resources and cosmetic page elements.
+      </p>
+
+      <h4>Manifest V3</h4>
+
+      <p>
+        Manifest V3 introduced the
+        <strong>Declarative Net Request API</strong> as the primary mechanism
+        for many network filtering tasks. Instead of allowing extensions to
+        handle every request dynamically, the browser evaluates declared
+        filtering rules.
+      </p>
+
+      <p>
+        This architecture can improve performance and limit certain forms of
+        extension access. However, it also reduces the flexibility available to
+        some content blockers.
+      </p>
+
+      <p>Important differences include:</p>
+
+      <ul>
+        <li>Restrictions on dynamic network request handling.</li>
+        <li>Limits on the number and types of filtering rules.</li>
+        <li>Changes to extension background execution.</li>
+        <li>Restrictions on remotely hosted executable code.</li>
+        <li>Different capabilities for advanced filtering operations.</li>
+      </ul>
+
+      <p>
+        These changes have practical consequences. The full version of uBlock
+        Origin relies on Manifest V2 and cannot provide the same feature set
+        through a direct Manifest V3 replacement. uBlock Origin Lite is a
+        separate, reduced-capability alternative.
+      </p>
+
+      <p>
+        Chrome disabled Manifest V2 extensions across all channels with Chrome
+        138 in July 2025. Remaining Manifest V2 extensions were subsequently
+        removed from the Chrome Web Store in August 2026.
+      </p>
+
+      <p>
+        Firefox continues to support the capabilities required by the full
+        version of uBlock Origin. Brave also maintains its own native
+        content-blocking system, which does not depend on installing the
+        original uBlock Origin extension.
+      </p>
+
+      <p>
+        References:
+        <a
+          href="https://developer.chrome.com/docs/extensions/develop/migrate/mv2-deprecation-timeline"
+        >
+          Chrome Manifest V2 deprecation timeline
+        </a>
+        and
+        <a
+          href="https://github.com/gorhill/uBlock/wiki/About-Google-Chrome%27s-%22This-extension-may-soon-no-longer-be-supported%22"
+        >
+          uBlock Origin's explanation of the transition </a
+        >.
+      </p>
+
+      <h3>Advertising and Malvertising</h3>
+
+      <p>
+        Online advertising is also a security concern. Malicious advertisers can
+        abuse advertising networks to distribute deceptive advertisements,
+        impersonate legitimate websites, or direct users towards malicious
+        downloads.
+      </p>
+
+      <p>
+        Search advertisements are not automatically trustworthy because they
+        appear above ordinary search results. Attackers have repeatedly used
+        sponsored placements to impersonate software vendors, financial
+        services, and other legitimate organisations.
+      </p>
+
+      <p>
+        This is not a problem exclusive to Chrome. It affects the wider
+        advertising ecosystem and users of multiple browsers and search engines.
+      </p>
+
+      <p>
+        However, Chrome's integration with Google's services makes the
+        relationship between browser distribution, search, and advertising
+        particularly relevant.
+      </p>
+
+      <h2>Google's Legal and Regulatory Challenges</h2>
+
+      <p>
+        Concerns about Google's data practices and market position have resulted
+        in investigations, lawsuits, and regulatory action across multiple
+        jurisdictions. These cases address different issues and should not be
+        treated as a single legal finding against Chrome.
+      </p>
+
+      <h3>Incognito Mode and the Privacy Lawsuit</h3>
+
+      <p>
+        Incognito mode provides a separate browsing session that does not save
+        ordinary browsing history, cookies, and site data to the regular browser
+        profile after the session ends.
+      </p>
+
+      <p>
+        It does not make users anonymous. Websites, internet service providers,
+        network administrators, and other services may still observe activity
+        depending on the circumstances.
+      </p>
+
+      <p>
+        In 2020, users filed a class-action lawsuit alleging that Google
+        collected browsing information even when they were using Chrome's
+        Incognito mode or other private browsing modes.
+      </p>
+
+      <p>
+        The case focused on information collected through websites,
+        applications, analytics systems, and associated services. The plaintiffs
+        argued that Google's disclosures did not adequately explain these
+        practices.
+      </p>
+
+      <p>
+        In April 2024, Google agreed to a settlement involving changes to
+        disclosures and the deletion of certain browsing records collected
+        during private browsing. The agreement also included maintaining a
+        third-party cookie blocking option in Incognito mode for a specified
+        period.
+      </p>
+
+      <p>
+        The frequently repeated $5 billion figure requires clarification. It was
+        an estimate made by the plaintiffs' lawyers of the potential value of
+        the settlement, not a $5 billion payment to affected users or a
+        court-imposed fine.
+      </p>
+
+      <p>
+        The case demonstrated an important limitation of private browsing: local
+        privacy protections do not prevent every form of external data
+        collection.
+      </p>
+
+      <p>
+        Reference:
+        <a
+          href="https://www.reuters.com/technology/google-destroy-browsing-data-settle-consumer-privacy-lawsuit-2024-04-01/"
+        >
+          Reuters: Google Incognito browsing data settlement </a
+        >.
+      </p>
+
+      <h3>Privacy Sandbox and FLoC</h3>
+
+      <p>
+        Google introduced the Privacy Sandbox initiative as an attempt to
+        develop advertising technologies that could reduce reliance on
+        traditional third-party cookies.
+      </p>
+
+      <p>
+        One early proposal was
+        <strong>Federated Learning of Cohorts (FLoC)</strong>. It aimed to group
+        users into interest-based cohorts based on browsing behaviour rather
+        than exposing individual browsing histories to advertisers in the
+        traditional way.
+      </p>
+
+      <p>
+        The proposal attracted criticism from privacy advocates and browser
+        developers. Grouping users based on browsing behaviour did not eliminate
+        profiling; it changed how that profiling could be performed.
+      </p>
+
+      <p>
+        Google eventually abandoned FLoC and explored alternative approaches,
+        including the Topics API. These proposals formed part of a broader
+        attempt to redesign advertising technology within Chrome.
+      </p>
+
+      <p>
+        The direction of Privacy Sandbox subsequently changed. In 2025, Google
+        announced that it would maintain its existing approach to third-party
+        cookie choices in Chrome rather than introducing a new standalone
+        prompt.
+      </p>
+
+      <p>
+        The history of Privacy Sandbox illustrates the difficulty of balancing
+        advertising revenue, browser control, competition, and user privacy.
+      </p>
+
+      <p>
+        References:
+        <a
+          href="https://privacysandbox.google.com/blog/privacy-sandbox-next-steps"
+        >
+          Google's Privacy Sandbox update </a
+        >.
+      </p>
+
+      <h3>Antitrust and Browser Market Power</h3>
+
+      <p>
+        Google's position in search and online advertising has also attracted
+        antitrust scrutiny. Chrome is particularly relevant because browsers act
+        as a major access point to search engines and other online services.
+      </p>
+
+      <p>
+        In the United States, the Department of Justice sought remedies in its
+        search monopoly case that included requiring Google to divest Chrome.
+        The court rejected the proposed Chrome divestiture in its September 2025
+        remedies decision, while imposing other behavioural remedies.
+      </p>
+
+      <p>
+        This dispute illustrates why browser competition is not simply about
+        which application loads pages faster. Control over browser distribution
+        and default search access can influence competition across the wider
+        technology market.
+      </p>
+
+      <p>
+        Reference:
+        <a href="https://www.everycrsreport.com/reports/LSB11362.html">
+          Congressional Research Service: Google search antitrust remedies </a
+        >.
+      </p>
+
+      <h2>Alternatives to Google Chrome</h2>
+
+      <p>
+        Switching browsers does not require sacrificing compatibility or
+        everyday usability. Several alternatives provide different approaches to
+        privacy, browser architecture, and control.
+      </p>
+
+      <h3>Mozilla Firefox</h3>
+
+      <p>
+        Firefox uses Mozilla's Gecko rendering engine, making it independent of
+        the Chromium engine. Its extension ecosystem also supports powerful
+        content blockers, including the full version of uBlock Origin.
+      </p>
+
+      <ul>
+        <li>Independent Gecko rendering engine.</li>
+        <li>Enhanced Tracking Protection.</li>
+        <li>Support for uBlock Origin and advanced extensions.</li>
+        <li>Configurable privacy and security settings.</li>
+        <li>Not dependent on Chromium's extension platform.</li>
+      </ul>
+
+      <h3>Brave</h3>
+
+      <p>
+        Brave is based on Chromium but adds its own privacy and content-blocking
+        features. Its built-in Shields system blocks many advertisements and
+        trackers without requiring an additional extension.
+      </p>
+
+      <ul>
+        <li>Chromium compatibility.</li>
+        <li>Built-in advertising and tracker blocking.</li>
+        <li>Fingerprinting protections.</li>
+        <li>Private browsing through Tor integration.</li>
+        <li>Independent Brave Search service.</li>
+      </ul>
+
+      <h3>Ungoogled Chromium</h3>
+
+      <p>
+        Ungoogled Chromium modifies Chromium to remove or disable various Google
+        integrations and dependencies. It provides a more minimal Chromium-based
+        browsing environment.
+      </p>
+
+      <ul>
+        <li>Reduced Google service integration.</li>
+        <li>Chromium rendering and website compatibility.</li>
+        <li>Minimal default configuration.</li>
+        <li>Additional configuration may be required.</li>
+      </ul>
+
+      <p>
+        Update availability depends on the distribution and package source.
+        Users should ensure that their installation receives timely security
+        updates.
+      </p>
+
+      <h3>LibreWolf</h3>
+
+      <p>
+        LibreWolf is a community-maintained browser based on Firefox. It applies
+        privacy-oriented configuration changes and includes uBlock Origin by
+        default.
+      </p>
+
+      <ul>
+        <li>Firefox and Gecko foundation.</li>
+        <li>Privacy-focused default configuration.</li>
+        <li>uBlock Origin included.</li>
+        <li>Reduced telemetry and unnecessary integrations.</li>
+        <li>Some websites may require less restrictive settings.</li>
+      </ul>
+
+      <p>
+        LibreWolf does not automatically update itself in every installation.
+        Timely updates depend on the package manager or distribution used.
+      </p>
+
+      <h2>Conclusion</h2>
+
+      <p>
+        Google Chrome is a capable browser with strong website compatibility,
+        frequent security updates, and convenient integration with Google's
+        services. Those qualities explain much of its popularity.
+      </p>
+
+      <p>
+        However, browser choice involves more than performance. Data collection,
+        account integration, extension restrictions, advertising infrastructure,
+        and control over browser standards all influence the privacy and
+        independence of the browsing environment.
+      </p>
+
+      <p>
+        Chrome is not the only browser that collects information or participates
+        in the advertising ecosystem. The distinction is the scale of Google's
+        influence and the relationship between its browser, search engine, and
+        advertising business.
+      </p>
+
+      <p>
+        A browser should remain a tool controlled by its user. Convenience
+        should not require accepting every integration, permission, or design
+        decision made by its developer.
+      </p>
+    </div>
+  </main>
+
+  <div id="footerPlace"></div>
+  <!-- Script section -->
+  <script src="/js/dark-mode.js" defer></script>
+  <script src="/js/header.js" defer></script>
+  <script src="/js/footer.js" defer></script>
+</body>

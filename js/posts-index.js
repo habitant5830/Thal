@@ -1,154 +1,187 @@
 const gridPosts = [
   {
     tag: "PRIVACY",
-    title: "Why You Should Always Use a VPN",
+    title: "VPNs: Network Privacy and Anonymity",
     summary:
-      "Explaining the importance of using VPNs these days and recommending some highly trusted VPN providers that are known to be secure and have a strict no-logs policy.",
+      "How VPNs route and encrypt network traffic, with an overview of providers, logging policies, and privacy limitations.",
     link: "/posts/why_use_a_vpn.html",
   },
   {
     tag: "REVIEW",
-    title: "My Experience Using OpenSUSE",
+    title: "openSUSE: Leap and Tumbleweed",
     summary:
-      "A review on OpenSUSE after 1 week of use. Everything covered about the advantages, disadvantages and what can be improved as an enterprise linux distribution.",
-    link: "/posts/opensuse-1week-review.html",
+      "A review of openSUSE editions, including their advantages, limitations, and use cases.",
+    link: "/posts/opensuse.html",
   },
   {
     tag: "ENSHITTIFICATION",
-    title: "The Era of Heavy Bloated Web",
+    title: "The Bloated Web",
     summary:
-      "Explaining why modern websites are more bloated and resource hungry.",
+      "Why modern websites consume more resources, how web bloat developed, and what it means for users.",
     link: "/posts/bloated-web.html",
   },
   {
     tag: "NETWORK",
-    title: "DNS: The Telephone Directory of the Internet",
+    title: "DNS Explained",
     summary:
-      "Explaining how DNS works and why its important to choose a secure DNS provider!",
+      "How DNS resolution works and how DNS provider choice affects privacy and security.",
     link: "/posts/domain-name-system.html",
   },
   {
     tag: "SECURITY",
-    title: "How Encryption Powers the Internet.",
+    title: "Encryption on the Modern Web",
     summary:
-      "Taking a deep dive into the working of encryption on the modern web.",
+      "An overview of encryption, TLS handshakes, and how data is protected in transit.",
     link: "/posts/encryption.html",
   },
   {
     tag: "PRIVACY",
-    title: "Fingerprinting: The Hidden Trap on the Modern Web",
+    title: "Browser Fingerprinting",
     summary:
-      "Explained various fingerprinting methods used in the modern web and what to do about it.",
+      "Common fingerprinting signals, including Canvas, WebGL, audio, and timing, and ways to reduce exposure.",
     link: "/posts/fingerprinting.html",
   },
   {
     tag: "RECOMMENDATION",
-    title: "Cool and Useful Firefox Add-ons I Use Daily",
-    summary: "Recommendation of some cool privacy-respecting Firefox add-ons.",
+    title: "Firefox Add-ons for Privacy",
+    summary:
+      "A selection of Firefox extensions that can reduce tracking and improve browser privacy.",
     link: "/posts/firefox-addons.html",
   },
   {
     tag: "REVIEW",
-    title: "Firefox Is Slowly Becoming Bloatware. Seriously...",
-    summary: "How Firefox has been slowly becoming bloatware from a goat.",
+    title: "Firefox: Features and Trade-offs",
+    summary:
+      "An assessment of Firefox's features, resource use, privacy controls, and areas for improvement.",
     link: "/posts/firefox-browser-review.html",
   },
   {
     tag: "ANALYSIS",
-    title: "Google Chrome: The Ultimate Weapon of Google Monopoly",
-    summary: "A case study on Google Chrome's worst privacy practices.",
-    link: "/posts/google-chrome-case-study.html",
+    title: "Google Chrome and Browser Market Power",
+    summary:
+      "An analysis of Chrome's privacy practices, browser competition, and Google's influence in the browser market.",
+    link: "/posts/google-chrome.html",
   },
   {
     tag: "PRIVACY",
-    title: "Beyond GPS: The Hidden Ways Your Phone Tracks You",
+    title: "How Mobile Networks Reveal Location",
     summary:
-      "How carriers, governments, and data brokers log your physical movements without your knowledge.",
+      "How mobile carriers, governments, and data brokers can obtain and use location information.",
     link: "/posts/location-tracking.html",
   },
   {
-    tag: "REVIEW",
-    title: "You Should Stop Using Meta (Facebook) Products at All Costs",
-    summary: "Why everyone should stop using Meta products at all costs.",
-    link: "/posts/meta-privacy.html",
+    tag: "PRIVACY",
+    title: "Meta Products and Privacy",
+    summary:
+      "An examination of privacy practices, data collection, and tracking across Meta's products.",
+    link: "/posts/meta.html",
   },
   {
     tag: "PRIVACY",
-    title: "Effective Web Tracking Methods in 2026: Explained",
+    title: "Online Tracking Methods",
     summary:
-      "Explaining online tracking methods that are still effective in 2026.",
+      "An overview of online tracking techniques used across websites, browsers, and digital services.",
     link: "/posts/online-tracking-methods.html",
   },
   {
     tag: "DIGITAL WELLBEING",
-    title: "The Harmful Effects of Watching Short-Form Content.",
+    title: "Short-Form Content and Attention",
     summary:
-      "You should prioritize long-form contents over short-form contents. Here's why.",
+      "A review of research and concerns surrounding short-form content, attention, and digital consumption.",
     link: "/posts/short-form-contents.html",
   },
   {
     tag: "DIGITAL WELLBEING",
-    title: "Deleting Social Media Can Be a Good Treat for Your Brain.",
+    title: "Social Media Use and Wellbeing",
     summary:
-      "Why should you consider deleting social media for your mental health? Here is why...",
+      "Research on social media use, potential effects on wellbeing, and reasons people choose to take breaks.",
     link: "/posts/social-media-detox.html",
   },
   {
     tag: "PSYCHOLOGY",
-    title:
-      "You Aren't Broken: A Clear Guide to Trauma, Overthinking, and Healing",
+    title: "Trauma, Stress, and Recovery",
     summary:
-      "Explaining what trauma is, how it changes an individual's brain, and how it can be healed.",
+      "An overview of trauma, its possible effects, and evidence-informed approaches to recovery.",
     link: "/posts/trauma.html",
   },
   {
     tag: "REVIEW",
-    title: "I Tried Vivaldi on Linux Just to Find Out It's Not for Me",
-    summary: "Why vivaldi browser is not that great? What holds it back!",
+    title: "Vivaldi on Linux: Features and Limitations",
+    summary:
+      "An assessment of Vivaldi's features, Linux support, resource use, and limitations.",
     link: "/posts/vivaldi-browser-review.html",
   },
   {
     tag: "PHILOSOPHY",
-    title: "Nihilism: How I Saw the World",
+    title: "Nihilism and Modern Society",
     summary:
-      "My perspective on the philosophical theory 'nihilism' on modern society.",
+      "Existential nihilism, inherited social expectations, institutional power, and the question of meaning in modern life.",
     link: "/posts/nihilism.html",
   },
   {
     tag: "DEBIAN",
-    title: "Debian Post-Install Guide for Modern Hardwares",
+    title: "Debian Setup on Modern Hardware",
     summary:
-      "A basic setup guide for users who prefer debian even if they have a modern hardware. This guide is mainly targeted at Intel based devices. ",
+      "A Debian installation and configuration guide, with a focus on Intel-based systems.",
     link: "/posts/debian-installation.html",
   },
   {
     tag: "VOID",
     title: "Void Linux Setup Guide",
     summary:
-      "A brief guide on the installation and setup of void linux as a daily driver.",
+      "A guide to installing and configuring Void Linux for everyday use.",
     link: "/posts/void-installation.html",
   },
 ];
 
+/* Shared post card */
 function card(post) {
-  return `
-  <div class="grid-items">
-    <span class="pill-tags">${post.tag}</span>
-    <div class="grid-item-title">
-      <a href="${post.link}">${post.title}</a>
-    </div>
-    <p>${post.summary}</p>
-  </div>`;
+  const article = document.createElement("article");
+  article.className = "grid-items";
+
+  const tag = document.createElement("span");
+  tag.className = "pill-tags";
+  tag.textContent = post.tag;
+
+  const titleContainer = document.createElement("div");
+  titleContainer.className = "grid-item-title";
+
+  const title = document.createElement("a");
+  title.href = post.link;
+  title.textContent = post.title;
+
+  const summary = document.createElement("p");
+  summary.textContent = post.summary;
+
+  titleContainer.appendChild(title);
+  article.append(tag, titleContainer, summary);
+
+  return article;
 }
 
-/* posts shelf (all posts) */
+/* Render posts */
+function renderPosts(container, posts) {
+  if (!container) return;
+
+  const fragment = document.createDocumentFragment();
+
+  posts.forEach((post) => {
+    fragment.appendChild(card(post));
+  });
+
+  container.replaceChildren(fragment);
+}
+
+/* Posts page: all posts */
 const gridItems = document.getElementById("postsGrid");
+
 if (gridItems) {
-  gridItems.innerHTML = gridPosts.map(card).join("");
+  renderPosts(gridItems, gridPosts);
 }
 
-/* index page (first 4) */
+/* Homepage: first four posts */
 const gridPreviewItems = document.getElementById("indexPostsGrid");
+
 if (gridPreviewItems) {
-  gridPreviewItems.innerHTML = gridPosts.slice(0, 4).map(card).join("");
+  renderPosts(gridPreviewItems, gridPosts.slice(0, 4));
 }

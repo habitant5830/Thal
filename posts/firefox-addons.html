@@ -1,349 +1,402 @@
 <!doctype html>
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
-  <title>thal</title>
-  <link rel="stylesheet" href="/styles/style.css" />
-  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg" />
-</head>
-<body>
-  <div id="header"></div>
-  <div id="box1">
-    <h2>Cool and Useful Firefox Add-ons I Use Daily</h2>
-  </div>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Thal</title>
+    <link rel="stylesheet" href="/styles/style.css" />
+    <link rel="icon" type="image/svg+xml" href="/images/favicon.svg" />
+  </head>
 
-  <main id="article">
-    <div>
-      <p>
-        Hi there, Firefox is an open-source and nonprofit browser that lets its
-        users customize and tweak the browser too deeply. Even the anonymous
-        ‘Tor Browser' is based on Firefox ESR code. Firefox already has most
-        tools that are required for a normal user to browse the web efficiently.
-        But still using some add-ons provides additional features and user
-        control over the existing ones.
-      </p>
-      <p>
-        By using these add-ons I recommend, you can have a clean and fast web
-        experience on Firefox.
-      </p>
-      <h2>
-        <a href="https://addons.mozilla.org/en-US/firefox/addon/ublock-origin/"
-          >1. uBlock Origin</a
-        >
-      </h2>
-      <p>
-        A widely used free and open-source content blocker. It effectively
-        eliminates ads and trackers on every webpage, including popular sites
-        like YouTube, Reddit, Instagram, etc. It supports dynamic and cosmetic
-        filtering. As user's wish they can add custom filters too.
-      </p>
-      <h3>Features</h3>
-      <ol>
-        <li>Element Zapper allows to temporarily remove page elements</li>
+  <body>
+    <div id="header"></div>
 
-        <li>Element Picker allows to permanently remove page elements</li>
+    <div id="box1">
+      <h2>Firefox Add-ons: Privacy and Customization</h2>
+    </div>
 
-        <li>Cosmetic filtering</li>
-
-        <li>Disables prefetching of resources and hyperlink auditing</li>
-
-        <li>Can block media files (images) on a website.</li>
-
-        <li>Optionally blocks remote fonts.</li>
-
-        <li>Can be used to disable JavaScript</li>
-
-        <li>Easy on CPU.</li>
-
-        <li>Supports custom filter lists.</li>
-      </ol>
-      <blockquote>
+    <main id="article">
+      <div>
         <p>
-          Because of the effectiveness and wide use of this content blocker by
-          google chrome users, Google killed it from their chromium browsers
-          using Manifest V3. Imagine how powerful the addon is; even Google (a
-          monopoly) is shocked by how this addon works.
+          Firefox provides a flexible browsing environment with support for
+          extensions, custom settings, and user-controlled privacy features. Its
+          default configuration is sufficient for ordinary browsing, but
+          extensions can provide additional control over content, functionality,
+          and accessibility.
         </p>
 
         <p>
-          Meanwhile, certain chromium based browser's like Brave decided to kept
-          it as long as possible by hosting it themselves. Ungoogled chromium
-          still allows to sideload/install uBlock Origin from third-party
-          websites, but don't sure how longer it will work as they depended upon
-          a chrome flag that official removed by google long ago.
+          The following selection covers content blocking, website
+          customization, accessibility, and browser utilities. These extensions
+          serve different purposes; installing all of them is neither necessary
+          nor recommended.
         </p>
-      </blockquote>
-      <h2>
-        <a href="https://addons.mozilla.org/en-US/firefox/addon/sponsorblock/"
-          >Sponsorblock</a
-        >
-      </h2>
-      <p>
-        Used to skip sponsorship segments on YouTube videos. Works as simply as
-        an ad blocker. The sponsor segments are submitted by SponsorBlock users.
-      </p>
-      <h3>Features</h3>
-      <ol>
-        <li>Blocks various categories</li>
+
+        <h2>Content Blocking</h2>
+
+        <h3>
+          <a
+            href="https://addons.mozilla.org/en-US/firefox/addon/ublock-origin/"
+          >
+            uBlock Origin
+          </a>
+        </h3>
+
+        <p>
+          uBlock Origin is a free and open-source content blocker that filters
+          network requests and cosmetic page elements. It can block advertising,
+          tracking scripts, and other unwanted resources using filter lists
+          maintained by the project and its contributors.
+        </p>
+
+        <p>
+          Its filtering capabilities extend beyond conventional advertising
+          removal. Users can apply custom filters, inspect blocked requests,
+          remove individual page elements, and adjust filtering rules for
+          specific websites.
+        </p>
+
+        <ul>
+          <li>Network-level filtering through filter lists.</li>
+          <li>Cosmetic filtering and element removal.</li>
+          <li>Custom filter rules and filter subscriptions.</li>
+          <li>Optional blocking of remote fonts and media resources.</li>
+          <li>Controls for JavaScript and other resource types.</li>
+          <li>Dynamic filtering for users who need more granular control.</li>
+        </ul>
+
+        <p>
+          uBlock Origin is designed to perform content filtering with relatively
+          low resource overhead. Its advanced settings provide considerable
+          control, although they require some understanding of filtering rules.
+        </p>
+
+        <p>
+          Chromium's transition to Manifest V3 restricted the capabilities
+          available to traditional extensions such as uBlock Origin. The Firefox
+          extension remains a suitable option for users who want its full
+          filtering functionality. Brave also provides built-in content blocking
+          through Shields, so installing another blocker there is not
+          automatically necessary.
+        </p>
+
+        <h3>
+          <a
+            href="https://addons.mozilla.org/en-US/firefox/addon/sponsorblock/"
+          >
+            SponsorBlock
+          </a>
+        </h3>
+
+        <p>
+          SponsorBlock skips selected segments within YouTube videos. Unlike
+          conventional ad blockers, it operates on video segments submitted by
+          contributors rather than blocking network advertisements.
+        </p>
+
+        <p>Its community-maintained database identifies sections such as:</p>
+
         <ul>
           <li>Sponsored segments.</li>
-          <li>Repetitive intros/opening animations.</li>
-          <li>Outros/credits.</li>
           <li>Self-promotion.</li>
-          <li>Interaction reminders.</li>
-          <li>Previews/recaps.</li>
-          <li>Non-music sections.</li>
-          <li>Filler.</li>
+          <li>Intro and outro sequences.</li>
+          <li>Interaction reminders and subscription requests.</li>
+          <li>Recaps, previews, and other optional segments.</li>
         </ul>
-        <li>Choose which categories to skip.</li>
-        <li>Different actions per category.</li>
-        <li>Automatic skip</li>
-        <li>Shows notification on skips.</li>
-        <li>
-          Skip behavior customization — configure how aggressively segments are
-          skipped.
-        </li>
-        <li>Color separated categories.</li>
-        <li>SponsorBlock markers on the video progress bar.</li>
-      </ol>
-      <h2>
-        <a
-          href="https://addons.mozilla.org/en-US/firefox/addon/ai-channel-blocker-for-youtube/"
-          >AI block for YouTube</a
-        >
-      </h2>
-      <p>
-        Nowadays AI is everywhere. Especially on YouTube there is too much
-        AI-related stuffs like summaries, insights, and videos/shorts made using
-        AI.
-      </p>
-      <p>
-        YouTube is a well-known and largely used platform by content creators.
-        So switching to another platform is simply not a solution. So this addon
-        fixes the AI related problems on YouTube.
-      </p>
-      <ol>
-        <li>
-          Helps you to bypass the <strong>AI slop on YouTube</strong> by hiding
-          AI-generated videos from homepage, search results, recommendations,
-          etc.
-        </li>
 
-        <li>
-          You can choose to hide such videos completely or just show a warning.
-        </li>
+        <p>
+          Users can choose which categories to skip and configure the action
+          applied to each category. Markers also appear on the video progress
+          bar, allowing segments to be identified before playback reaches them.
+        </p>
 
-        <li>AI flagged videos are submitted by users.</li>
-      </ol>
-      <h3>Limitations</h3>
-      <ol>
-        <li>
-          currently only supports long-form videos; doesn't work for Shorts.
-        </li>
-      </ol>
-      <h2>
-        <a href="https://addons.mozilla.org/en-US/firefox/addon/disable-ai/"
-          >Disable AI</a
-        >
-      </h2>
-      <ol>
-        <li>
-          A simple addon that disables all AI features from all major search
-          engines Google, Bing, DuckDuckGo, Brave, etc.
-        </li>
+        <p>
+          Because submissions are community-maintained, segment accuracy and
+          coverage can vary. SponsorBlock is therefore best understood as a
+          collaborative filtering system rather than an automatic detector of
+          every unwanted segment.
+        </p>
 
-        <li>
-          By disabling most AI related stuffs on the internet, you are actually
-          preventing AI from processing too much water and electricity.
-        </li>
-      </ol>
-      <blockquote>
-        Google, Yahoo and Bing are not recommended to use. DuckDuckGo and Brave
-        allow you to disable AI features directly in settings.
-      </blockquote>
-      <h2>
-        <a href="https://addons.mozilla.org/en-US/firefox/addon/tampermonkey/"
-          >Tampermonkey</a
-        >
-      </h2>
-      <p>
-        An effective and widely used addon, which helps you to install and
-        manage various userscripts.
-      </p>
-      <ol>
-        <li>manage and edit all your userscripts</li>
-        <li>Enable or disable scripts with 1 click.</li>
-        <li>Easily backup scripts using in-built backup functionality.</li>
-        <li>
-          search scripts from userscripts.org by URL (with TamperFire enabled)
-        </li>
-        <li>
-          Also search for userscripts in GreasyFork, OpenUserJS, GitHub, etc.
-        </li>
-      </ol>
-      <blockquote>
-        only install trusted scripts from verified sources (mentioned above)
-        only.
-      </blockquote>
-      <h2>
-        <a
-          href="https://addons.mozilla.org/en-US/firefox/addon/streetpass-for-mastodon/"
-          >StreetPass for Mastodon</a
-        >
-      </h2>
+        <h2>Website and Platform Customization</h2>
 
-      <p>
-        A completely open-source addon that helps you to find Mastodon users /
-        profiles as you browse the web.
-      </p>
-      <ol>
-        <li>
-          When StreetPass detects a Mastodon profile link, it is automatically
-          added to the collection so later the user can browse through the
-          collected profile links.
-        </li>
+        <h3>
+          <a
+            href="https://addons.mozilla.org/en-US/firefox/addon/ai-channel-blocker-for-youtube/"
+          >
+            AI Block for YouTube
+          </a>
+        </h3>
 
-        <li>Makes it easy to find and follow Mastodon profiles.</li>
-      </ol>
-      <h3>How it works?</h3>
-      <ol>
-        <li>
-          Mastodon users verify themselves by adding a custom link to their
-          personal site.
-        </li>
+        <p>
+          AI-generated content and AI-related features have become increasingly
+          visible across online platforms. YouTube recommendations, search
+          results, and homepages can contain content identified as AI-generated.
+        </p>
 
-        <li>
-          StreetPass lets you know when you've found one of these links, and
-          adds them to your StreetPass list.
-        </li>
+        <p>
+          AI Block for YouTube provides a way to filter content flagged as
+          AI-generated. It uses user-submitted classifications to identify
+          videos and allows users to hide them or display a warning instead.
+        </p>
 
-        <li>
-          StreetPass will build a list of Mastodon users made up of the websites
-          you go to.
-        </li>
-      </ol>
-      <h2>
-        <a href="https://addons.mozilla.org/en-US/firefox/addon/chrome-mask/"
-          >Chrome Mask</a
-        >
-      </h2>
-      <p>
-        Certain websites are specifically built for Chromium browsers (e.g.,
-        Google-owned websites). This website gives poor performance on
-        Firefox-based browsers. In certain situations sites force you to be in a
-        Chromium-based browser.
-      </p>
-      <p>
-        In such conditions, this addon becomes a great tool. It spoofs the
-        Firefox browser to look like Chrome.
-      </p>
-      <ol>
-        <li>
-          This addons isn't enabled by default or can't be enabled for all sites
-          at once, which is a good thing.
-        </li>
+        <p>
+          The extension's usefulness depends on its community-maintained
+          classifications. A video that has not been flagged may still appear,
+          and classifications may not always be accurate.
+        </p>
 
-        <li>
-          You can switch it on in specific sites where Firefox is less
-          compatible.
-        </li>
-      </ol>
-      <h2>
-        <a href="https://addons.mozilla.org/en-US/firefox/addon/youtube-tweaks/"
-          >YouTube Tweaks</a
-        >
-      </h2>
-      <p>
-        Another addon like Improve for YouTube or Unhook, but with more control.
-        This addon helps you to customize your YouTube experience to the next
-        level.
-      </p>
-      <h3>Features</h3>
-      <ol>
-        <li>Change the number of videos per row/column.</li>
+        <p>
+          <strong>Limitation:</strong> The original version described here
+          supports long-form videos but does not support YouTube Shorts. Check
+          the extension's current documentation for compatibility changes.
+        </p>
 
-        <li>Customize video grid.</li>
+        <h3>
+          <a href="https://addons.mozilla.org/en-US/firefox/addon/disable-ai/">
+            Disable AI
+          </a>
+        </h3>
 
-        <li>Hide shorts, mixes, playlists, recommendations, etc.</li>
+        <p>
+          Disable AI targets AI-related features integrated into search engines
+          and other websites. Depending on the supported service, it can hide or
+          disable interface elements associated with AI summaries and generated
+          search responses.
+        </p>
 
-        <li>Change the homepage.</li>
+        <p>
+          Its purpose is interface control rather than comprehensive blocking of
+          AI systems. It does not prevent websites from using AI on their
+          servers, nor does hiding an AI feature necessarily stop the underlying
+          service from processing data.
+        </p>
 
-        <li>Force the original audio track.</li>
-      </ol>
-      <p>and more features.</p>
-      <blockquote>All features are turned off by default.</blockquote>
-      <h2>
-        <a href="https://addons.mozilla.org/en-US/firefox/addon/read-aloud/"
-          >Read Aloud</a
-        >
-      </h2>
-      <p>
-        Are you tired of reading long blog posts or news and not having enough
-        time to read full posts? Eye strain is a daily problem? If yes, then
-        this addon helps you to solve all these struggles.
-      </p>
-      <ol>
-        <li>
-          Just by clicking on a button, it reads an entire webpage for you.
-        </li>
+        <p>
+          Some search engines also provide native settings for disabling or
+          reducing AI-related features. Where those controls are available,
+          using them may be preferable to installing another extension.
+        </p>
 
-        <li>It uses text-to-speech technology.</li>
+        <h3>
+          <a
+            href="https://addons.mozilla.org/en-US/firefox/addon/youtube-tweaks/"
+          >
+            YouTube Tweaks
+          </a>
+        </h3>
 
-        <li>It works on a variety of websites,</li>
+        <p>
+          YouTube Tweaks provides additional controls over the layout and
+          behaviour of YouTube. It allows users to modify parts of the interface
+          that are otherwise difficult to customise through the platform's
+          standard settings.
+        </p>
+
+        <p>Its available controls include:</p>
+
         <ul>
-          <li>News sites.</li>
-          <li>Blogs.</li>
-          <li>Fan fiction.</li>
-          <li>Publications.</li>
-          <li>Textbooks.</li>
-          <li>Online universities.</li>
-          <li>Course materials.</li>
+          <li>Changing the number of videos displayed per row.</li>
+          <li>Customising video grid layouts.</li>
+          <li>Hiding Shorts, mixes, playlists, and recommendations.</li>
+          <li>Modifying homepage elements.</li>
+          <li>Adjusting audio-track behaviour.</li>
         </ul>
 
-        <li>
-          It also allows you to select from a variety of text-to-speech voices,
-          including those provided natively by the browser, as well as by
-          text-to-speech cloud service providers such as Google Wavenet, Amazon
-          Polly, IBM Watson, and Microsoft.
-        </li>
-      </ol>
-      <h2>
-        <a
-          href="https://addons.mozilla.org/en-US/firefox/addon/video-downloadhelper/"
-          >Video Download Helper</a
-        >
-      </h2>
-      <p>
-        A completely private and open-source addon that detects videos on
-        websites and allows to download them directly and completely free.
-      </p>
-      <ol>
-        <li>More than 1000 websites supported.</li>
-        <li>Download Youtube videos.</li>
-        <li>Offline viewing of live streams.</li>
-        <li>
-          Download videos in high-definition and convert them to preferred
-          formats (MP4, MKV, WebM, etc.).
-        </li>
-        <li>
-          Extract audio from videos, converting them into MP3s or podcasts.
-        </li>
-        <li>No tracking, data collection or advertisements.</li>
-        <li>No download limit</li>
-      </ol>
-      <hr />
+        <p>
+          Features are disabled by default, allowing users to enable only the
+          modifications they need. Its settings overlap with other YouTube
+          customisation extensions, so using multiple extensions for the same
+          purpose may introduce unnecessary complexity.
+        </p>
 
-      <p>
-        Hope you guys found all the addons I mentioned useful. As I find more
-        addons, it will be updated to this post.
-      </p>
-      <p>Thank you for reading.</p>
-    </div>
-  </main>
+        <h2>Browser Customization</h2>
 
-  <div id="footerPlace"></div>
-  <!-- Script section -->
-  <script src="/js/header.js" defer></script>
-  <script src="/js/table-of-contents.js"></script>
-  <script src="/js/footer.js" defer></script>
-</body>
+        <h3>
+          <a
+            href="https://addons.mozilla.org/en-US/firefox/addon/tampermonkey/"
+          >
+            Tampermonkey
+          </a>
+        </h3>
+
+        <p>
+          Tampermonkey is a userscript manager. It allows scripts to run on
+          selected websites, modifying page behaviour or adding functionality
+          that is not available by default.
+        </p>
+
+        <p>
+          Userscripts can modify website interfaces, automate repetitive
+          actions, and add small features to existing services. Tampermonkey
+          provides an interface for installing, editing, enabling, disabling,
+          and managing these scripts.
+        </p>
+
+        <p>
+          Scripts can be discovered through repositories such as
+          <a href="https://greasyfork.org/">Greasy Fork</a>,
+          <a href="https://openuserjs.org/">OpenUserJS</a>, and
+          <a href="https://github.com/">GitHub</a>.
+        </p>
+
+        <p>
+          Userscripts can access and modify website content, so their
+          permissions and source code deserve attention. A script should not be
+          installed simply because it has a large number of downloads or
+          positive ratings. Review its source and trust the maintainer before
+          granting it access to websites.
+        </p>
+
+        <h3>
+          <a href="https://addons.mozilla.org/en-US/firefox/addon/chrome-mask/">
+            Chrome Mask
+          </a>
+        </h3>
+
+        <p>
+          Some websites provide different functionality depending on the
+          browser's user-agent string. In certain cases, a website may
+          incorrectly identify Firefox as unsupported or serve a different
+          interface.
+        </p>
+
+        <p>
+          Chrome Mask changes the browser identity presented to selected
+          websites so that they identify it as Chrome. This can help with
+          specific compatibility problems, although changing the user-agent does
+          not make Firefox behave like Chromium.
+        </p>
+
+        <p>
+          It should be enabled selectively rather than applied globally. Browser
+          identification is only one part of compatibility; websites may still
+          depend on APIs or behaviours that Firefox does not implement in the
+          same way.
+        </p>
+
+        <h3>
+          <a
+            href="https://addons.mozilla.org/en-US/firefox/addon/streetpass-for-mastodon/"
+          >
+            StreetPass for Mastodon
+          </a>
+        </h3>
+
+        <p>
+          StreetPass helps discover Mastodon profiles encountered while browsing
+          the web. It identifies links that Mastodon users have added to their
+          personal websites as profile verification links.
+        </p>
+
+        <p>
+          When a supported link is detected, the extension can add the
+          associated profile to a local collection. Users can then review the
+          collected profiles instead of manually searching for each account.
+        </p>
+
+        <p>
+          The discovery process depends on websites containing the appropriate
+          Mastodon verification links. It is not a general profile discovery
+          service and cannot identify every Mastodon account encountered online.
+        </p>
+
+        <h2>Accessibility and Media Utilities</h2>
+
+        <h3>
+          <a href="https://addons.mozilla.org/en-US/firefox/addon/read-aloud/">
+            Read Aloud
+          </a>
+        </h3>
+
+        <p>
+          Read Aloud converts webpage text into speech. It can be useful when
+          reading long documents, articles, and other text-heavy pages is
+          inconvenient or when listening is preferable to reading on screen.
+        </p>
+
+        <p>
+          The extension supports different text-to-speech voices, including
+          voices provided by the browser and supported external services.
+          Available voices and functionality depend on the selected provider and
+          configuration.
+        </p>
+
+        <p>Common use cases include:</p>
+
+        <ul>
+          <li>Articles and news websites.</li>
+          <li>Online publications and documentation.</li>
+          <li>Books and long-form text.</li>
+          <li>Educational materials and textbooks.</li>
+        </ul>
+
+        <p>
+          When using cloud-based speech services, webpage text may be sent to an
+          external provider for processing. Users handling sensitive material
+          should review the extension's privacy practices and selected voice
+          provider.
+        </p>
+
+        <h3>
+          <a
+            href="https://addons.mozilla.org/en-US/firefox/addon/video-downloadhelper/"
+          >
+            Video DownloadHelper
+          </a>
+        </h3>
+
+        <p>
+          Video DownloadHelper detects supported media resources on webpages and
+          provides options for downloading them. It can also support format
+          conversion and audio extraction, depending on the media source and
+          available components.
+        </p>
+
+        <p>Its described functionality includes:</p>
+
+        <ul>
+          <li>Detecting supported video and audio resources.</li>
+          <li>Downloading media from compatible websites.</li>
+          <li>Saving supported video formats for offline viewing.</li>
+          <li>Extracting audio from supported media.</li>
+          <li>Converting media into other formats when supported.</li>
+        </ul>
+
+        <p>
+          Compatibility varies by website, streaming method, and media
+          protection. Not every video can be downloaded, and some functionality
+          may require additional software. Downloading media should also comply
+          with the applicable copyright rules and the terms of the source
+          service.
+        </p>
+
+        <h2>Choosing Extensions Carefully</h2>
+
+        <p>
+          Extensions expand browser functionality, but each additional extension
+          introduces code that must be maintained and may request access to
+          browsing data. Installing more extensions does not automatically
+          produce a more private or capable browser.
+        </p>
+
+        <p>
+          Prefer extensions that solve a specific problem. Avoid overlapping
+          content blockers, unnecessary customisation tools, and extensions
+          whose maintenance or permissions cannot be adequately assessed.
+        </p>
+
+        <p>
+          Browser extensions should be reviewed periodically. Remove those that
+          are no longer needed, check for updates, and examine permission
+          changes when an extension is updated.
+        </p>
+      </div>
+    </main>
+
+    <div id="footerPlace"></div>
+
+    <script src="/js/header.js" defer></script>
+    <script src="/js/table-of-contents.js"></script>
+    <script src="/js/footer.js" defer></script>
+  </body>
+</html>
