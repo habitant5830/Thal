@@ -3,297 +3,326 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1.0" />
   <title>Thal</title>
-  <meta
-    name="description"
-    description="A personal corner to dump my thoughts and opinions on tech, privacy,
-          Linux, and whatever else I’m into."
-  />
-  <meta name="author" content="thal" />
   <link rel="stylesheet" href="/styles/style.css" />
   <link rel="icon" type="image/svg+xml" href="/images/favicon.svg" />
 </head>
 <body>
   <div id="header"></div>
-  <div id="box1"><h1>My Experience Using OpenSUSE</h1></div>
+  <div id="box1"><h2>My Experience Using OpenSUSE</h2></div>
 
-  <main id="article">
-    <p>
-      After spending one week using openSUSE Tumbleweed, I am writing a review
-      of my experience with it. What issues I faced, how well it served me
-      compared to other distributions, and whether I would recommend this to new
-      users, daily drivers, gamers, or programmers. The post will be updated as
-      I find useful things or run into bugs/crashes.
-    </p>
-    <blockquote>
-      I use my system primarily for coding, daily browsing, basic image editing,
-      and document preparation. I do not play games at all.
-    </blockquote>
+  <main class="article" id="article">
+  <h1>openSUSE: A Practical Guide</h1>
 
-    <div class="table-wrapper">
-      <table>
-        <thead>
-          <th><h3>Sl. No.</h3></th>
-          <th><h3>Specs</h3></th>
-          <th>
-            <h3>Value</h3>
-          </th>
-          <th>
-            <h3>Notes</h3>
-          </th>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="th-sections" colspan="4">
-              <h4>Hardware Details</h4>
-            </td>
-          </tr>
-          <tr>
-            <td>1</td>
-            <td>Variant</td>
-            <td>Tumbleweed</td>
-            <td>Rolling release with OpenQA checking</td>
-          </tr>
-          <tr>
-            <td>2</td>
-            <td>Processor</td>
-            <td>13th Gen Intel(R) Core(TM) i5-1334U (12) @ 4.60 GHz</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>3</td>
-            <td>RAM</td>
-            <td>16 GB</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>4</td>
-            <td>Storage</td>
-            <td>512 GB SSD</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>5</td>
-            <td>File System</td>
-            <td>Btrfs without Snapshots</td>
-            <td>
-              <p>
-                OpenSUSE tumbleweed is a rolling release distribution but still
-                I opted out of Snapshots as this is too storage consuming and
-                complex for me. I believe the OpenQA testing is more than enough
-                to prove its stability.
-              </p>
+  <p>
+    openSUSE is a Linux distribution family with two main editions:
+    <strong>Leap</strong> (fixed release, tracks SUSE Linux Enterprise) and
+    <strong>Tumbleweed</strong> (rolling release, gated by openQA automated
+    testing). Both use RPM packages, the <code>zypper</code> package manager,
+    and Btrfs with Snapper snapshots by default.
+  </p>
 
-              <p>
-                The general advice from community is not to rely on old
-                snapshots since updates ship so frequently.
-              </p>
-              <p>
-                BTW, I have a Live USB as a backup if something goes wrong like
-                a kernel boot failure or system corruption.
-              </p>
-            </td>
-          </tr>
-          <tr>
-            <td class="th-sections" colspan="4">
-              <h4>Operating System Core Details</h4>
-            </td>
-          </tr>
-          <tr>
-            <td>1</td>
-            <td>Desktop Environment</td>
-            <td>KDE Plasma</td>
-            <td>
-              OpenSUSE has a well maintained release of KDE with latest features
-              and much more stable experience than competing distributions.
-            </td>
-          </tr>
-          <tr>
-            <td>2</td>
-            <td>Release Model</td>
-            <td>Rolling</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>3</td>
-            <td>Update Command</td>
-            <td>zypper dup</td>
-            <td>
-              This is the main difference from Leap's
-              <strong>sudo zypper update</strong>.
-            </td>
-          </tr>
-          <tr>
-            <td>4</td>
-            <td>YaST</td>
-            <td>Removed</td>
-            <td>
-              By default YaST was included but since it is discontinued and
-              replaced, I completely removed it and locked from
-              auto-reinstallation during distribution updates.
-            </td>
-          </tr>
-          <tr>
-            <td class="th-sections" colspan="4">
-              <h4>Personal Tweaks</h4>
-            </td>
-          </tr>
+  <!-- Comparison Table -->
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Trait</th>
+          <th>Leap 16</th>
+          <th>Tumbleweed</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Release model</td>
+          <td>Fixed, annual minor releases</td>
+          <td>Rolling snapshots</td>
+        </tr>
+        <tr>
+          <td>Kernel</td>
+          <td>6.12 LTS</td>
+          <td>7.2 (current)</td>
+        </tr>
+        <tr>
+          <td>Update command</td>
+          <td><code>zypper update</code></td>
+          <td><code>zypper dup</code></td>
+        </tr>
+        <tr>
+          <td>Support window</td>
+          <td>24 months per minor release</td>
+          <td>Continuous while updating</td>
+        </tr>
+        <tr>
+          <td>CPU baseline</td>
+          <td>x86-64-v2 (SSE4.2 required)</td>
+          <td>x86-64-v1 (wider compatibility)</td>
+        </tr>
+        <tr>
+          <td>Stability gate</td>
+          <td>SLE QA + openQA</td>
+          <td>openQA (staging projects)</td>
+        </tr>
+        <tr>
+          <td>Best for</td>
+          <td>Servers, predictable workstations</td>
+          <td>Desktops, new hardware, developers</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 
-          <tr>
-            <td>1</td>
-            <td>Flatpak Packages</td>
-            <td>Removed</td>
-            <td>
-              Out of the box flatpak is included with OpenSUSE tumbleweed
-              installation. But I'm not a fan of flatpak, so I intentionally
-              uninstalled it and limited myself to rpm packages, packman and
-              official repository.
-            </td>
-          </tr>
-          <tr>
-            <td>2</td>
-            <td>Third-Party Repositories</td>
-            <td>Packman</td>
-            <td>
-              Installed for certain proprietary codecs and drivers like
-              intel-media-driver.
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+  <h2>Installation</h2>
 
-    <h2>The installation Process</h2>
+  <p>
+    Two installer options exist:
+  </p>
+  <ul>
+    <li>
+      <strong>YaST (legacy)</strong> — the traditional text/Qt installer.
+      Still available on standard live ISOs. Being phased out.
+    </li>
+    <li>
+      <strong>Agama</strong> — the new web-based installer (latest: v25).
+      Runs in a local browser. Supports storage, network, bootloader selection
+      (GRUB2, systemd-boot, GRUB2-BLS), LVM, NTP, and unattended JSON-based
+      profiles. Use the Agama live ISO to access it.
+    </li>
+  </ul>
 
-    <p>
-      I used a 4GB USB Drive to install OpenSUSE. As the Live ISO needs more
-      space than what I have, I chose <strong>Netinstall</strong>. With
-      <strong>Rufus</strong> I made the USB an installation medium and started
-      the installation process.
-    </p>
-    <p>
-      The installation screen was much different from the installation screen of
-      OpenSUSE Leap. For a beginner, it must be a headache to choose right
-      options and customize the installation how they want, but as I already
-      have experience installing ISO, I managed to choose everything as I
-      wanted. As given in the table above, I chose those options and the
-      installation process has been started
-    </p>
-    <p>
-      The Netinstall method was much slower than I expected, as must be a mirror
-      or server side issue as I have a fast internet already. I also saw many in
-      online communities complaining about the installation process. Downloading
-      resources over internet connection is very slower. No matter how fast the
-      connection is or using a VPN.
-      <strong>After around 1:30 hrs the installation process completed.</strong>
-    </p>
-    <h2>First Boot</h2>
-    <p>
-      After the installation process completed, system rebooted directly into
-      <strong>TTY mode</strong>. Maybe a small bug. But a system reset fixed it
-      and allowed me to boot normally.
-    </p>
-    <h2>First Look</h2>
-    <p>
-      After logging in the experience was much smoother and clean. Just like
-      Leap no unnecessary things. Just a clean KDE Plasma installation. But I
-      noticed something different compared to Leap installation here.
-    </p>
-    <ul>
-      <li>Flatpak installed by default.</li>
-      <li>Have YaST even though it is officially discontinued.</li>
-      <li>
-        In tumbleweed, to update the system
-        <strong>sudo zypper dup</strong> is used instead of sudo zypper update.
-      </li>
-      <li>
-        The entire distribution updated as a group which means, after an update
-        some apps can be removed, added or just re-installed.
-      </li>
-      <li>Not only the installation process but also zypper is slower.</li>
-      <li>Many KDE apps have been pre-installed.</li>
-    </ul>
-    <h2>Debloating Process</h2>
-    <p>
-      Even though the first look is so clean, there are still many things I
-      don't want. So, I started to clean up those. But I don't know the commands
-      like used in zypper like apt or dnf as I just tested Leap in the past. So
-      learned those commands used to install, update, clean, or purge data. It
-      was not that hard to learn as just some keywords differed compared to apt,
-      dnf, pacman.
-    </p>
-    <p>Then I removed,</p>
-    <ul>
-      <li>
-        Entire Flatpak and limited myself to rpm packages and official
-        repository.
-      </li>
-      <li>Removed the pre-installed KDE applications.</li>
-      <li>Removed YaST and locked it from auto re-install.</li>
-    </ul>
-    <h2>Third-Party Repositories</h2>
-    <p>
-      Then I installed a third-party repository called
-      <strong>Packman</strong> for proprietary codecs and media drivers. Just
-      like we install Backports on Debian and RPM Fusion on Fedora.
-    </p>
-    <h2>Zypper</h2>
-    <p>
-      <strong>Zypper</strong> is the default package manager of OpenSUSE
-      distribution. It is advanced and has many more features to compete and
-      stay up-to-date against other package managers like apt, dnf and pacman.
-      But zypper is much slower than other package managers I used. Zypper
-      performs badly on both the downloading process and other tasks like
-      removing software, running python script, etc.
-    </p>
-    <p>
-      I wonder why such a widely used Linux distribution has done nothing about
-      the slowness of their own package manager for years.
-    </p>
+  <p>
+    Netinstall requires a 4 GB USB and an internet connection. Expect
+    30–90 minutes depending on mirror speed and connection.
+  </p>
 
-    <h2>The Removal of YaST</h2>
+  <h2>Post-Install Tools</h2>
 
-    <p>
-      The replacement of YaST with tools like agama (web-installer), cockpit
-      (web-based system management tool) and myrlyn (package management) was the
-      worst move in my opinion. New replacements are decent but they never
-      managed to completely replace the advanced functionalities YaST provided.
-      YaST was an all-in-one tool and I remember many users just installed
-      OpenSUSE because of its easy system management with YaST.
-    </p>
-    <p>
-      I'm still wondering, why they dropped YaST for these less efficient and
-      more complex tools. Also with their slower package manager and YaST
-      replacement, many users now have a reason to consider another distro
-      maybe. But OpenQA is still there, which is awesome.
-    </p>
+  <p>Three tools replace the old YaST monolith:</p>
 
-    <h2>Conclusion</h2>
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Tool</th>
+          <th>Role</th>
+          <th>Access</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Myrlyn</strong></td>
+          <td>Graphical package manager (install, remove, update, repo management)</td>
+          <td>Desktop app (Qt6)</td>
+        </tr>
+        <tr>
+          <td><strong>Agama</strong></td>
+          <td>System installer (replaces YaST installer)</td>
+          <td>Web UI on local machine</td>
+        </tr>
+        <tr>
+          <td><strong>Cockpit</strong></td>
+          <td>System administration (services, storage, users, logs, network)</td>
+          <td>Web UI at <code>localhost:9090</code></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 
-    <p>
-      OpenSUSE is for someone who wants rolling release but never wants to break
-      their system at any point. With much simpler configurations and out of the
-      box decent tweaks I recommend this distribution for everyone including
-      everyday users, developers, gamers, etc.
-    </p>
+  <p>
+    <code>zypper</code> remains the CLI package manager. Myrlyn uses the same
+    <code>libzypp</code> backend, so anything done in Myrlyn is equivalent to
+    a zypper command.
+  </p>
 
-    <p>
-      While many other distributions struggle to maintain various desktop
-      environments like KDE, XFCE and GNOME, OpenSUSE gives a much more stable
-      and up-to-date experience with all three out of the box
-    </p>
+  <h2>GPU Drivers</h2>
 
-    <blockquote>
-      The stability comes from OpenQA, an automated testing framework that other
-      rolling distributions like Arch, CachyOS, EndeavourOS, etc. lack.
-    </blockquote>
+  <h3>AMD</h3>
+  <p>
+    The <code>amdgpu</code> kernel driver and Mesa userspace drivers
+    (<code>radeon</code> for legacy, <code>radeonsi</code> + <code>RADV</code>
+    for modern) are in the official repos. Nothing extra to install on a
+    fresh system — they load automatically.
+  </p>
+  <pre>sudo zypper install Mesa Mesa-dri Mesa-vulkan-drivers</pre>
+  <p>
+    For 32-bit compatibility (Steam):
+  </p>
+  <pre>sudo zypper install lib32-Mesa-dri lib32-Mesa-vulkan-drivers</pre>
 
-    <p>
-      You must install OpenSUSE once in your life and
-      <strong>there ends your distribution-hopping</strong>.
-    </p>
-    <hr />
-    <p>Thank you for reading.</p>
-  </main>
+  <h3>Intel</h3>
+  <p>
+    The <code>i915</code> / <code>xe</code> kernel drivers and Mesa
+    (<code>iris</code> / <code>anv</code>) are in the official repos. Load
+    automatically.
+  </p>
+  <pre>sudo zypper install Mesa Mesa-dri Mesa-vulkan-drivers intel-media-driver</pre>
+  <p>
+    <code>intel-media-driver</code> provides VAAPI hardware video
+    decode/encode.
+  </p>
+
+  <h3>NVIDIA</h3>
+  <p>
+    Requires the NVIDIA repo. The open driver (G06/G07) is the default
+    recommendation for Turing (RTX 20) and newer.
+  </p>
+  <pre>sudo zypper install openSUSE-repos-Tumbleweed-NVIDIA
+sudo zypper install-new-recommends</pre>
+  <p>
+    For Leap:
+  </p>
+  <pre>sudo zypper install openSUSE-repos-Leap-NVIDIA
+sudo zypper install-new-recommends</pre>
+  <p>
+    On Tumbleweed, lock the driver to prevent conflicts during kernel
+    updates:
+  </p>
+  <pre>sudo zypper addlock nvidia-open-driver-G06-signed-kmp-meta</pre>
+
+  <h2>Debloating</h2>
+
+  <p>
+    A default KDE install ships with pre-installed applications via
+    <strong>patterns</strong>. To remove them cleanly:
+  </p>
+
+  <h3>Remove individual apps</h3>
+  <pre># Dry run first to see what will be removed
+sudo zypper rm --dry-run --clean-deps <package-name>
+
+# Actual removal
+sudo zypper rm --clean-deps <package-name></pre>
+
+  <h3>Remove an entire pattern (e.g. games)</h3>
+  <pre>sudo zypper rm --dry-run --clean-deps -t pattern kde_games
+sudo zypper rm --clean-deps -t pattern kde_games</pre>
+
+  <h3>Prevent re-installation on update</h3>
+  <p>
+    Tumbleweed's <code>zypper dup</code> can re-add removed packages if they
+    are part of a pattern. Lock them:
+  </p>
+  <pre>sudo zypper addlock <package-name>
+sudo zypper addlock -t pattern kde_games</pre>
+  <p>
+    View all locks:
+  </p>
+  <pre>zypper al</pre>
+
+  <h3>Remove Flatpak</h3>
+  <pre>sudo zypper rm --clean-deps flatpak
+sudo zypper addlock flatpak</pre>
+
+  <h3>Remove orphaned packages</h3>
+  <pre>zypper packages --unneeded
+# Review the list, then:
+sudo zypper rm --clean-deps <package1> <package2> ...</pre>
+
+  <h3>Remove YaST (optional)</h3>
+  <pre>sudo zypper rm --clean-deps yast2 yast2-*
+sudo zypper addlock yast2</pre>
+  <p>
+    YaST is no longer actively developed. Myrlyn, Agama, and Cockpit cover
+    its former functions. Removing it is safe but not required.
+  </p>
+
+  <h2>Updates</h2>
+
+  <h3>Tumbleweed</h3>
+  <pre>sudo zypper dup</pre>
+  <p>
+    Updates the entire distribution as a single transaction. Packages may be
+    added, removed, or replaced. Snapper creates a pre-update snapshot
+    automatically (if enabled).
+  </p>
+
+  <h3>Leap</h3>
+  <pre>sudo zypper update</pre>
+  <p>
+    Installs available patches within the current release. Major version
+    upgrades (16.0 → 16.1) use <code>zypper patch</code> or the migration
+    tool.
+  </p>
+
+  <h3>Rollback (Tumbleweed with Snapper)</h3>
+  <pre>sudo snapper list
+sudo snapper rollback -1</pre>
+  <p>
+    Reboots into the previous snapshot. Use if a <code>zypper dup</code>
+    breaks something.
+  </p>
+
+  <h2>Advantages</h2>
+  <ul>
+    <li>
+      <strong>openQA</strong> — automated testing gates every Tumbleweed
+      snapshot. No other rolling distro has an equivalent.
+    </li>
+    <li>
+      <strong>Snapper</strong> — Btrfs snapshots with one-command rollback.
+      Available on both editions.
+    </li>
+    <li>
+      <strong>Enterprise lineage</strong> — Leap shares source and binaries
+      with SLES. Tumbleweed is the upstream for both.
+    </li>
+    <li>
+      <strong>Hardware support</strong> — Tumbleweed's x86-64-v1 baseline
+      runs on older CPUs that Leap 16 (x86-64-v2) cannot.
+    </li>
+    <li>
+      <strong>Desktop quality</strong> — KDE Plasma, GNOME, and XFCE are
+      all maintained in official repos with current versions.
+    </li>
+    <li>
+      <strong>SELinux</strong> — available on both editions (default on
+      new Leap 16 installs).
+    </li>
+  </ul>
+
+  <h2>Disadvantages</h2>
+  <ul>
+    <li>
+      <strong>zypper speed</strong> — noticeably slower than apt, dnf, or
+      pacman for both resolution and download. No official fix in progress.
+    </li>
+    <li>
+      <strong>NVIDIA + Tumbleweed</strong> — kernel updates can break the
+      proprietary driver if the kmp module lags. Requires locking and
+      occasional manual intervention.
+    </li>
+    <li>
+      <strong>Leap 16 CPU requirement</strong> — x86-64-v2 means no
+      pre-2010 CPUs. Tumbleweed still supports x86-64-v1.
+    </li>
+    <li>
+      <strong>Tooling transition</strong> — YaST is being replaced by three
+      separate tools (Myrlyn, Agama, Cockpit). The transition is ongoing;
+      documentation and muscle memory lag behind.
+    </li>
+    <li>
+      <strong>Smaller community</strong> — fewer tutorials, forum answers,
+      and third-party guides compared to Ubuntu, Fedora, or Arch.
+    </li>
+    <li>
+      <strong>RAM floor</strong> — Tumbleweed requires ~384 MB minimum vs
+      ~256 MB for Leap. Negligible on modern hardware but relevant for
+      small VMs.
+    </li>
+  </ul>
+
+  <h2>Which One to Pick</h2>
+  <ul>
+    <li>
+      <strong>Tumbleweed</strong> — if you want current software, new
+      hardware support, and don't mind running <code>zypper dup</code>
+      regularly.
+    </li>
+    <li>
+      <strong>Leap</strong> — if you want a fixed, predictable base with
+      24 months of support per release, or you're running a server.
+    </li>
+  </ul>
+</main>   
 
   <div id="footerPlace"></div>
   <!-- Script section -->
