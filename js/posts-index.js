@@ -144,6 +144,14 @@ const gridPosts = [
     link: "/posts/nihilism.html",
   },
   {
+    category: "Personal",
+    tag: "PHILOSOPHY",
+    title: "The Life Nobody Asked Me Whether I Wanted",
+    summary:
+      "A personal reflection on social expectations, economic dependence, inequality, and the freedom to choose a different way of living.",
+    link: "/posts/disturbing-life.html",
+  },
+  {
     category: "Linux & Systems",
     tag: "DEBIAN",
     title: "Debian Setup on Modern Hardware",
@@ -169,6 +177,7 @@ const categoryOrder = [
   "Linux & Systems",
   "Digital Wellbeing",
   "Philosophy & Psychology",
+  "Personal",
 ];
 
 /* Shared post card */
