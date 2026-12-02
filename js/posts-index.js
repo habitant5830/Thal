@@ -167,6 +167,14 @@ const gridPosts = [
       "A guide to installing and configuring Void Linux for everyday use.",
     link: "/posts/void-installation.html",
   },
+  {
+    category: "Philosophy & Psychology",
+    tag: "PHILOSOPHY",
+    title: "The Commercialisation of Philosophy: When Wisdom Becomes a Product",
+    summary:
+      "How commercial incentives, motivational content, and selective interpretations reshape philosophical ideas for online audiences.",
+    link: "/posts/commercialisation-philosophy.html",
+  },
 ];
 
 /* Category display order */
