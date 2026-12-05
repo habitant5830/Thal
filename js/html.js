@@ -12,11 +12,6 @@ const header = `
       <img src="/images/sidebar.png" alt="" class="sidebar-icon" />
     </button>
 
-    <a href="/index.html" class="site-logo">
-      <h1>THAL</h1>
-      <img src="/images/header-logo.png" class="header-logo" alt="" />
-    </a>
-
     <div class="header-actions">
       <button
         id="theme-toggle"
@@ -49,31 +44,43 @@ const header = `
         ×
       </button>
 
+      <a href="/index.html" class="sidebar-brand">
+        <img src="/images/header-logo.png" alt="" />
+        <h1>THAL</h1>
+      </a>
+
       <nav class="nav-items" aria-label="Main navigation">
-      <div class="nav-menu-items">
-          <a href="/profile.html">
-            <img src="/images/user.png" alt="" />
-            <p>Profile</p>
+        <div class="nav-menu-items">
+          <a href="/index.html">
+            <img src="/images/home.png" alt="home" />
+            <p>Home</p>
           </a>
         </div>  
       
-      <div class="nav-menu-items">
+        <div class="nav-menu-items">
+          <a href="/profile.html">
+            <img src="/images/user.png" alt="profile" />
+            <p>Profile</p>
+          </a>
+        </div>  
+        
+        <div class="nav-menu-items">
           <a href="/posts.html">
-            <img src="/images/notes.png" alt="" />
+            <img src="/images/notes.png" alt="posts" />
             <p>Posts</p>
           </a>
         </div>
 
         <div class="nav-menu-items">
           <a href="/projects.html">
-            <img src="/images/projects.png" alt="" />
+            <img src="/images/projects.png" alt="projects" />
             <p>Projects</p>
           </a>
         </div>
 
         <div class="nav-menu-items">
           <a href="/contact.html">
-            <img src="/images/contact.png" alt="" />
+            <img src="/images/contact.png" alt="contact" />
             <p>Contact</p>
           </a>
         </div>

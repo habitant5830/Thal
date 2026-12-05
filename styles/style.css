@@ -610,7 +610,8 @@ header {
   flex: 1;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0.75rem;
+  min-width: 0;
 }
 
 header img {
@@ -626,7 +627,7 @@ header img {
 
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.35rem;
   text-decoration: none;
   margin: 0;
 }
@@ -646,8 +647,8 @@ header img {
 
 .header-logo {
   display: block;
-  width: 40px;
-  height: 40px;
+  width: 34px;
+  height: 34px;
 }
 
 .header-actions {
@@ -720,6 +721,40 @@ header img {
   width: 20px;
   height: auto;
   filter: var(--icon-filter);
+}
+
+/* Sidebar identity */
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1rem;
+  margin-bottom: 0.75rem;
+  color: var(--header-text);
+  text-decoration: none;
+  border-bottom: var(--border);
+}
+
+.sidebar-brand img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  filter: var(--icon-filter);
+}
+
+.sidebar-brand h1 {
+  margin: 0;
+  font-size: 1.3rem;
+  background: linear-gradient(110deg, #789b68 0%, #4f8b58 50%, #2e7050 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+[data-mode="dark"] .sidebar-brand h1 {
+  background: linear-gradient(110deg, #a5c98b 0%, #83bd88 50%, #55a77b 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
 }
 
 /* Navigation drawer */
@@ -1355,17 +1390,16 @@ tr:nth-child(even) {
     padding: 0.4rem 0.25rem;
   }
 
-  .site-logo {
-    gap: 0.25rem;
+  .header-logo {
+    width: 28px;
+    height: 28px;
   }
 
-  .header-logo {
-    width: 30px;
-    height: 30px;
+  .site-logo {
+    gap: 0.3rem;
   }
 
   .site-logo h1 {
-    font-size: 1.4rem;
-    padding: 0.5rem;
+    font-size: 1.1rem;
   }
 }
