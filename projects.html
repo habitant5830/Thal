@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Projects | Thal</title>
+
+    <script src="/js/palette.js" defer></script>
+    <link rel="stylesheet" href="/styles/style.css" />
+    <link rel="icon" type="image/png" href="/images/favicon.png" />
+  </head>
+
+  <body>
+    <div id="header"></div>
+
+    <div id="box1">
+      <h2>Project Directory</h2>
+      <p>
+        A collection of projects I'm building, exploring, maintaining, and
+        experimenting with.
+      </p>
+    </div>
+
+    <main>
+      <div class="project-filters" id="projectFilters">
+        <button class="project-filter active" data-status="All">All</button>
+        <button class="project-filter" data-status="Active">Active</button>
+        <button class="project-filter" data-status="Ongoing">Ongoing</button>
+        <button class="project-filter" data-status="Upcoming">Upcoming</button>
+        <button class="project-filter" data-status="Deprecated">
+          Deprecated
+        </button>
+      </div>
+
+      <div id="projectsGrid">
+        <!-- Project cards will be rendered here -->
+      </div>
+    </main>
+
+    <div id="footer"></div>
+
+    <script src="/js/html.js" defer></script>
+    <script src="/js/projects.js" defer></script>
+  </body>
+</html>

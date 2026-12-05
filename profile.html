@@ -1,75 +1,168 @@
 <!doctype html>
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
-  <title>Thal</title>
-  <script src="/js/palette.js" defer></script>
-  <link rel="stylesheet" href="/styles/style.css" />
-  <link rel="icon" type="image/svg+xml" href="/images/favicon.png" />
-</head>
-<body>
-  <div id="header"></div>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profile | Thal</title>
+    <script src="/js/palette.js" defer></script>
+    <link rel="stylesheet" href="/styles/style.css" />
+    <link rel="icon" type="image/png" href="/images/favicon.png" />
+  </head>
+  <body>
+    <div id="header"></div>
 
-  <main>
-    <div class="profile">
-      <img
-        src="/images/profile-logo.png"
-        alt="profile-logo"
-        class="profile-logo"
-      />
-    </div>
+    <main>
+      <div class="profile">
+        <img
+          src="/images/profile-logo.png"
+          alt="Profile logo"
+          class="profile-logo"
+        />
+      </div>
 
-    <div class="intro">
-      <p><code>whoami</code> → <code>null</code></p>
-    </div>
+      <div class="intro">
+        <p><code>whoami</code> → <code>null</code></p>
+      </div>
 
-    <h2>About</h2>
+      <section class="profile-section">
+        <h2>About</h2>
 
-    <p>
-      <strong>Thal</strong>. A static site. No ads, no tracking, no analytics,
-      no affiliate links. Source is public. Verify it.
-    </p>
+        <p>
+          <strong>Thal</strong>. A static site. No ads, no tracking, no
+          analytics, no affiliate links. Source is public. Verify it.
+        </p>
 
-    <p>
-      I write about FOSS, privacy, Linux, and whatever else surfaces. No
-      credentials. No references. Just notes from my own testing.
-    </p>
+        <p>
+          I write about FOSS, privacy, Linux, and whatever else surfaces. No
+          credentials. No references. Just notes from my own testing.
+        </p>
 
-    <p>If it's not what you came for, close the tab.</p>
+        <p>If it's not what you came for, close the tab.</p>
+      </section>
 
-    <!-- Links -->
-    <div class="social-links">
-      <a href="https://github.com/habitant5830" class="link-pill">GitHub</a>
-      <a href="https://mastodon.social/deck/@cymbal8240" class="link-pill"
-        >Mastodon</a
-      >
-      <a href="https://lemmy.ca/u/Crumpled6273" class="link-pill">Lemmy</a>
-    </div>
+      <section class="profile-section">
+        <h2>Recommended Movies</h2>
+        <p>
+          Films I've watched and would wholeheartedly recommend watching at
+          least once in your life.
+        </p>
 
-    <blockquote>
-      "It would be better if there were nothing. Since there is more pain than
-      pleasure on earth, every satisfaction is only transitory, creating new
-      desires and new distresses, and the agony of the devoured animal is always
-      far greater than the pleasure of the devourer."
-    </blockquote>
+        <ul class="watchlist">
+          <li class="watch-item">
+            <time class="watch-date" datetime="2026-11-30">30 Nov 2026</time>
+            <span class="movie-title"
+              >The Human Centipede 2: Full Sequence</span
+            >
+            <span class="release-year">2011</span>
+            <span class="rating" role="img" aria-label="5 out of 5 stars"
+              >★★★★★</span
+            >
+          </li>
 
-    <blockquote>
-      "I told myself: 'I am surrounded by unknown things.' I imagined man
-      without ears, suspecting the existence of sound as we suspect so many
-      hidden mysteries, man noting acoustic phenomena whose nature and
-      provenance he cannot determine. And I grew afraid of everything around me
-      – afraid of the air, afraid of the night."
-    </blockquote>
+          <li class="watch-item">
+            <time class="watch-date" datetime="2026-11-09">09 Nov 2026</time>
+            <span class="movie-title">Ramayana: Part 1</span>
+            <span class="release-year">2026</span>
+            <span class="rating" role="img" aria-label="3 out of 5 stars"
+              >★★★</span
+            >
+          </li>
 
-    <section>
-      <h2>Elsewhere</h2>
-      <p>
-        <a href="https://asmodeus-cnf.pages.dev"> Asmodeus </a>
-        — writings on Satanism, philosophy, and individualism.
-      </p>
-    </section>
-  </main>
-  <div id="footer"></div>
-  <!-- Script section -->
-  <script src="/js/html.js" defer></script>
-</body>
+          <li class="watch-item">
+            <time class="watch-date" datetime="2026-11-09">09 Nov 2026</time>
+            <span class="movie-title">Jana Gana Mana</span>
+            <span class="release-year">2022</span>
+            <span class="rating" role="img" aria-label="2 out of 5 stars"
+              >★★</span
+            >
+          </li>
+
+          <li class="watch-item">
+            <time class="watch-date" datetime="2026-11-09">09 Nov 2026</time>
+            <span class="movie-title">Kishkindha Kaandam</span>
+            <span class="release-year">2024</span>
+            <span class="rating" role="img" aria-label="5 out of 5 stars"
+              >★★★★★</span
+            >
+          </li>
+
+          <li class="watch-item">
+            <time class="watch-date" datetime="2026-11-08">08 Nov 2026</time>
+            <span class="movie-title">Thondimuthalum Driksakshiyum</span>
+            <span class="release-year">2017</span>
+            <span class="rating" role="img" aria-label="5 out of 5 stars"
+              >★★★★★</span
+            >
+          </li>
+
+          <li class="watch-item">
+            <time class="watch-date" datetime="2026-11-08">08 Nov 2026</time>
+            <span class="movie-title">Forensic</span>
+            <span class="release-year">2020</span>
+            <span class="rating" role="img" aria-label="3 out of 5 stars"
+              >★★★</span
+            >
+          </li>
+
+          <li class="watch-item">
+            <time class="watch-date" datetime="2026-11-08">08 Nov 2026</time>
+            <span class="movie-title">Malik</span>
+            <span class="release-year">2021</span>
+            <span class="rating" role="img" aria-label="4 out of 5 stars"
+              >★★★★</span
+            >
+          </li>
+
+          <li class="watch-item">
+            <time class="watch-date" datetime="2026-11-07">07 Nov 2026</time>
+            <span class="movie-title">Maheshinte Prathikaram</span>
+            <span class="release-year">2016</span>
+            <span class="rating" role="img" aria-label="5 out of 5 stars"
+              >★★★★★</span
+            >
+          </li>
+
+          <li class="watch-item">
+            <time class="watch-date" datetime="2026-11-06">06 Nov 2026</time>
+            <span class="movie-title">Joseph</span>
+            <span class="release-year">2018</span>
+            <span class="rating" role="img" aria-label="5 out of 5 stars"
+              >★★★★★</span
+            >
+          </li>
+
+          <li class="watch-item">
+            <time class="watch-date" datetime="2026-11-06">06 Nov 2026</time>
+            <span class="movie-title">Nayattu</span>
+            <span class="release-year">2021</span>
+            <span class="rating" role="img" aria-label="5 out of 5 stars"
+              >★★★★★</span
+            >
+          </li>
+
+          <li class="watch-item">
+            <time class="watch-date" datetime="2026-11-05">05 Nov 2026</time>
+            <span class="movie-title">Memories</span>
+            <span class="release-year">2013</span>
+            <span class="rating" role="img" aria-label="5 out of 5 stars"
+              >★★★★★</span
+            >
+          </li>
+
+          <li class="watch-item">
+            <time class="watch-date" datetime="2026-11-05">05 Nov 2026</time>
+            <span class="movie-title">Anjaam Pathira</span>
+            <span class="release-year">2020</span>
+            <span class="rating" role="img" aria-label="5 out of 5 stars"
+              >★★★★★</span
+            >
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <div id="footer"></div>
+
+    <script src="/js/html.js" defer></script>
+  </body>
+</html>

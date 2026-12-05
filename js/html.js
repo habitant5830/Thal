@@ -53,7 +53,14 @@ const header = `
       </button>
 
       <nav class="nav-items" aria-label="Main navigation">
-        <div class="nav-menu-items">
+      <div class="nav-menu-items">
+          <a href="/profile.html">
+            <img src="/images/user.png" alt="" />
+            <p>Profile</p>
+          </a>
+        </div>  
+      
+      <div class="nav-menu-items">
           <a href="/posts.html">
             <img src="/images/notes.png" alt="" />
             <p>Posts</p>
@@ -61,16 +68,16 @@ const header = `
         </div>
 
         <div class="nav-menu-items">
-          <a href="/watched.html">
-            <img src="/images/watch.png" alt="" />
-            <p>Watch</p>
+          <a href="/projects.html">
+            <img src="/images/projects.png" alt="" />
+            <p>Projects</p>
           </a>
         </div>
 
         <div class="nav-menu-items">
-          <a href="/profile.html">
-            <img src="/images/user.png" alt="" />
-            <p>Profile</p>
+          <a href="/contact.html">
+            <img src="/images/contact.png" alt="" />
+            <p>Contact</p>
           </a>
         </div>
       </nav>
