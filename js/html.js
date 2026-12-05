@@ -6,18 +6,29 @@ const header = `
     </a>
 
     <div class="nav-items">
-      <a href="/posts.html">
-        <img src="/images/notes.png" alt="posts" class="header-posts" />
-      </a>
+      <div class="nav-menu-items">
+        <a href="/posts.html">
+          <img src="/images/notes.png" alt="posts" class="header-posts" />
+          <p>Posts</p>
+        </a>
+      </div>
 
-      <a href="/watched.html">
-        <img src="/images/watch.png" alt="watched" class="header-watched" />
-      </a>
+      <div class="nav-menu-items">
+        <a href="/watched.html">
+          <img src="/images/watch.png" alt="watched" class="header-watched" />
+          <p>Watch</p>
+        </a>
+      </div>
 
-      <a href="/profile.html"
-        ><img src="/images/user.png" alt="profile" class="header-profile"
-      /></a>
+      <div class="nav-menu-items">
+        <a href="/profile.html"
+          ><img src="/images/user.png" alt="profile" class="header-profile" />
+          <p>Profile</p>
+        </a>
+      </div>
+    </div>
 
+    <div class="theme-section">
       <button
         id="theme-toggle"
         type="button"
@@ -33,6 +44,7 @@ const header = `
         <option value="natural">Natural</option>
       </select>
     </div>
+
   </header>
 `;
 
