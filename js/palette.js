@@ -4,8 +4,8 @@
     const savedPalette = localStorage.getItem("thal-palette");
 
     const palettes = {
-      light: ["warm", "cool", "natural"],
-      dark: ["neon", "forest", "ember"],
+      light: ["warm", "cool", "natural", "rose", "lavender", "sandstone"],
+      dark: ["neon", "forest", "ember", "rosewood", "amethyst", "dune"],
     };
 
     const fallback = mode === "dark" ? "neon" : "warm";

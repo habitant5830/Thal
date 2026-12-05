@@ -28,9 +28,6 @@ const header = `
       </button>
 
       <select id="theme-palette" aria-label="Colour scheme">
-        <option value="warm">Warm</option>
-        <option value="cool">Cool</option>
-        <option value="natural">Natural</option>
       </select>
     </div>
 
@@ -162,17 +159,24 @@ const themeToggle = document.getElementById("theme-toggle");
 const paletteSelect = document.getElementById("theme-palette");
 
 const palettes = {
-  light: ["warm", "cool", "natural"],
-  dark: ["neon", "forest", "ember"],
+  light: ["warm", "cool", "natural", "rose", "lavender", "sandstone"],
+  dark: ["neon", "forest", "ember", "rosewood", "amethyst", "dune"],
 };
 
 const matchingPalette = {
   warm: "neon",
   cool: "forest",
   natural: "ember",
+  rose: "rosewood",
+  lavender: "amethyst",
+  sandstone: "dune",
+
   neon: "warm",
   forest: "cool",
   ember: "natural",
+  rosewood: "rose",
+  amethyst: "lavender",
+  dune: "sandstone",
 };
 
 function updatePaletteOptions(mode, selectedPalette) {
