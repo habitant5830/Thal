@@ -346,8 +346,9 @@ header img {
   filter: var(--icon-filter);
 }
 
-header svg {
-  flex-shrink: 0;
+.header-logo {
+  width: 40px;
+  height: auto;
 }
 
 .nav-items {
@@ -498,10 +499,16 @@ footer div a:hover {
 .copyright-logo {
   height: 15px;
   width: auto;
-  filter: invert(1);
+  filter: var(--icon-filter);
 }
 
 /* Home greeting */
+.home-logo {
+  width: 150px;
+  height: auto;
+  margin: 1rem;
+}
+
 .home-greeting {
   display: flex;
   flex-direction: column;
@@ -539,15 +546,15 @@ footer div a:hover {
   justify-content: center;
 }
 
-.profile svg {
-  width: 80px;
-  height: 80px;
-}
-
 .intro {
   text-align: center;
   font-size: large;
   font-weight: bold;
+}
+
+.profile-logo {
+  width: 150px;
+  height: auto;
 }
 
 /* Social links */

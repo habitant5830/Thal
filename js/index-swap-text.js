@@ -1,10 +1,10 @@
 const el = document.getElementById("homeGreeting");
 const lines = [
-  "no one is coming",
-  "you will be forgotten",
-  "the algorithm knows you",
-  "you are not special",
-  "silence is the only truth",
+  "No one is coming...",
+  "You will be forgotten...",
+  "The algorithm knows you...",
+  "You are not special...",
+  "Silence is the only truth...",
 ];
 let lineIdx = 0,
   charIdx = 0,
