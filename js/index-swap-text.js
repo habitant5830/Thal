@@ -102,6 +102,114 @@ const lines = [
   "You are here for a moment, aware of it, and unable to make it stay.",
 ];
 
+lines.push(
+  "You are the universe briefly becoming aware of itself, and then forgetting.",
+  "The people who once knew your childhood secrets will eventually become strangers or memories.",
+  "You cannot prove that anyone experiences reality the way you do.",
+  "Every person you love is living a life you can only partially witness.",
+  "Your entire existence depends on conditions you never chose.",
+  "There are moments happening right now that will become the last time you ever do something.",
+  "You will never know which ordinary conversation was your final conversation with someone.",
+  "The world has no obligation to make your suffering understandable.",
+  "You can lose years of your life without noticing the exact moment they disappeared.",
+  "Somewhere, an entire civilisation once believed its future was certain.",
+  "You are surrounded by evidence that nothing stays, yet you keep expecting things to remain.",
+  "The universe is under no obligation to remember that you were here.",
+  "You cannot experience the absence of the things you never got to know.",
+  "Your oldest memories are already incomplete reconstructions of something that happened.",
+  "There will be a final time you hear every familiar voice.",
+  "You are not watching time pass. You are being carried away by it.",
+  "A thousand possible versions of your life disappeared every time you made a choice.",
+  "You may never know how close you came to living an entirely different life.",
+  "Even your regrets will eventually become memories you struggle to recall.",
+  "The world does not become less beautiful because it is temporary.",
+  "You cannot ask the past why it happened the way it did.",
+  "There are people who remember you, but none of them possess the complete version of you.",
+  "Your body is changing even while you are reading this.",
+  "You have already forgotten more of your life than you can remember.",
+  "One day, the places you call familiar will continue existing without recognising you.",
+  "You cannot return to the moment before you understood that everything ends.",
+  "The universe contains distances that make human history look like a passing thought.",
+  "You will never know how many important things happened outside your awareness.",
+  "Even your strongest convictions may someday feel like beliefs held by a stranger.",
+  "You are not guaranteed to understand your own story before it ends.",
+  "There is no way to experience the passage of time from outside it.",
+  "Every living thing is participating in an ending it cannot fully comprehend.",
+  "You cannot preserve a person by remembering them accurately.",
+  "The future will contain ordinary days that nobody knows are historically important.",
+  "You are older than you have ever been and younger than you will ever be again.",
+  "Somewhere, your absence is already being imagined by someone who loves you.",
+  "You will never see the world without the limitations of your own mind.",
+  "The things you take for granted are temporary arrangements of an unpredictable world.",
+  "Your life is the only one you can experience directly, yet even that remains partly mysterious.",
+  "You cannot tell whether a memory is accurate simply because it feels real.",
+  "The universe was not created with an explanation attached.",
+  "You will never know how many people passed through your life without leaving a trace.",
+  "There are entire histories buried beneath the places where people now live ordinary lives.",
+  "You are living through the disappearance of a world that will never exist in exactly this form again.",
+  "The future does not remember the promises you made to it.",
+  "You cannot make time understand that you were not finished.",
+  "Every person you meet has an interior world you will never completely enter.",
+  "You may be remembered for something you never considered important.",
+  "The universe has no visible boundary separating the meaningful from the meaningless.",
+  "One day, the last person who remembers a particular moment will be gone.",
+  "You cannot know whether your happiest memory was someone else's ordinary afternoon.",
+  "The world keeps producing beginnings while quietly collecting endings.",
+  "You are not the author of every circumstance that made you who you are.",
+  "There is no universal audience waiting to understand your life.",
+  "You can spend years trying to become someone your younger self would barely recognise.",
+  "The silence between two people can contain everything they were unable to say.",
+  "Your existence is a coincidence from the perspective of almost everything that exists.",
+  "You will never know the full shape of the world you leave behind.",
+  "Somewhere, the last familiar sound of a place has already been heard.",
+  "You cannot stop a memory from changing as you grow older.",
+  "The people who made your world feel permanent were never permanent themselves.",
+  "You are experiencing a present that will soon become unreachable.",
+  "There is no guarantee that understanding something will make it easier to accept.",
+  "The world is full of people who are carrying invisible histories.",
+  "You may never find out what someone really meant when they said goodbye.",
+  "The end of an era rarely feels like the end while you are living through it.",
+  "You cannot know whether the life you envy is hiding a suffering you would never see.",
+  "Every human certainty exists inside a mind that can misunderstand the world.",
+  "The universe does not become smaller when you stop looking at it.",
+  "Your memories of people are not the people themselves.",
+  "You will eventually become part of someone else's distant past.",
+  "The things that feel permanent are often just things that have not changed yet.",
+  "You cannot know how many more times you will visit a place before it becomes inaccessible to you.",
+  "There are no guarantees that the people who understand you will always be there.",
+  "You are living inside a story whose final page is unavailable to you.",
+  "Even the most extraordinary life contains countless forgotten ordinary moments.",
+  "The past cannot be corrected, only interpreted by whoever remains.",
+  "You will never know the world that would have existed if one small event had happened differently.",
+  "There are no instructions for being conscious inside a universe this large.",
+  "You cannot remember the moment you first became aware of being yourself.",
+  "One day, the technologies you consider permanent will look like archaeological curiosities.",
+  "Your understanding of reality is a tiny window facing an immeasurable unknown.",
+  "You may never discover whether the things that gave your life meaning were true or merely necessary.",
+  "Every goodbye leaves behind a future that will never happen.",
+  "You cannot experience every possible version of happiness.",
+  "The world has existed through countless endings without ever calling them endings.",
+  "Your absence will be experienced differently by every person who remembers you.",
+  "You are made of temporary things trying to understand permanent questions.",
+  "There is no guarantee that the questions keeping you awake have answers.",
+  "Even the universe's most enduring structures are not necessarily eternal.",
+  "You cannot step outside your own existence to inspect it objectively.",
+  "A moment can be ordinary while it is happening and irreplaceable once it is gone.",
+  "The people of the future will have their own worries and will never know yours.",
+  "You are slowly becoming the person who will remember being you.",
+  "No amount of understanding can make a lost moment happen again.",
+  "Perhaps the most unsettling thing about existence is how normal it feels while being incomprehensible.",
+  "You are here, briefly, asking questions that may outlast every answer you could give."
+);
+
+
+// Shuffle the quotes whenever the page loads
+for (let i = lines.length - 1; i > 0; i--) {
+  const j = Math.floor(Math.random() * (i + 1));
+  [lines[i], lines[j]] = [lines[j], lines[i]];
+}
+
+
 let lineIdx = 0;
 let charIdx = 0;
 let deleting = false;
@@ -115,7 +223,7 @@ function tick() {
 
     if (charIdx === current.length) {
       deleting = true;
-      setTimeout(tick, 7000);
+      setTimeout(tick, 8000);
       return;
     }
 
