@@ -421,6 +421,7 @@ header img {
 .sidebar-icon {
   width: 25px;
   height: auto;
+  filter: var(--icon-filter);
 }
 
 /* Navigation drawer */
