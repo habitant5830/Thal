@@ -418,7 +418,7 @@
 
   --primary-color: #df86aa;
   --link: #e49abb;
-  --link-hover: #ffc0d8;
+  --link-hover: #ffc0wor
 
   --header-bg: #140d12;
   --header-text: #f0dfe7;
@@ -992,6 +992,13 @@ footer div a:hover {
   font-style: italic;
   font-weight: bold;
   margin: 2rem 0;
+
+  display: block;
+  max-width: 650px;
+  min-height: 6em;
+  line-height: 1.6;
+  white-space: normal;
+  overflow-wrap: break-word;
 }
 
 #homeGreeting::after {
