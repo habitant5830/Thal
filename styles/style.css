@@ -313,7 +313,7 @@ h1 {
 /* Main */
 main {
   display: block;
-  max-width: 800px;
+  width: min(800px, calc(100% - 2rem));
   margin: 0 auto;
   padding: 1rem 0;
   overflow-wrap: break-word;
@@ -326,7 +326,7 @@ main {
   border-radius: var(--border-radius);
   background-color: var(--header-bg);
   color: var(--header-text);
-  padding: 0.25rem 1rem 0.25rem;
+  padding: 0.25rem 1rem;
 }
 
 #header a {
@@ -337,6 +337,7 @@ header {
   display: flex;
   flex: 1;
   align-items: center;
+  gap: 1rem;
 }
 
 header img {
@@ -345,56 +346,126 @@ header img {
   filter: var(--icon-filter);
 }
 
-.header-logo {
+header img.header-logo {
+  display: block;
   width: 40px;
   height: auto;
 }
 
+.site-logo {
+  margin-left: auto;
+}
+
+/* Menu button */
+.menu-toggle {
+  display: block;
+  padding: 0.4rem 0.65rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  background: var(--card-bg);
+  color: var(--header-text);
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+/* Navigation drawer */
+.header-menu {
+  position: fixed;
+  z-index: 1001;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: min(280px, 85vw);
+  height: 100vh;
+  height: 100dvh;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 2rem;
+  margin: 0;
+  overflow-y: auto;
+  background: var(--header-bg);
+  border-right: var(--border);
+  transform: translateX(-100%);
+  visibility: hidden;
+  transition:
+    transform 220ms ease,
+    visibility 220ms ease;
+}
+
+.header-menu.is-open {
+  transform: translateX(0);
+  visibility: visible;
+}
+
+.drawer-close {
+  display: block;
+  align-self: flex-end;
+  border: 0;
+  background: transparent;
+  color: var(--header-text);
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* Navigation items */
 .nav-items {
   display: flex;
-  gap: 3rem;
-  margin: 0 auto;
-  align-items: center;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.5rem;
 }
 
 .nav-menu-items {
-  margin: 1rem;
+  margin: 0;
 }
 
 .nav-menu-items a {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
+  gap: 1rem;
+  padding: 0.75rem;
 }
 
 .nav-menu-items p {
   margin: 0;
 }
 
-/* Theme-toggle */
+/* Theme controls */
 .theme-section {
   display: flex;
-  gap: 1rem;
+  align-items: center;
+  gap: 0.5rem;
+  margin: auto 0 0;
+  padding-top: 1.5rem;
+  border-top: var(--border);
 }
 
-#theme-toggle,
-#theme-palette {
-  font: inherit;
-  color: var(--header-text);
-  background: var(--card-bg);
-  border: 1px solid var(--border-color);
-  border-radius: var(--border-radius);
-  padding: 0.4rem 0.6rem;
-  cursor: pointer;
+/* Drawer backdrop */
+.nav-backdrop {
+  display: block;
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  visibility: hidden;
+  cursor: default;
+  transition:
+    opacity 220ms ease,
+    visibility 220ms ease;
 }
 
-#theme-toggle:hover,
-#theme-palette:hover {
-  border-color: var(--primary-color);
-}
-
-#theme-toggle {
-  min-width: 36px;
+.nav-backdrop.is-visible {
+  opacity: 1;
+  visibility: visible;
 }
 
 /* Heading box */
@@ -582,7 +653,8 @@ footer div a:hover {
 .social-links {
   display: flex;
   justify-content: center;
-  gap: 4rem;
+  flex-wrap: wrap;
+  gap: 1.5rem;
 }
 
 .link-pill {
@@ -675,8 +747,8 @@ tr:nth-child(even) {
 #indexPostsGrid {
   display: grid;
   gap: 2rem;
-  grid-template-columns: repeat(2, 1fr);
-  margin: 2rem 4rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 2rem 0;
 }
 
 .grid-items {
@@ -773,35 +845,34 @@ tr:nth-child(even) {
 }
 
 /* Responsive */
-@media (max-width: 600px) {
-  main {
-    width: 95%;
-  }
-
-  #postsGrid,
+/* Mobile navigation drawer */
+@media (max-width: 700px) {
   #indexPostsGrid {
     grid-template-columns: 1fr;
-    margin: 0;
   }
 
-  #homeGreeting {
-    font-size: 16px;
-    width: 80%;
+  .post-category-grid {
+    grid-template-columns: 1fr;
   }
 
-  #searchBox {
-    font-size: 15px;
-  }
-
-  table {
-    width: 100%;
+  .watchlist {
+    grid-template-columns: 1fr;
   }
 
   .social-links {
     gap: 1rem;
   }
 
-  .watchlist {
-    grid-template-columns: 1fr;
+  #homeGreeting {
+    font-size: 1rem;
+    width: 90%;
+  }
+
+  #searchBox {
+    font-size: 1rem;
+  }
+
+  table {
+    width: 100%;
   }
 }

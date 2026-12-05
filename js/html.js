@@ -1,55 +1,130 @@
 // header
 const header = `
   <header>
-    <a href="/index.html">
-      <img src="/images/header-logo.png" class="header-logo" />
+    <button
+      class="menu-toggle"
+      id="menu-toggle"
+      type="button"
+      aria-label="Open navigation"
+      aria-controls="header-menu"
+      aria-expanded="false"
+    >
+      ☰
+    </button>
+
+    <a href="/index.html" class="site-logo">
+      <img src="/images/header-logo.png" class="header-logo" alt="Thal home" />
     </a>
 
-    <div class="nav-items">
-      <div class="nav-menu-items">
-        <a href="/posts.html">
-          <img src="/images/notes.png" alt="posts" class="header-posts" />
-          <p>Posts</p>
-        </a>
-      </div>
+    <button
+      class="nav-backdrop"
+      id="nav-backdrop"
+      type="button"
+      aria-label="Close navigation"
+      tabindex="-1"
+    ></button>
 
-      <div class="nav-menu-items">
-        <a href="/watched.html">
-          <img src="/images/watch.png" alt="watched" class="header-watched" />
-          <p>Watch</p>
-        </a>
-      </div>
-
-      <div class="nav-menu-items">
-        <a href="/profile.html"
-          ><img src="/images/user.png" alt="profile" class="header-profile" />
-          <p>Profile</p>
-        </a>
-      </div>
-    </div>
-
-    <div class="theme-section">
+    <div class="header-menu" id="header-menu">
       <button
-        id="theme-toggle"
+        class="drawer-close"
+        id="drawer-close"
         type="button"
-        aria-label="Switch to dark mode"
-        title="Switch appearance"
+        aria-label="Close navigation"
       >
-        ☀
+        ×
       </button>
 
-      <select id="theme-palette" aria-label="Colour scheme">
-        <option value="warm">Warm</option>
-        <option value="cool">Cool</option>
-        <option value="natural">Natural</option>
-      </select>
-    </div>
+      <nav class="nav-items" aria-label="Main navigation">
+        <div class="nav-menu-items">
+          <a href="/posts.html">
+            <img src="/images/notes.png" alt="" />
+            <p>Posts</p>
+          </a>
+        </div>
 
+        <div class="nav-menu-items">
+          <a href="/watched.html">
+            <img src="/images/watch.png" alt="" />
+            <p>Watch</p>
+          </a>
+        </div>
+
+        <div class="nav-menu-items">
+          <a href="/profile.html">
+            <img src="/images/user.png" alt="" />
+            <p>Profile</p>
+          </a>
+        </div>
+      </nav>
+
+      <div class="theme-section">
+        <button
+          id="theme-toggle"
+          type="button"
+          aria-label="Switch to dark mode"
+          title="Switch appearance"
+        >
+          ☀
+        </button>
+
+        <select id="theme-palette" aria-label="Colour scheme">
+          <option value="warm">Warm</option>
+          <option value="cool">Cool</option>
+          <option value="natural">Natural</option>
+        </select>
+      </div>
+    </div>
   </header>
 `;
 
 const headerPlace = document.getElementById("header");
 headerPlace.innerHTML = header;
+
+// Mobile navigation drawer
+const menuToggle = document.getElementById("menu-toggle");
+const headerMenu = document.getElementById("header-menu");
+const drawerClose = document.getElementById("drawer-close");
+const navBackdrop = document.getElementById("nav-backdrop");
+
+function openDrawer() {
+  headerMenu.classList.add("is-open");
+  navBackdrop.classList.add("is-visible");
+
+  menuToggle.setAttribute("aria-expanded", "true");
+  menuToggle.setAttribute("aria-label", "Close navigation");
+
+  drawerClose.focus();
+}
+
+function closeDrawer() {
+  headerMenu.classList.remove("is-open");
+  navBackdrop.classList.remove("is-visible");
+
+  menuToggle.setAttribute("aria-expanded", "false");
+  menuToggle.setAttribute("aria-label", "Open navigation");
+
+  menuToggle.focus();
+}
+
+menuToggle.addEventListener("click", () => {
+  if (headerMenu.classList.contains("is-open")) {
+    closeDrawer();
+  } else {
+    openDrawer();
+  }
+});
+drawerClose.addEventListener("click", closeDrawer);
+navBackdrop.addEventListener("click", closeDrawer);
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && headerMenu.classList.contains("is-open")) {
+    closeDrawer();
+  }
+});
+
+headerMenu.querySelectorAll(".nav-menu-items a").forEach((link) => {
+  link.addEventListener("click", closeDrawer);
+});
 
 // footer
 const footer = `
