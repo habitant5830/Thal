@@ -9,12 +9,30 @@ const header = `
       aria-controls="header-menu"
       aria-expanded="false"
     >
-      ☰
+      <img src="/images/sidebar.png" alt="" class="sidebar-icon" />
     </button>
 
     <a href="/index.html" class="site-logo">
-      <img src="/images/header-logo.png" class="header-logo" alt="Thal home" />
+      <h1>THAL</h1>
+      <img src="/images/header-logo.png" class="header-logo" alt="" />
     </a>
+
+    <div class="header-actions">
+      <button
+        id="theme-toggle"
+        type="button"
+        aria-label="Switch to dark mode"
+        title="Switch appearance"
+      >
+        ☀
+      </button>
+
+      <select id="theme-palette" aria-label="Colour scheme">
+        <option value="warm">Warm</option>
+        <option value="cool">Cool</option>
+        <option value="natural">Natural</option>
+      </select>
+    </div>
 
     <button
       class="nav-backdrop"
@@ -56,23 +74,6 @@ const header = `
           </a>
         </div>
       </nav>
-
-      <div class="theme-section">
-        <button
-          id="theme-toggle"
-          type="button"
-          aria-label="Switch to dark mode"
-          title="Switch appearance"
-        >
-          ☀
-        </button>
-
-        <select id="theme-palette" aria-label="Colour scheme">
-          <option value="warm">Warm</option>
-          <option value="cool">Cool</option>
-          <option value="natural">Natural</option>
-        </select>
-      </div>
     </div>
   </header>
 `;
