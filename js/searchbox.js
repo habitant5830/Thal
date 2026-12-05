@@ -3,7 +3,7 @@ const searchBoxContainer = document.getElementById("searchBox");
 searchBoxContainer.addEventListener("input", function () {
   const term = searchBoxContainer.value.toLowerCase();
 
-  const filtered = gridPosts.filter(
+  const filtered = dailyPosts.filter(
     (post) =>
       post.title.toLowerCase().includes(term) ||
       post.summary.toLowerCase().includes(term),
@@ -14,6 +14,6 @@ searchBoxContainer.addEventListener("input", function () {
     document.getElementById("indexPostsGrid");
 
   if (gridContainer) {
-    gridContainer.innerHTML = filtered.map(card).join("");
+    gridContainer.replaceChildren(...filtered.map(card));
   }
 });

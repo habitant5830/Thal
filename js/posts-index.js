@@ -188,6 +188,49 @@ const categoryOrder = [
   "Personal",
 ];
 
+function seededRandom(seed) {
+  return function () {
+    let t = (seed += 0x6d2b79f5);
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function shufflePosts(posts, seed) {
+  const shuffled = [...posts];
+  const random = seededRandom(seed);
+
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+
+  return shuffled;
+}
+
+const today = new Date();
+
+const dateSeed = Number(
+  `${today.getFullYear()}${String(today.getMonth() + 1).padStart(2, "0")}${String(today.getDate()).padStart(2, "0")}`,
+);
+
+const dailyPosts = [...gridPosts];
+
+categoryOrder.forEach((category, index) => {
+  const categoryPosts = gridPosts.filter((post) => post.category === category);
+
+  const shuffledCategoryPosts = shufflePosts(categoryPosts, dateSeed + index);
+
+  const positions = dailyPosts
+    .map((post, position) => (post.category === category ? position : -1))
+    .filter((position) => position !== -1);
+
+  positions.forEach((position, i) => {
+    dailyPosts[position] = shuffledCategoryPosts[i];
+  });
+});
+
 /* Shared post card */
 function card(post) {
   const article = document.createElement("article");
@@ -262,7 +305,7 @@ function renderCategorizedPosts(container, posts) {
 const gridItems = document.getElementById("postsGrid");
 
 if (gridItems) {
-  renderCategorizedPosts(gridItems, gridPosts);
+  renderCategorizedPosts(gridItems, dailyPosts);
 }
 
 /* Homepage: first four posts */

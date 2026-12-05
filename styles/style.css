@@ -796,6 +796,12 @@ tr:nth-child(even) {
   margin: 2rem 0;
 }
 
+#postsGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
 .grid-items {
   border: var(--border);
   border-radius: var(--border-radius);
