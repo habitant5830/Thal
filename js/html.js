@@ -1,6 +1,6 @@
 // header
 const header = `
-<header>
+  <header>
     <a href="/index.html">
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -30,6 +30,21 @@ const header = `
       <a href="/profile.html"
         ><img src="/images/user.png" alt="profile" class="header-profile"
       /></a>
+
+      <button
+        id="theme-toggle"
+        type="button"
+        aria-label="Switch to dark mode"
+        title="Switch appearance"
+      >
+        ☀
+      </button>
+
+      <select id="theme-palette" aria-label="Colour scheme">
+        <option value="warm">Warm</option>
+        <option value="cool">Cool</option>
+        <option value="natural">Natural</option>
+      </select>
     </div>
   </header>
 `;
@@ -58,3 +73,82 @@ const footer = `
 
 const footerPlace = document.getElementById("footer");
 footerPlace.innerHTML = footer;
+
+// Theme controls
+const root = document.documentElement;
+const themeToggle = document.getElementById("theme-toggle");
+const paletteSelect = document.getElementById("theme-palette");
+
+const palettes = {
+  light: ["warm", "cool", "natural"],
+  dark: ["neon", "forest", "ember"],
+};
+
+const matchingPalette = {
+  warm: "neon",
+  cool: "forest",
+  natural: "ember",
+  neon: "warm",
+  forest: "cool",
+  ember: "natural",
+};
+
+function updatePaletteOptions(mode, selectedPalette) {
+  paletteSelect.innerHTML = "";
+
+  palettes[mode].forEach((palette) => {
+    const option = document.createElement("option");
+    option.value = palette;
+    option.textContent = palette.charAt(0).toUpperCase() + palette.slice(1);
+
+    paletteSelect.appendChild(option);
+  });
+
+  paletteSelect.value = selectedPalette;
+}
+
+function saveTheme(mode, palette) {
+  root.dataset.mode = mode;
+  root.dataset.palette = palette;
+
+  themeToggle.textContent = mode === "light" ? "☀" : "☾";
+  themeToggle.setAttribute(
+    "aria-label",
+    mode === "light" ? "Switch to dark mode" : "Switch to light mode",
+  );
+
+  updatePaletteOptions(mode, palette);
+
+  localStorage.setItem("thal-mode", mode);
+  localStorage.setItem("thal-palette", palette);
+}
+
+// Read the initial theme
+let currentMode = root.dataset.mode || "light";
+let currentPalette = root.dataset.palette || "warm";
+
+updatePaletteOptions(currentMode, currentPalette);
+
+// Switch appearance
+themeToggle.addEventListener("click", () => {
+  const newMode = currentMode === "light" ? "dark" : "light";
+  const newPalette = matchingPalette[currentPalette];
+
+  currentMode = newMode;
+  currentPalette = newPalette;
+
+  saveTheme(currentMode, currentPalette);
+});
+
+// Change colour scheme
+paletteSelect.addEventListener("change", () => {
+  currentPalette = paletteSelect.value;
+  saveTheme(currentMode, currentPalette);
+});
+
+// Set the initial button state
+themeToggle.textContent = currentMode === "light" ? "☀" : "☾";
+themeToggle.setAttribute(
+  "aria-label",
+  currentMode === "light" ? "Switch to dark mode" : "Switch to light mode",
+);
