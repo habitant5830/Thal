@@ -20,6 +20,10 @@ const projects = [
     repository: "https://github.com/habitant5830/Mnemosyne.git",
     status: "Active",
   },
+  {
+    repository: "https://github.com/habitant5830/Telegram-Automated-Bot.git",
+    status: "Ongoing",
+  },
 ];
 
 /* 2. FETCH GITHUB REPOSITORY */
