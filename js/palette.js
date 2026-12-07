@@ -1,25 +1,43 @@
 (() => {
-  try {
-    const mode = localStorage.getItem("thal-mode") || "light";
-    const savedPalette = localStorage.getItem("thal-palette");
+  const root = document.documentElement;
+  const themes = window.THAL_THEMES || [];
 
-    const palettes = {
-      light: ["warm", "cool", "natural", "rose", "lavender", "sandstone"],
-      dark: ["neon", "forest", "ember", "rosewood", "amethyst", "dune"],
+  const savedMode = localStorage.getItem("thal-mode");
+  const mode = savedMode === "dark" ? "dark" : "light";
+
+  const savedPalette = localStorage.getItem("thal-palette");
+
+  const activeTheme =
+    themes.find((theme) => theme[`${mode}Palette`] === savedPalette) ||
+    themes[0];
+
+  function applyTheme(themeId, selectedMode, save = true) {
+    const theme = themes.find((item) => item.id === themeId);
+
+    if (!theme) return;
+
+    const palette = theme[`${selectedMode}Palette`];
+
+    Object.entries(theme[selectedMode]).forEach(([property, value]) => {
+      root.style.setProperty(property, value);
+    });
+
+    root.dataset.mode = selectedMode;
+    root.dataset.palette = palette;
+    root.style.colorScheme = selectedMode;
+
+    if (save) {
+      localStorage.setItem("thal-mode", selectedMode);
+      localStorage.setItem("thal-palette", palette);
+    }
+
+    window.THAL_THEME_STATE = {
+      mode: selectedMode,
+      themeId: theme.id,
     };
-
-    const fallback = mode === "dark" ? "neon" : "warm";
-    const palette = palettes[mode]?.includes(savedPalette)
-      ? savedPalette
-      : fallback;
-
-    document.documentElement.dataset.mode = palettes[mode] ? mode : "light";
-
-    document.documentElement.dataset.palette = palettes[mode]
-      ? palette
-      : "warm";
-  } catch {
-    document.documentElement.dataset.mode = "light";
-    document.documentElement.dataset.palette = "warm";
   }
+
+  window.THAL_APPLY_THEME = applyTheme;
+
+  applyTheme(activeTheme.id, mode);
 })();

@@ -161,87 +161,74 @@ const footerPlace = document.getElementById("footer");
 footerPlace.innerHTML = footer;
 
 // Theme controls
-const root = document.documentElement;
 const themeToggle = document.getElementById("theme-toggle");
 const paletteSelect = document.getElementById("theme-palette");
+const themes = window.THAL_THEMES || [];
 
-const palettes = {
-  light: ["warm", "cool", "natural", "rose", "lavender", "sandstone"],
-  dark: ["neon", "forest", "ember", "rosewood", "amethyst", "dune"],
-};
+let currentMode = window.THAL_THEME_STATE.mode;
 
-const matchingPalette = {
-  warm: "neon",
-  cool: "forest",
-  natural: "ember",
-  rose: "rosewood",
-  lavender: "amethyst",
-  sandstone: "dune",
+let activeTheme = themes.find(
+  (theme) => theme.id === window.THAL_THEME_STATE.themeId,
+);
 
-  neon: "warm",
-  forest: "cool",
-  ember: "natural",
-  rosewood: "rose",
-  amethyst: "lavender",
-  dune: "sandstone",
-};
-
-function updatePaletteOptions(mode, selectedPalette) {
+function updatePaletteOptions() {
   paletteSelect.innerHTML = "";
 
-  palettes[mode].forEach((palette) => {
-    const option = document.createElement("option");
-    option.value = palette;
-    option.textContent = palette.charAt(0).toUpperCase() + palette.slice(1);
+  const families = new Map();
 
-    paletteSelect.appendChild(option);
+  themes.forEach((theme) => {
+    if (!families.has(theme.family)) {
+      families.set(theme.family, []);
+    }
+
+    families.get(theme.family).push(theme);
   });
 
-  paletteSelect.value = selectedPalette;
+  families.forEach((familyThemes, familyName) => {
+    const group = document.createElement("optgroup");
+    group.label = familyName;
+
+    familyThemes.forEach((theme) => {
+      const option = document.createElement("option");
+
+      option.value = theme.id;
+      option.textContent =
+        currentMode === "light" ? theme.lightName : theme.darkName;
+
+      group.appendChild(option);
+    });
+
+    paletteSelect.appendChild(group);
+  });
+
+  paletteSelect.value = activeTheme.id;
 }
 
-function saveTheme(mode, palette) {
-  root.dataset.mode = mode;
-  root.dataset.palette = palette;
+function updateThemeControls() {
+  themeToggle.textContent = currentMode === "light" ? "☀" : "☾";
 
-  themeToggle.textContent = mode === "light" ? "☀" : "☾";
   themeToggle.setAttribute(
     "aria-label",
-    mode === "light" ? "Switch to dark mode" : "Switch to light mode",
+    currentMode === "light" ? "Switch to dark mode" : "Switch to light mode",
   );
 
-  updatePaletteOptions(mode, palette);
-
-  localStorage.setItem("thal-mode", mode);
-  localStorage.setItem("thal-palette", palette);
+  updatePaletteOptions();
 }
 
-// Read the initial theme
-let currentMode = root.dataset.mode || "light";
-let currentPalette = root.dataset.palette || "warm";
-
-updatePaletteOptions(currentMode, currentPalette);
-
-// Switch appearance
 themeToggle.addEventListener("click", () => {
-  const newMode = currentMode === "light" ? "dark" : "light";
-  const newPalette = matchingPalette[currentPalette];
+  currentMode = currentMode === "light" ? "dark" : "light";
 
-  currentMode = newMode;
-  currentPalette = newPalette;
-
-  saveTheme(currentMode, currentPalette);
+  window.THAL_APPLY_THEME(activeTheme.id, currentMode);
+  updateThemeControls();
 });
 
-// Change colour scheme
 paletteSelect.addEventListener("change", () => {
-  currentPalette = paletteSelect.value;
-  saveTheme(currentMode, currentPalette);
+  activeTheme = themes.find((theme) => theme.id === paletteSelect.value);
+
+  if (activeTheme) {
+    window.THAL_APPLY_THEME(activeTheme.id, currentMode);
+    updateThemeControls();
+  }
 });
 
-// Set the initial button state
-themeToggle.textContent = currentMode === "light" ? "☀" : "☾";
-themeToggle.setAttribute(
-  "aria-label",
-  currentMode === "light" ? "Switch to dark mode" : "Switch to light mode",
-);
+updateThemeControls();

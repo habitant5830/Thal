@@ -1,4 +1,3 @@
-
 const el = document.getElementById("homeGreeting");
 
 const lines = [
@@ -199,16 +198,14 @@ lines.push(
   "You are slowly becoming the person who will remember being you.",
   "No amount of understanding can make a lost moment happen again.",
   "Perhaps the most unsettling thing about existence is how normal it feels while being incomprehensible.",
-  "You are here, briefly, asking questions that may outlast every answer you could give."
+  "You are here, briefly, asking questions that may outlast every answer you could give.",
 );
-
 
 // Shuffle the quotes whenever the page loads
 for (let i = lines.length - 1; i > 0; i--) {
   const j = Math.floor(Math.random() * (i + 1));
   [lines[i], lines[j]] = [lines[j], lines[i]];
 }
-
 
 let lineIdx = 0;
 let charIdx = 0;
