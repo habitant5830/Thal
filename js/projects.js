@@ -1,7 +1,6 @@
 const GITHUB_USER = "habitant5830";
 const PROJECT_TOPIC = "thal-project";
 const CACHE_KEY = "thal-projects-cache";
-const CACHE_DURATION = 30 * 60 * 1000;
 
 const grid = document.getElementById("projectsGrid");
 const filters = document.getElementById("projectFilters");
@@ -19,9 +18,8 @@ if (grid && filters) {
         return cached.projects;
       }
     } catch {
-      localStorage.removeItem(CACHE_KEY);
-    }
-
+  // Continue without cached data.
+  }
     return null;
   }
 
