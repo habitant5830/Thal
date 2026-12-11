@@ -1,5 +1,5 @@
+
 const GITHUB_USER = "habitant5830";
-const PROJECT_TOPIC = "thal-project";
 const CACHE_KEY = "thal-projects-cache";
 
 const grid = document.getElementById("projectsGrid");
@@ -14,13 +14,12 @@ if (grid && filters) {
     try {
       const cached = JSON.parse(localStorage.getItem(CACHE_KEY));
 
-      if (Array.isArray(cached?.projects)) {
-        return cached.projects;
-      }
+      return Array.isArray(cached?.projects)
+        ? cached.projects
+        : null;
     } catch {
-  // Continue without cached data.
-  }
-    return null;
+      return null;
+    }
   }
 
   // Save repository data.
@@ -38,9 +37,10 @@ if (grid && filters) {
     }
   }
 
-  // Fetch all public repositories, following pagination if necessary.
+  // Fetch all public repositories.
   async function fetchRepositories() {
     const repositories = [];
+
     let url =
       `https://api.github.com/users/${GITHUB_USER}/repos` +
       "?type=owner&sort=pushed&direction=desc&per_page=100";
@@ -53,7 +53,9 @@ if (grid && filters) {
       });
 
       if (!response.ok) {
-        throw new Error(`GitHub API error: ${response.status}`);
+        throw new Error(
+          `GitHub API error: ${response.status} ${response.statusText}`,
+        );
       }
 
       const data = await response.json();
@@ -64,7 +66,7 @@ if (grid && filters) {
 
       repositories.push(...data);
 
-      // Follow the next page only when one exists.
+      // Follow pagination when additional pages exist.
       const link = response.headers.get("Link");
       const next = link?.match(/<([^>]+)>;\s*rel="next"/);
 
@@ -72,19 +74,12 @@ if (grid && filters) {
     }
 
     return repositories
-      .filter(
-        (repo) =>
-          !repo.fork &&
-          Array.isArray(repo.topics) &&
-          repo.topics.includes(PROJECT_TOPIC),
-      )
+      .filter((repo) => !repo.fork)
       .map((repo) => ({
         name: repo.name,
         description: repo.description,
         language: repo.language,
-        topics: repo.topics.filter(
-          (topic) => topic !== PROJECT_TOPIC,
-        ),
+        topics: Array.isArray(repo.topics) ? repo.topics : [],
         url: repo.html_url,
         archived: repo.archived,
         pushed: repo.pushed_at,
@@ -97,18 +92,22 @@ if (grid && filters) {
     const card = document.createElement("article");
     card.className = "grid-items";
 
+    // Repository name.
     const title = document.createElement("h3");
     title.className = "grid-item-title";
     title.textContent = project.name;
 
+    // Description.
     const description = document.createElement("p");
     description.textContent =
       project.description || "No description available.";
 
+    // Repository status.
     const status = document.createElement("span");
     status.className = "pill-tags";
     status.textContent = project.archived ? "Archived" : "Active";
 
+    // Programming language.
     const language = document.createElement("span");
     language.className = "pill-tags";
     language.textContent = project.language || "Not specified";
@@ -117,6 +116,7 @@ if (grid && filters) {
     tags.className = "project-tags";
     tags.append(status, language);
 
+    // Repository topics.
     const topics = document.createElement("div");
     topics.className = "project-topics";
 
@@ -127,21 +127,24 @@ if (grid && filters) {
       topics.appendChild(tag);
     });
 
+    // Last pushed date.
     const updated = document.createElement("p");
     const date = new Date(project.pushed);
 
     updated.textContent = Number.isNaN(date.getTime())
-      ? "Last updated: Unknown"
+      ? "Last pushed: Unknown"
       : `Last pushed: ${date.toLocaleDateString(undefined, {
           year: "numeric",
           month: "short",
           day: "numeric",
         })}`;
 
+    // Star count.
     const stars = document.createElement("p");
     stars.textContent =
       `★ ${Number(project.stars).toLocaleString()} stars`;
 
+    // Repository link.
     const link = document.createElement("a");
     link.href = project.url;
     link.textContent = "View repository";
@@ -161,19 +164,25 @@ if (grid && filters) {
     return card;
   }
 
-  // Display projects using the selected filter.
+  // Display projects.
   function displayProjects() {
     const fragment = document.createDocumentFragment();
 
     const filtered = projects.filter((project) => {
       if (activeFilter === "All") return true;
 
-      return activeFilter === "Archived"
-        ? project.archived
-        : !project.archived;
+      if (activeFilter === "Archived") {
+        return project.archived;
+      }
+
+      if (activeFilter === "Active") {
+        return !project.archived;
+      }
+
+      return false;
     });
 
-    if (!filtered.length) {
+    if (filtered.length === 0) {
       const message = document.createElement("p");
       message.className = "projects-empty";
       message.textContent = "No projects found.";
@@ -187,7 +196,7 @@ if (grid && filters) {
     grid.replaceChildren(fragment);
   }
 
-  // Update filter buttons.
+  // Handle project filters.
   filters.addEventListener("click", (event) => {
     const button = event.target.closest("[data-status]");
 
@@ -197,6 +206,7 @@ if (grid && filters) {
 
     filters.querySelectorAll(".project-filter").forEach((item) => {
       const active = item === button;
+
       item.classList.toggle("active", active);
       item.setAttribute("aria-pressed", String(active));
     });
@@ -204,10 +214,11 @@ if (grid && filters) {
     displayProjects();
   });
 
-  // Update the repository list.
+  // Initialize projects.
   async function initializeProjects() {
     const cached = readCache();
 
+    // Display cached projects immediately.
     if (cached) {
       projects = cached;
       displayProjects();
@@ -215,10 +226,12 @@ if (grid && filters) {
       grid.textContent = "Loading projects...";
     }
 
+    // Fetch fresh repository information.
     try {
       const freshProjects = await fetchRepositories();
 
       projects = freshProjects;
+
       saveCache(freshProjects);
       displayProjects();
     } catch (error) {
