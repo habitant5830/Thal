@@ -8,6 +8,7 @@
 
     <script src="/js/themes.js" defer></script>
     <script src="/js/palette.js" defer></script>
+<script src="/js/projects.js" defer></script>
     <link rel="stylesheet" href="/styles/style.css" />
     <link rel="icon" type="image/png" href="/images/favicon.png" />
   </head>
@@ -24,15 +25,19 @@
     </div>
 
     <main>
-      <div class="project-filters" id="projectFilters">
-        <button class="project-filter active" data-status="All">All</button>
-        <button class="project-filter" data-status="Active">Active</button>
-        <button class="project-filter" data-status="Ongoing">Ongoing</button>
-        <button class="project-filter" data-status="Upcoming">Upcoming</button>
-        <button class="project-filter" data-status="Deprecated">
-          Deprecated
-        </button>
-      </div>
+      <div id="projectFilters">
+  <button class="project-filter active" data-status="All">
+    All
+  </button>
+
+  <button class="project-filter" data-status="Active">
+    Active
+  </button>
+
+  <button class="project-filter" data-status="Archived">
+    Archived
+  </button>
+</div>
 
       <div id="projectsGrid">
         <!-- Project cards will be rendered here -->
@@ -42,6 +47,6 @@
     <div id="footer"></div>
 
     <script src="/js/html.js" defer></script>
-    <script src="/js/projects.js" defer></script>
+    
   </body>
 </html>
