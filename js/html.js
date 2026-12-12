@@ -174,31 +174,14 @@ let activeTheme = themes.find(
 function updatePaletteOptions() {
   paletteSelect.innerHTML = "";
 
-  const families = new Map();
-
   themes.forEach((theme) => {
-    if (!families.has(theme.family)) {
-      families.set(theme.family, []);
-    }
+    const option = document.createElement("option");
 
-    families.get(theme.family).push(theme);
-  });
+    option.value = theme.id;
+    option.textContent =
+      currentMode === "light" ? theme.lightName : theme.darkName;
 
-  families.forEach((familyThemes, familyName) => {
-    const group = document.createElement("optgroup");
-    group.label = familyName;
-
-    familyThemes.forEach((theme) => {
-      const option = document.createElement("option");
-
-      option.value = theme.id;
-      option.textContent =
-        currentMode === "light" ? theme.lightName : theme.darkName;
-
-      group.appendChild(option);
-    });
-
-    paletteSelect.appendChild(group);
+    paletteSelect.appendChild(option);
   });
 
   paletteSelect.value = activeTheme.id;
