@@ -70,11 +70,6 @@
   color-scheme: dark;
 }
 
-/* Invert logos in dark mode */
-[data-mode="dark"] .home-logo {
-  filter: invert(1);
-}
-
 [data-mode="dark"] .profile-logo {
   filter: invert(1);
 }
@@ -903,10 +898,9 @@ tbody tr:last-child td {
 
 .post-date {
   display: block;
-  margin-top: 6px;
-  margin-bottom: 8px;
+  margin: 6px 0 8px;
+  color: var(--muted-color);
   font-size: 0.8rem;
-  color: var(--text-secondary);
 }
 
 /* Post grids */
@@ -941,6 +935,7 @@ tbody tr:last-child td {
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
+  line-clamp: 3;
   overflow: hidden;
 }
 
@@ -1137,12 +1132,12 @@ tbody tr:last-child td {
 /* Responsive */
 @media (max-width: 700px) {
   main {
-    width: min(100% - 1.5rem, 800px);
+    width: min(800px, calc(100% - 1.5rem));
     padding-top: 1rem;
   }
 
   #indexPostsGrid,
-  .post-category-grid,
+  #postsGrid,
   #projectsGrid,
   .community-grid {
     grid-template-columns: 1fr;
@@ -1201,7 +1196,6 @@ tbody tr:last-child td {
   }
 }
 
-/* Slightly tighter spacing on smaller screens */
 @media (max-width: 600px) {
   #article h2 {
     margin-top: 2.2rem;
