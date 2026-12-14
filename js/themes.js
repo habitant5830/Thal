@@ -79,6 +79,8 @@ window.THAL_THEMES = [
     id: "cool-forest",
     lightName: "Cool",
     darkName: "Forest",
+    lightPalette: "cool",
+    darkPalette: "forest",
 
     light: {
       "--color": "#193C48",
@@ -150,6 +152,8 @@ window.THAL_THEMES = [
     id: "natural-ember",
     lightName: "Natural",
     darkName: "Ember",
+    lightPalette: "natural",
+    darkPalette: "ember",
 
     light: {
       "--color": "#29452C",
@@ -221,6 +225,8 @@ window.THAL_THEMES = [
     id: "rose-rosewood",
     lightName: "Rose",
     darkName: "Rosewood",
+    lightPalette: "rose",
+    darkPalette: "rosewood",
 
     light: {
       "--color": "#51283C",
@@ -292,6 +298,8 @@ window.THAL_THEMES = [
     id: "lavender-amethyst",
     lightName: "Lavender",
     darkName: "Amethyst",
+    lightPalette: "lavender",
+    darkPalette: "amethyst",
 
     light: {
       "--color": "#39265D",
@@ -363,6 +371,8 @@ window.THAL_THEMES = [
     id: "sandstone-dune",
     lightName: "Sandstone",
     darkName: "Dune",
+    lightPalette: "sandstone",
+    darkPalette: "dune",
 
     light: {
       "--color": "#49351D",
@@ -434,6 +444,8 @@ window.THAL_THEMES = [
     id: "clay-copper",
     lightName: "Clay",
     darkName: "Copper",
+    lightPalette: "clay",
+    darkPalette: "copper",
 
     light: {
       "--color": "#542F25",
@@ -505,6 +517,8 @@ window.THAL_THEMES = [
     id: "storm-coast",
     lightName: "Storm",
     darkName: "Coast",
+    lightPalette: "storm",
+    darkPalette: "coast",
 
     light: {
       "--color": "#203B60",
@@ -576,6 +590,8 @@ window.THAL_THEMES = [
     id: "aurora-obsidian",
     lightName: "Aurora",
     darkName: "Obsidian",
+    lightPalette: "aurora",
+    darkPalette: "obsidian",
 
     light: {
       "--color": "#17483F",
@@ -647,6 +663,8 @@ window.THAL_THEMES = [
     id: "sakura-midnight",
     lightName: "Sakura",
     darkName: "Midnight",
+    lightPalette: "sakura",
+    darkPalette: "midnight",
 
     light: {
       "--color": "#54253E",
@@ -718,6 +736,8 @@ window.THAL_THEMES = [
     id: "ruby-crimson",
     lightName: "Ruby",
     darkName: "Crimson",
+    lightPalette: "ruby",
+    darkPalette: "crimson",
 
     light: {
       "--color": "#542323",
@@ -790,6 +810,8 @@ window.THAL_THEMES = [
     id: "arctic-glacier",
     lightName: "Tropical",
     darkName: "Lagoon",
+    lightPalette: "tropical",
+    darkPalette: "lagoon",
 
     light: {
       "--color": "#174B47",
