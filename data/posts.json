@@ -1,0 +1,186 @@
+[
+  {
+    "title": "When Everything Becomes Sexual: Have We Normalized Too Much?",
+    "summary": "There is something I've increasingly noticed about modern society, particularly in entertainment: sexuality and exposure have become so ordinary that questioning their place in everyday culture can sometimes make you appear outdated, conservative, or unnecessarily judgmental.",
+    "category": "Personal",
+    "tag": "OPINION",
+    "link": "/posts/when-everything-becomes-sexual.html",
+    "date": "2026-12-14"
+  },
+  {
+    "title": "The Commercialisation of Philosophy: When Wisdom Becomes a Product",
+    "summary": "Philosophy has traditionally been concerned with examining existence, questioning established beliefs, understanding human behaviour, and confronting uncomfortable aspects of reality. It does not necessarily promise happiness, success, confidence, or a better version of oneself. Sometimes, philosophical inquiry does the opposite: it unsettles assumptions, exposes contradictions, and leaves questions unanswered. Yet philosophy has increasingly become part of the online self-improvement industry, where the ideas of influential thinkers are packaged into motivational videos, simplified narratives, and commercially attractive lessons.",
+    "category": "Philosophy & Psychology",
+    "tag": "PHILOSOPHY",
+    "link": "/posts/commercialisation-philosophy.html",
+    "date": "2026-12-13"
+  },
+  {
+    "title": "Void Linux Setup Guide",
+    "summary": "This guide assumes the glibc ISO and a USB drive of at least 4 GB. Back up important data before changing partitions or installing an operating system. Package availability can vary; check XBPS if a package cannot be found.",
+    "category": "Linux & Systems",
+    "tag": "VOID",
+    "link": "/posts/void-installation.html",
+    "date": "2026-12-12"
+  },
+  {
+    "title": "Debian Post Install Guide for Modern Hardware",
+    "summary": "Debian is a well-known rock-solid Linux distribution. Because of its stability over many rolling and semi-rolling linux distributions, many LTS-based Linux distributions like Ubuntu, Tails, Kali Linux, etc. chose Debian as a base.",
+    "category": "Linux & Systems",
+    "tag": "DEBIAN",
+    "link": "/posts/debian-installation.html",
+    "date": "2026-12-11"
+  },
+  {
+    "title": "The Life Nobody Asked Me Whether I Wanted",
+    "summary": "There is a particular journey that society seems to have prepared for everyone. Study, find employment, earn money, settle down, marry, build a family, accumulate responsibilities and eventually grow old. It is presented as the natural progression of life, almost as though questioning the destination is itself a failure.",
+    "category": "Personal",
+    "tag": "PHILOSOPHY",
+    "link": "/posts/disturbing-life.html",
+    "date": "2026-12-11"
+  },
+  {
+    "title": "Nihilism and Modern Society",
+    "summary": "Life does not come with an instruction manual. There is no universally agreed purpose, no guaranteed destination, and no explanation for why any individual is brought into existence.",
+    "category": "Philosophy & Psychology",
+    "tag": "PHILOSOPHY",
+    "link": "/posts/nihilism.html",
+    "date": "2026-12-10"
+  },
+  {
+    "title": "Vivaldi on Linux: Customization, Privacy, and Extension Limitations",
+    "summary": "Vivaldi is a Chromium-based browser known for its extensive customization options, built-in productivity tools, and configurable interface. Unlike browsers that prioritise a minimal experience, Vivaldi offers a large number of controls directly within the browser.",
+    "category": "Browsers & Software",
+    "tag": "REVIEW",
+    "link": "/posts/vivaldi-browser.html",
+    "date": "2026-12-10"
+  },
+  {
+    "title": "Social Media: Connection, Loneliness, and Attention",
+    "summary": "Social media has made communication easier than at almost any other point in history. People can maintain contact across countries, share experiences, discover communities, and communicate without being physically present. Yet greater access to communication does not necessarily mean that people feel more connected.",
+    "category": "Digital Wellbeing",
+    "tag": "DIGITAL WELLBEING",
+    "link": "/posts/social-media.html",
+    "date": "2026-12-09"
+  },
+  {
+    "title": "Trauma: Its Effects, Misconceptions, and Recovery",
+    "summary": "Trauma is frequently discussed in modern conversations about mental health. The term appears in discussions about relationships, childhood experiences, anxiety, depression, and everyday difficulties. However, it is often used so broadly that its meaning becomes unclear.",
+    "category": "Philosophy & Psychology",
+    "tag": "PSYCHOLOGY",
+    "link": "/posts/trauma.html",
+    "date": "2026-12-09"
+  },
+  {
+    "title": "Online Tracking Explained",
+    "summary": "Online tracking is no longer limited to cookies. Websites and embedded services can use browser storage, tracking redirects, URL parameters, network information, and browser characteristics to recognise returning visitors and connect activity across different websites.",
+    "category": "Privacy & Security",
+    "tag": "PRIVACY",
+    "link": "/posts/online-tracking.html",
+    "date": "2026-12-08"
+  },
+  {
+    "title": "Short-Form Content and Attention",
+    "summary": "Short-form video has become a standard feature of modern social media. TikTok popularized the vertical, continuously scrolling video feed, and other platforms subsequently introduced similar experiences: Instagram Reels, YouTube Shorts, and short-form video feeds on other social networks.",
+    "category": "Digital Wellbeing",
+    "tag": "DIGITAL WELLBEING",
+    "link": "/posts/short-form-contents.html",
+    "date": "2026-12-08"
+  },
+  {
+    "title": "Location Data: Surveillance, Profiling, and Privacy",
+    "summary": "A location record can reveal much more than the place where a person was standing. When collected over time and combined with other information, it can expose daily routines, workplaces, relationships, interests, and visits to sensitive locations.",
+    "category": "Privacy & Security",
+    "tag": "PRIVACY",
+    "link": "/posts/location-data.html",
+    "date": "2026-12-07"
+  },
+  {
+    "title": "Meta Products and Privacy",
+    "summary": "Facebook, Instagram, WhatsApp, and Threads are part of the daily communication infrastructure used by billions of people. They provide messaging, entertainment, social interaction, and access to information. Their convenience, however, exists alongside a business model built around collecting information, personalising services, and selling advertising.",
+    "category": "Privacy & Security",
+    "tag": "PRIVACY",
+    "link": "/posts/meta.html",
+    "date": "2026-12-07"
+  },
+  {
+    "title": "Google Chrome and Browser Market Power",
+    "summary": "Google Chrome dominates the browser market. Its performance, compatibility, simplicity, and integration with Google services have made it the default browsing environment for a substantial portion of internet users.",
+    "category": "Browsers & Software",
+    "tag": "ANALYSIS",
+    "link": "/posts/google-chrome.html",
+    "date": "2026-12-06"
+  },
+  {
+    "title": "How Mobile Phones Reveal Your Location",
+    "summary": "Disabling GPS, using a VPN, or installing privacy-focused applications can reduce certain forms of tracking. However, none of these measures prevents every system from determining or estimating a phone's physical location.",
+    "category": "Privacy & Security",
+    "tag": "PRIVACY",
+    "link": "/posts/location-tracking.html",
+    "date": "2026-12-06"
+  },
+  {
+    "title": "Firefox Add-ons: Privacy and Customization",
+    "summary": "Firefox provides a flexible browsing environment with support for extensions, custom settings, and user-controlled privacy features. Its default configuration is sufficient for ordinary browsing, but extensions can provide additional control over content, functionality, and accessibility.",
+    "category": "Privacy & Security",
+    "tag": "RECOMMENDATION",
+    "link": "/posts/firefox-addons.html",
+    "date": "2026-12-05"
+  },
+  {
+    "title": "Firefox: Product Direction, User Control, and What Still Matters",
+    "summary": "Firefox occupies an unusual position in the modern browser ecosystem. It is one of the few major browsers built around an independent engine rather than Chromium, making it important for browser competition and the long-term diversity of the web. On Linux, it is also a capable daily-use browser with strong platform integration and extensive customization options.",
+    "category": "Browsers & Software",
+    "tag": "REVIEW",
+    "link": "/posts/mozilla-firefox.html",
+    "date": "2026-12-05"
+  },
+  {
+    "title": "Browser Fingerprinting: How Websites Recognise Your Browser",
+    "summary": "Websites do not need cookies or account logins to distinguish one browser from another. A combination of browser settings, device characteristics, and rendering behaviour can create a recognisable pattern known as a browser fingerprint .",
+    "category": "Privacy & Security",
+    "tag": "PRIVACY",
+    "link": "/posts/browser-fingerprinting.html",
+    "date": "2026-12-04"
+  },
+  {
+    "title": "Encryption on the Modern Web: How It Works and What It Protects",
+    "summary": "Encryption is part of ordinary internet communication. Websites use it to protect connections, messaging applications use it to secure conversations, and operating systems use it to protect stored data. Despite its widespread use, encryption is often confused with anonymity, privacy, and general cybersecurity.",
+    "category": "Privacy & Security",
+    "tag": "SECURITY",
+    "link": "/posts/encryption.html",
+    "date": "2026-12-04"
+  },
+  {
+    "title": "Why Modern Web is So Heavy?",
+    "summary": "Modern websites have become increasingly resource-heavy, even when their actual purpose is relatively simple. This is particularly noticeable on older computers and devices with limited RAM. A simple browsing session can consume substantial memory, cause slow response times, and sometimes freeze the entire browser.",
+    "category": "Web & Networks",
+    "tag": "ENSHITTIFICATION",
+    "link": "/posts/bloated-web.html",
+    "date": "2026-12-03"
+  },
+  {
+    "title": "DNS",
+    "summary": "Domain Name System (DNS) is one of the fundamental services behind internet communication. It allows applications to locate network services using human-readable domain names rather than requiring users to remember IP addresses.",
+    "category": "Web & Networks",
+    "tag": "NETWORK",
+    "link": "/posts/dns.html",
+    "date": "2026-12-03"
+  },
+  {
+    "title": "My Experience Using OpenSUSE",
+    "summary": "openSUSE is a Linux distribution family with two main editions: Leap (fixed release, tracks SUSE Linux Enterprise) and Tumbleweed (rolling release, gated by openQA automated testing). Both use RPM packages, the zypper package manager, and Btrfs with Snapper snapshots by default.",
+    "category": "Linux & Systems",
+    "tag": "REVIEW",
+    "link": "/posts/opensuse.html",
+    "date": "2026-12-02"
+  },
+  {
+    "title": "VPNs: Network Privacy and Anonymity",
+    "summary": "A significant amount of information about your internet activity is visible to the networks and services your traffic passes through. Your internet service provider can observe connection metadata, websites can identify visitors through IP addresses and browser characteristics, and applications may collect information about your device and behaviour.",
+    "category": "Privacy & Security",
+    "tag": "PRIVACY",
+    "link": "/posts/vpn.html",
+    "date": "2026-12-01"
+  }
+]
