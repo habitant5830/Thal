@@ -1,12 +1,16 @@
 # 🌿 Thal
 
-_A personal corner of the internet._
+_This repository is archived. Thal has migrated to Hugo._
 
-Thal is a minimal, independently maintained website built with HTML, CSS and JavaScript. It brings together personal writing, Linux and FOSS, technology, projects and other interests in one quiet corner of the web.
+Thal is a minimal, independently maintained personal website bringing together personal writing, Linux and FOSS, technology, projects and other interests.
 
-Built around simplicity, accessibility and independent expression, Thal offers a calm browsing experience without unnecessary complexity or heavy frameworks.
+The website has since been migrated to **[Hugo](https://gohugo.io/)** and is maintained in a new repository:
 
-## ✨ Features
+**New repository:** https://github.com/habitant5830/Thal-Hugo
+
+This repository contains the original implementation, built with HTML, CSS and vanilla JavaScript. It is preserved for historical reference and is no longer actively maintained.
+
+## ✨ Original Features
 
 - ✍️ Personal blog and written articles
 - 🐧 Linux, FOSS and technology content
@@ -14,35 +18,21 @@ Built around simplicity, accessibility and independent expression, Thal offers a
 - 📱 Responsive interface
 - 🌓 Light and dark appearance modes
 - 🎨 12 customizable colour palette pairs
-- ⚡ Lightweight frontend built without a large framework
+- ⚡ Lightweight frontend without a large framework
 
-## 🛠️ Technology
+## 🛠️ Original Technology
 
 - HTML5
 - CSS3
 - Vanilla JavaScript
-
-## 📁 Project Structure
-
-```text
-Thal/
-├── images/
-├── js/
-├── posts/
-├── styles/
-├── contact.html
-├── index.html
-├── posts.html
-├── privacy.html
-├── profile.html
-└── projects.html
-```
 
 ## 💭 Philosophy
 
 Thal is built around a simple idea: the internet should leave room for independent expression and personal spaces.
 
 No unnecessary complexity. No dependence on a heavy frontend framework. Just a website maintained on its own terms.
+
+That philosophy continues in the Hugo-powered version.
 
 ## 📜 License
 
